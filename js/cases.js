@@ -648,7 +648,7 @@ const cases = [
       en: {
         eyebrow: "DTU · Innovation in an Organisational Context", eyebrowStyle: "background:#9c2a20;color:#ffffff",
         h1: "Redesigning a hospital patient instruction from scratch",
-        lead: "Unprepared patients caused delays, extra calls and cancelled procedures at Nordsjællands Hospital Endoscopy unit. In the DTU course Innovation i en Organisatorisk Kontekst, our team spent a semester inside the ward to understand the problem from the inside out — and to redesign the colonoscopy preparation instruction that was at the root of it.",
+        lead: "We spent a semester at the Endoscopy unit at Nordsjællands Hospital to understand why patients arrived unprepared – and redesigned the preparation instruction at the root of it.",
         meta: [
           ["Role", "Innovation & UX Researcher"],
           ["Context", "DTU course project"],
@@ -751,7 +751,7 @@ const cases = [
       da: {
         eyebrow: "DTU · Innovation i en Organisatorisk Kontekst", eyebrowStyle: "background:#9c2a20;color:#ffffff",
         h1: "Redesign af en patientvejledning fra bunden",
-        lead: "Uforberedte patienter skabte forsinkelser, ekstra opkald og aflysninger på Nordsjællands Hospital Endoskopi. I DTU-kurset Innovation i en Organisatorisk Kontekst tilbragte vores gruppe et semester i afsnittet for at forstå problemet indefra og ud — og for at redesigne den udrensningsvejledning, der lå til grund for det.",
+        lead: "Vi tilbragte et semester på Nordsjællands Hospital Endoskopi for at forstå, hvorfor patienter mødte uforberedte op – og redesignede udrensningsvejledningen, der lå til grund for det.",
         meta: [
           ["Rolle", "Innovation & UX Researcher"],
           ["Kontekst", "DTU kursusprojekt"],
