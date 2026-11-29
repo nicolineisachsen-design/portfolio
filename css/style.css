@@ -313,11 +313,6 @@ img{max-width:100%}
 .section-head{margin-bottom:1.75rem}
 .h-section{font-size:30px;font-weight:600;color:var(--navy);line-height:1.2;letter-spacing:-0.01em}
 
-.proof{border-top:1px solid var(--border-tertiary);border-bottom:1px solid var(--border-tertiary);background:var(--bg-primary)}
-.proof-inner{max-width:1080px;margin:0 auto;padding:1.5rem 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
-.proof-item{border-left:2px solid var(--accent-soft);padding-left:1rem}
-.proof-num{font-size:26px;font-weight:600;color:var(--navy);line-height:1.1}
-.proof-lbl{font-size:13px;color:var(--text-secondary);line-height:1.45;margin-top:4px}
 
 .value{padding-bottom:1rem}
 .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
@@ -359,15 +354,12 @@ img{max-width:100%}
 
 @media(max-width:860px){
   .value-grid{grid-template-columns:1fr}
-  .proof-inner{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:720px){
   .hero-name{font-size:30px}
   .hero-desc{font-size:15.5px}
   .section{padding:3rem 1.5rem}
   .h-section{font-size:25px}
-  .proof-inner{padding:1.25rem 1.5rem;gap:1.1rem}
-  .proof-num{font-size:22px}
   .cta-inner{padding:2.5rem 1.5rem}
   .cta-title{font-size:20px}
   .glance-grid{grid-template-columns:1fr}
