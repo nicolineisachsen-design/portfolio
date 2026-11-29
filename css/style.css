@@ -127,6 +127,10 @@ img{max-width:100%}
 .hero-banner{position:relative;margin:0 auto 2.5rem;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-secondary);border:1px solid var(--border-tertiary);max-width:1080px;aspect-ratio:16/9;max-height:420px}
 .hero-banner img{width:100%;height:100%;object-fit:contain;display:block}
 .hero-banner iframe{width:100%;height:100%;border:none;display:block}
+.hero-banner.banner-photo{max-width:900px;aspect-ratio:auto;max-height:none;background:none}
+.hero-banner.banner-photo{border:none;border-radius:0;overflow:visible}
+.hero-banner.banner-photo img{height:auto;object-fit:cover;border-radius:var(--radius-lg)}
+.banner-photo .banner-caption{position:static;background:none;color:var(--text-tertiary);font-size:12.5px;text-align:center;padding:0.6rem 0 0;opacity:1}
 .hero-banner.banner-full{max-width:100%;border-radius:0;aspect-ratio:auto;max-height:none}
 .banner-caption{position:absolute;bottom:0;left:0;right:0;padding:8px 14px;background:linear-gradient(transparent,rgba(0,0,0,0.45));color:#fff;font-size:12px;font-style:italic;letter-spacing:0.02em;opacity:0.9}
 .banner-portrait-wrap{max-width:680px;margin:0 auto;padding:0 2rem 2.5rem}
@@ -161,6 +165,8 @@ img{max-width:100%}
 .insight{border-left:3px solid var(--accent);background:var(--bg-tertiary);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:1.15rem 1.35rem}
 .insight-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:0.5rem}
 .insight-text{font-size:17px;line-height:1.6}
+.insight-note{display:block;font-size:14px;color:var(--text-secondary);margin-top:0.35rem}
+.responsibility-list strong{color:var(--text-primary);font-weight:600}
 .flow{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 1.75rem}
 .flow-step{flex:1 1 105px;border:1px solid var(--border-tertiary);border-radius:var(--radius-md);padding:0.7rem 0.6rem;font-size:12px;line-height:1.4;text-align:center;min-width:0}
 .flow-step span{display:block;font-size:10px;color:var(--accent);margin-bottom:4px}

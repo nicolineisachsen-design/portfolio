@@ -195,7 +195,8 @@ function renderBanner(d) {
   if (d.bannerPosition) {
     return `<div class="banner-portrait-wrap"><div class="hero-banner banner-portrait">${media}</div></div>`;
   }
-  return `<div class="hero-banner${d.bannerFull ? " banner-full" : ""}">${media}</div>`;
+  // bannerPhoto: fotos vises i deres egne proportioner (ingen grå kanter)
+  return `<div class="hero-banner${d.bannerFull ? " banner-full" : ""}${d.bannerPhoto ? " banner-photo" : ""}">${media}</div>`;
 }
 
 // "Kort fortalt": min rolle og resultatet – til den travle læser.
