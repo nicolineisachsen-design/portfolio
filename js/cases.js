@@ -579,10 +579,10 @@ const cases = [
     areas: ["ux", "innovation"],
     tagClass: "tag-dtu",
     tag: { en: "DTU · Nordsjællands Hospital", da: "DTU · Nordsjællands Hospital" },
-    title: { en: "Redesigning a hospital patient instruction from scratch", da: "Redesign af en patientvejledning fra bunden" },
+    title: { en: "A new patient instruction the ward adopted", da: "En ny patientvejledning, som afsnittet tog i brug" },
     desc: {
-      en: "Unprepared patients caused delays and cancellations. Five ward visits, a co-creation workshop and four iterations led to a new colonoscopy instruction – adopted by the ward.",
-      da: "Uforberedte patienter skabte forsinkelser og aflysninger. Fem besøg, en co-creation workshop og fire iterationer førte til en ny udrensningsvejledning – som afsnittet tog i brug."
+      en: "Unprepared patients caused delays and cancellations. Five ward visits, a co-creation workshop and four iterations led to a new colonoscopy instruction – and the ward set up its own working group to implement it.",
+      da: "Uforberedte patienter skabte forsinkelser og aflysninger. Fem besøg, en co-creation workshop og fire iterationer førte til en ny udrensningsvejledning – og afsnittet nedsatte selv en arbejdsgruppe til at indføre den."
     },
     // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
     summary: {
@@ -591,30 +591,24 @@ const cases = [
     },
     skills: ["Cultural screening", "Co-creation", "Iterative design"],
     skillsDa: ["Kulturscreening", "Co-creation", "Iterativt design"],
-    img: `<img loading="lazy" decoding="async" src="embedded-4-1b7cbb2c.jpg" alt="Case: Redesigning a patient instruction at Nordsjællands Hospital" style="object-fit:cover; object-position:center center">`,
+    img: `<img loading="lazy" decoding="async" src="iok-praesentation.webp" alt="Presenting our findings to staff at Nordsjællands Hospital's Endoscopy unit">`,
     detail: {
       en: {
-        eyebrow: "DTU · Innovation in an Organisational Context", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Redesigning a hospital patient instruction from scratch",
+        eyebrow: "DTU · Nordsjællands Hospital", eyebrowStyle: "background:#9c2a20;color:#ffffff",
+        h1: "A new patient instruction the ward adopted",
         lead: "We spent a semester at the Endoscopy unit at Nordsjællands Hospital to understand why patients arrived unprepared – and redesigned the preparation instruction at the root of it.",
-        meta: [
-          ["Role", "Innovation & UX Researcher"],
-          ["Context", "DTU course project"],
-          ["Partner", "Nordsjællands Hospital Endoscopy"],
-          ["Methods", "Cultural screening, interviews, co-creation workshop, iterative design"],
-          ["Approach", "Design Thinking (Double Diamond)"],
-          ["Year", "2025"]
-        ],
-        bannerImg: "embedded-5-72db1d9e.jpg",
-        bannerPosition: "center 92%",
-        bannerCaption: "Cultural screening at the endoscopy ward — observing how the unit actually works",
+        meta: [["Role", "Innovation & UX Researcher"], ["Course", "DTU · Innovation in an Organisational Context"],
+          ["Partner", "Nordsjællands Hospital, Endoscopy"], ["Methods", "Cultural screening, interviews, co-creation workshop, iterative design"], ["Year", "2025"]],
+        bannerImg: "iok-praesentation.webp", bannerPhoto: true,
+        bannerCaption: "Presenting our findings to the ward’s staff and management.",
         sections: [
           {
             label: "Context", title: "A ward that kept getting the same phone call",
             paras: [
-              "The Endoscopy unit at Nordsjællands Hospital performs colonoscopies — a procedure that requires the patient to follow a preparation instruction in the days before the appointment. When they arrive unprepared, the procedure must be cancelled and rescheduled, costing the ward time and resources.",
-              "Secretaries reported that the most common reason patients called was to rebook — and the second most common was confusion about the preparation instruction itself. A patient had even created their own personal system to keep track of the steps. The instruction existed, but it was not working."
-            ]
+              "Before a colonoscopy, patients must follow a preparation instruction in the days leading up to it. If they arrive unprepared, the procedure is cancelled and rebooked.",
+              "The most common reason patients called was to rebook – and the second most common was confusion about the instruction. One patient had even created their own system to keep track of the steps. The instruction existed. It just did not work."
+            ],
+            images: [{ src: "iok-afsnittet.webp", alt: "Nicoline in the endoscopy ward during the cultural screening", caption: "On the ward during the cultural screening.", narrow: true }]
           },
           {
             type: "insight", label: "Problem statement",
@@ -622,97 +616,62 @@ const cases = [
           },
           {
             label: "Cultural screening", title: "Five visits to understand the ward from the inside", type: "flow",
-            paras: [
-              "Before deciding on a problem to solve, we needed to understand the ward as a system. We made five visits over several weeks, combining fly-on-the-wall observation, semi-structured interviews with staff, and spontaneous conversations.",
-              "We coded everything into categories, and three problem areas emerged: unprepared patients, busyness, and a shortage of space."
-            ],
-            steps: [
-              ["Observation", "Fly-on-the-wall visits to the ward across five sessions"],
-              ["Interviews", "Semi-structured conversations with nurses, secretaries and staff"],
-              ["Coding", "Themes coded into three problem areas"],
-              ["Presentation", "Findings shared with the ward — open dialogue with staff and management"]
-            ],
-            parasAfter: [
-              "After presenting our screening findings, the head nurse responded: \"Jeg bliver helt glad i hjerte over at høre hvordan i har oplevet vores kultur\" — a confirmation that we had read the ward accurately."
-            ],
-            images: [
-              { src: "embedded-6-6bead2df.jpg", alt: "Presenting cultural screening findings to ward staff", caption: "Presenting the cultural screening findings to staff and management. Five visits, three problem areas identified." }
-            ]
+            paras: ["Before choosing a problem, we wanted to understand the ward as a whole. Over five visits we observed daily work, interviewed staff and coded everything into themes."],
+            steps: [["Observation", "Five fly-on-the-wall visits"], ["Interviews", "Nurses, secretaries and other staff"], ["Coding", "Three problem areas: unprepared patients, busyness and lack of space"], ["Presentation", "Findings shared with staff and management"]],
+            parasAfter: ["We chose to focus on unprepared patients – the problem that hit both the ward and the patients most directly."]
           },
           {
-            type: "insight", label: "Direction",
-            text: "We narrowed our focus to unprepared patients — the problem with the most direct impact on the ward and on patients themselves."
+            type: "insight", label: "The head nurse, after our presentation",
+            text: "“Jeg bliver helt glad i hjertet over at høre, hvordan I har oplevet vores kultur.” <span class=\"insight-note\">(“It warms my heart to hear how you experienced our culture.”)</span>"
           },
           {
             label: "Workshop", title: "Co-creation with the people who knew the instruction best", type: "list",
-            paras: [
-              "We ran a co-creation workshop with secretaries and nursing staff. The goal was to gather empirical insight and creative input directly from the people who dealt with the confusion every day.",
-              "Three methods structured the session:"
-            ],
+            paras: ["Secretaries and nurses dealt with the confusion every day, so we invited them to a co-creation workshop with three exercises:"],
             items: [
-              "Value game — participants noted what made an instruction good or bad",
-              "Highlight game — participants marked what could be removed from the existing instruction",
-              "Create your own — each participant designed their own version of the instruction from scratch"
+              "<strong>Value game:</strong> what makes an instruction good or bad",
+              "<strong>Highlight game:</strong> what could be removed from the existing instruction",
+              "<strong>Create your own:</strong> each participant designed their own version from scratch"
             ],
-            parasAfter: [
-              "The workshop surfaced something unexpected: the highlight game opened an important discussion about knowledge sharing that had not come up in any of the interviews. Each participant's homemade version gave us a direct window into what they believed was essential — and what they had always assumed others understood."
-            ]
+            parasAfter: ["The highlight game sparked a discussion about knowledge sharing that none of the interviews had led to. And the participants’ own versions showed what they saw as essential – and what they simply assumed patients understood."]
           },
           {
             label: "Design", title: "Four iterations, two formats", type: "findings",
-            paras: ["Based on the workshop and interviews, we developed two parallel formats — a text-based version and a graphic-based version — and iterated each across four rounds of feedback with staff and patients."],
+            paras: ["We developed a text-based and a graphic version and improved both over four rounds of feedback with staff and patients."],
             headA: "Design goal", headB: "How we addressed it",
             rows: [
-              ["Make the instruction unambiguous for all patients", "Simplified language, removed ambiguous steps, added clear headings"],
-              ["Shorten the instruction", "Removed content staff identified as unnecessary in the highlight game"],
-              ["Make the most important information stand out", "Graphic version uses visual hierarchy to lead the patient step by step"],
-              ["Give patients something they could actually follow", "Each participant's homemade version informed the final structure"]
+              ["Make the instruction unambiguous for all patients", "Simpler language, no ambiguous steps, clear headings"],
+              ["Shorten the instruction", "Removed what staff marked as unnecessary in the highlight game"],
+              ["Make the most important information stand out", "The graphic version leads the patient step by step"],
+              ["Give patients something they can actually follow", "The participants’ own versions shaped the final structure"]
             ],
-            images: [
-              { src: "embedded-7-3bc5e838.jpg", alt: "Team in the hospital corridor during the iterative design phase", caption: "Checking in at the ward during the iterative design phase." }
-            ]
+            images: [{ src: "iok-ny-vejledning.webp", alt: "The four pages of the redesigned colonoscopy instruction", caption: "The redesigned instruction: clear steps, pictograms and fields for dates." }]
           },
           {
-            label: "Outcome", title: "Presented to the ward — and adopted",
-            paras: [
-              "We presented the process and the final instruction to the entire ward in a closing session. The instruction was distributed physically, and we facilitated an open dialogue about its content. We also presented an implementation plan and discussed how to anchor the new instruction going forward.",
-              "Before we left, the ward had already shown initiative: they formed a working group to manage the transition and take ownership of implementing the redesigned instruction."
-            ],
-            images: [
-              { src: "embedded-8-6c6a913c.jpg", alt: "Final presentation to the ward", caption: "Final presentation to the full ward team, including the implementation plan." }
-            ]
+            label: "Outcome", title: "Adopted – and anchored by the ward itself",
+            paras: ["We presented the new instruction and an implementation plan to the whole ward. Before we left, the staff had set up their own working group to manage the transition to the new instruction."]
           },
           {
             label: "Learning", title: "Involvement builds ownership",
-            paras: [
-              "The most important methodological insight from the project was that involving the ward at every stage — not just at the end — was what made the outcome stick. The head nurse's working group was not something we designed. It emerged because the staff had been part of the process from the beginning.",
-              "The project also taught me that stepping back is sometimes the right move. We changed direction twice: once narrowing our focus, once expanding it again when new evidence warranted it. Treating the process as genuinely iterative, rather than as a plan to execute, was what allowed the work to reflect what the ward actually needed."
-            ]
+            paras: ["The working group was not something we planned. It happened because the staff had been involved from the start – not just at the end. I also learned to change direction when needed: we narrowed our focus once and widened it again when new evidence called for it."]
           }
         ]
       },
       da: {
-        eyebrow: "DTU · Innovation i en Organisatorisk Kontekst", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Redesign af en patientvejledning fra bunden",
+        eyebrow: "DTU · Nordsjællands Hospital", eyebrowStyle: "background:#9c2a20;color:#ffffff",
+        h1: "En ny patientvejledning, som afsnittet tog i brug",
         lead: "Vi tilbragte et semester på Nordsjællands Hospital Endoskopi for at forstå, hvorfor patienter mødte uforberedte op – og redesignede udrensningsvejledningen, der lå til grund for det.",
-        meta: [
-          ["Rolle", "Innovation & UX Researcher"],
-          ["Kontekst", "DTU kursusprojekt"],
-          ["Samarbejde", "Nordsjællands Hospital Endoskopi"],
-          ["Metoder", "Kulturscreening, interviews, co-creation workshop, iterativt design"],
-          ["Tilgang", "Design Thinking (Double Diamond)"],
-          ["År", "2025"]
-        ],
-        bannerImg: "embedded-5-72db1d9e.jpg",
-        bannerPosition: "center 92%",
-        bannerCaption: "Cultural screening på endoskopiafdelingen — observationer af afsnittets hverdagspraksis",
+        meta: [["Rolle", "Innovation & UX Researcher"], ["Kursus", "DTU · Innovation i en organisatorisk kontekst"],
+          ["Samarbejde", "Nordsjællands Hospital, Endoskopi"], ["Metoder", "Kulturscreening, interviews, co-creation workshop, iterativt design"], ["År", "2025"]],
+        bannerImg: "iok-praesentation.webp", bannerPhoto: true,
+        bannerCaption: "Vi præsenterer vores fund for afsnittets personale og ledelse.",
         sections: [
           {
             label: "Kontekst", title: "Et afsnit, der fik det samme opkald igen og igen",
             paras: [
-              "Endoskopiafsnitttet på Nordsjællands Hospital udfører koloskopier — en procedure, der kræver, at patienten følger en udrensningsvejledning i dagene op til undersøgelsen. Når de møder uforberedte op, skal proceduren aflyses og bookes om, hvilket koster afsnittet tid og ressourcer.",
-              "Sekretærerne fortalte, at den hyppigste årsag til patientopkald var ombooking — og den næsthyppigste var forvirring om udrensningsvejledningen. En patient havde endda lavet sit eget personlige system for at holde styr på trinnene. Vejledningen fandtes, men den virkede ikke."
-            ]
+              "Før en koloskopi skal patienten følge en udrensningsvejledning i dagene op til undersøgelsen. Møder patienten uforberedt op, bliver undersøgelsen aflyst og booket om.",
+              "Den hyppigste årsag til patientopkald var ombooking – og den næsthyppigste var forvirring over vejledningen. En patient havde endda lavet sit eget system for at holde styr på trinnene. Vejledningen fandtes. Den virkede bare ikke."
+            ],
+            images: [{ src: "iok-afsnittet.webp", alt: "Nicoline i endoskopiafsnittet under kulturscreeningen", caption: "I afsnittet under kulturscreeningen.", narrow: true }]
           },
           {
             type: "insight", label: "Problemformulering",
@@ -720,72 +679,43 @@ const cases = [
           },
           {
             label: "Kulturscreening", title: "Fem besøg for at forstå afsnittet indefra", type: "flow",
-            paras: [
-              "Inden vi fastlagde et problem, skulle vi forstå afsnittet som et system. Vi gennemførte fem besøg over flere uger med en kombination af fly-on-the-wall-observation, semistrukturerede interviews med personalet og spontane samtaler.",
-              "Alt blev kodet i kategorier, og tre problemområder tegnede sig: uforberedte patienter, travlhed og pladsmangel."
-            ],
-            steps: [
-              ["Observation", "Fly on the wall observationer i afsnittet over fem sessioner"],
-              ["Interviews", "Semistrukturerede samtaler med sygeplejersker, sekretærer og personale"],
-              ["Kodning", "Temaer kodet til tre problemområder"],
-              ["Præsentation", "Fund præsenteret for afsnittet — åben dialog med personale og ledelse"]
-            ],
-            parasAfter: [
-              "Efter vi præsenterede vores screeningsfund, svarede oversygeplejersken: \"Jeg bliver helt glad i hjerte over at høre hvordan i har oplevet vores kultur\" — en bekræftelse på, at vi havde læst afsnittet rigtigt."
-            ],
-            images: [
-              { src: "embedded-6-6bead2df.jpg", alt: "Præsentation af kulturscreeningsfund for personalet", caption: "Præsentation af kulturscreeningsfundene for personale og ledelse. Fem besøg, tre problemområder identificeret." }
-            ]
+            paras: ["Før vi valgte et problem, ville vi forstå afsnittet som helhed. Over fem besøg observerede vi hverdagen, interviewede personalet og kodede det hele i temaer."],
+            steps: [["Observation", "Fem besøg som flue på væggen"], ["Interviews", "Sygeplejersker, sekretærer og øvrigt personale"], ["Kodning", "Tre problemområder: uforberedte patienter, travlhed og pladsmangel"], ["Præsentation", "Fund delt med personale og ledelse"]],
+            parasAfter: ["Vi valgte at fokusere på uforberedte patienter – det problem, der ramte både afsnittet og patienterne mest direkte."]
           },
           {
-            type: "insight", label: "Retning",
-            text: "Vi indsnævrede vores fokus til uforberedte patienter — det problem med den mest direkte konsekvens for afsnittet og for patienterne selv."
+            type: "insight", label: "Oversygeplejersken, efter vores præsentation",
+            text: "“Jeg bliver helt glad i hjertet over at høre, hvordan I har oplevet vores kultur.”"
           },
           {
             label: "Workshop", title: "Co-creation med dem, der kendte vejledningen bedst", type: "list",
-            paras: [
-              "Vi afholdt en co-creation workshop med sekretærer og sygeplejersker. Formålet var at samle empirisk indsigt og kreativt input direkte fra dem, der håndterede forvirringen til hverdag.",
-              "Tre metoder strukturerede sessionen:"
-            ],
+            paras: ["Sekretærer og sygeplejersker håndterede forvirringen hver dag, så vi inviterede dem til en co-creation workshop med tre øvelser:"],
             items: [
-              "Value game — deltagerne noterede, hvad der gør en vejledning god hhv. dårlig",
-              "Highlight game — deltagerne markerede, hvad der kunne fjernes fra den eksisterende vejledning",
-              "Skab din egen vejledning — hver deltager designede sin egen version af vejledningen fra bunden"
+              "<strong>Value game:</strong> hvad gør en vejledning god eller dårlig",
+              "<strong>Highlight game:</strong> hvad kan fjernes fra den nuværende vejledning",
+              "<strong>Lav din egen:</strong> hver deltager designede sin egen version fra bunden"
             ],
-            parasAfter: [
-              "Workshoppen afslørede noget uventet: highlightspillet åbnede en vigtig diskussion om videndeling, der ikke var dukket op i nogen af interviewene. Hver deltagers hjemmelavede version gav os et direkte indblik i, hvad de anså for uundværligt — og hvad de altid havde antaget, at andre forstod."
-            ]
+            parasAfter: ["Highlight-øvelsen åbnede en diskussion om videndeling, som ingen af interviewene havde ført til. Og deltagernes egne versioner viste, hvad de anså for uundværligt – og hvad de bare gik ud fra, at patienterne forstod."]
           },
           {
             label: "Design", title: "Fire iterationer, to formater", type: "findings",
-            paras: ["Med afsæt i workshop og interviews udviklede vi to parallelle formater — en tekstbaseret og en grafisk version — og itererede begge over fire feedback-runder med personale og patienter."],
-            headA: "Designmål", headB: "Hvordan vi løste det",
+            paras: ["Vi udviklede en tekstbaseret og en grafisk version og forbedrede begge over fire feedbackrunder med personale og patienter."],
+            headA: "Designmål", headB: "Sådan løste vi det",
             rows: [
-              ["Gøre vejledningen entydig for alle patienter", "Forenklet sprog, fjernet tvetydige trin, tilføjet klare overskrifter"],
-              ["Forkorte vejledningen", "Fjernet indhold, som personalet identificerede som unødvendigt i highlightspillet"],
-              ["Fremhæve den vigtigste information", "Den grafiske version bruger visuel hierarki til at lede patienten trin for trin"],
-              ["Give patienterne noget de faktisk kunne følge", "Hver deltagers hjemmelavede version informerede den endelige struktur"]
+              ["Gøre vejledningen entydig for alle patienter", "Enklere sprog, ingen tvetydige trin, klare overskrifter"],
+              ["Gøre vejledningen kortere", "Fjernede det, personalet markerede som unødvendigt i highlight-øvelsen"],
+              ["Få det vigtigste til at stå frem", "Den grafiske version leder patienten trin for trin"],
+              ["Give patienterne noget, de faktisk kan følge", "Deltagernes egne versioner formede den endelige struktur"]
             ],
-            images: [
-              { src: "embedded-7-3bc5e838.jpg", alt: "Gruppen i hospitalsgangen under det iterative designforløb", caption: "Opfølgning i afsnittet under det iterative designforløb." }
-            ]
+            images: [{ src: "iok-ny-vejledning.webp", alt: "De fire sider i den redesignede udrensningsvejledning", caption: "Den redesignede vejledning: tydelige trin, piktogrammer og felter til datoer." }]
           },
           {
-            label: "Resultat", title: "Præsenteret for afsnittet — og taget i brug",
-            paras: [
-              "Vi præsenterede processen og den endelige vejledning for hele afsnittet i en afsluttende session. Vejledningen blev udleveret fysisk, og vi faciliterede en åben dialog om indholdet. Vi præsenterede også en implementeringsplan og drøftede, hvordan den nye vejledning kunne forankres.",
-              "Allerede inden vi forlod afsnittet, havde personalet taget initiativ: de dannede en arbejdsgruppe til at stå for overgangen og tage ejerskab over implementeringen af den redesignede vejledning."
-            ],
-            images: [
-              { src: "embedded-8-6c6a913c.jpg", alt: "Afsluttende præsentation for afsnittet", caption: "Afsluttende præsentation for hele afsnittet inkl. implementeringsplan." }
-            ]
+            label: "Resultat", title: "Taget i brug – og forankret af afsnittet selv",
+            paras: ["Vi præsenterede den nye vejledning og en implementeringsplan for hele afsnittet. Inden vi forlod afsnittet, havde personalet selv nedsat en arbejdsgruppe, der skulle stå for overgangen til den nye vejledning."]
           },
           {
             label: "Læring", title: "Involvering skaber ejerskab",
-            paras: [
-              "Den vigtigste metodiske indsigt fra projektet var, at det at inddrage afsnittet i hele forløbet — ikke kun til sidst — var det, der fik resultatet til at holde. Oversygeplejerskens arbejdsgruppe var ikke noget, vi designede. Den opstod, fordi personalet havde været en del af processen fra begyndelsen.",
-              "Projektet lærte mig også, at det at tage et skridt tilbage ind imellem er det rigtige. Vi ændrede retning to gange: én gang indsnævrede vi fokus, én gang udvidede vi det igen, da ny evidens berettigede det. At behandle processen som genuint iterativ — frem for som en plan, der skulle eksekveres — var det, der lod arbejdet afspejle, hvad afsnittet faktisk havde brug for."
-            ]
+            paras: ["Arbejdsgruppen var ikke noget, vi havde planlagt. Den opstod, fordi personalet havde været med fra begyndelsen – ikke kun til sidst. Jeg lærte også at turde skifte retning: Vi indsnævrede fokus én gang og udvidede det igen, da ny viden gjorde det nødvendigt."]
           }
         ]
       }
