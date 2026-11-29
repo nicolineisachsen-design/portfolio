@@ -16,7 +16,8 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
-<link href="css/style.css" rel="stylesheet"/>
+<!-- Når CSS/JS ændres: skift v=… herunder, så browsere henter den nye version -->
+<link href="css/style.css?v=20261129" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" data-da="Spring til indhold" data-en="Skip to content" href="#main">Skip to content</a>
@@ -98,12 +99,13 @@
 <p class="more-intro" data-da="Kortere kursusprojekter inden for produktinnovation og iværksætteri." data-en="Shorter course projects in product innovation and entrepreneurship.">Shorter course projects in product innovation and entrepreneurship.</p>
 <div class="more-grid" id="more-cases"></div>
 </section>
-<section aria-labelledby="ai-title" class="ai-home" id="ai">
-<div class="ai-home-inner">
-<div class="ai-home-text">
+<div class="ai-band">
+<section aria-labelledby="ai-title" class="section ai-home" id="ai">
+<div class="section-head">
 <p class="eyebrow" data-da="Sådan arbejder jeg" data-en="How I work">How I work</p>
 <h2 class="h-section" data-da="AI i mit arbejde" data-en="AI in my work" id="ai-title">AI in my work</h2>
-<p class="ai-home-lead" data-da="Jeg bruger AI til at arbejde hurtigere på de tunge dele af research. Jeg bestemmer, hvad den får, tjekker det, den giver tilbage, og står inde for resultatet." data-en="I use AI to work faster on the heavy parts of research. I decide what it gets, check what comes back, and stand behind the result.">I use AI to work faster on the heavy parts of research. I decide what it gets, check what comes back, and stand behind the result.</p>
+<p class="section-lead" data-da="Jeg bruger AI til at arbejde hurtigere på de tunge dele af research. Jeg bestemmer, hvad den får, tjekker det, den giver tilbage, og står inde for resultatet." data-en="I use AI to work faster on the heavy parts of research. I decide what it gets, check what comes back, and stand behind the result.">I use AI to work faster on the heavy parts of research. I decide what it gets, check what comes back, and stand behind the result.</p>
+</div>
 <!-- AI-KURSUSBEVIS: Upload beviset som PDF (fx ai-kursusbevis.pdf), skriv kursusnavn,
      udbyder og dato ind herunder på både dansk og engelsk, og slet ordet "hidden". -->
 <a class="ai-cert" hidden href="ai-kursusbevis.pdf" rel="noopener" target="_blank">
@@ -111,38 +113,40 @@
 <span><strong data-da="Kursusbevis: [Kursusnavn]" data-en="Certificate: [Course name]">Certificate: [Course name]</strong>
 <small data-da="[Udbyder] · [Måned år]" data-en="[Provider] · [Month year]">[Provider] · [Month year]</small></span>
 </a>
-<p class="ai-home-h" data-da="Se det i praksis" data-en="See it in practice">See it in practice</p>
-<div class="ai-home-links">
-<a class="ai-link" href="#/case/demant"><span data-da="Researchsyntese hos Demant" data-en="Research synthesis at Demant">Research synthesis at Demant</span> <i aria-hidden="true" class="ti ti-arrow-right"></i></a>
-<a class="ai-link" href="#/case/bachelor"><span data-da="Workshopidéer til visuelle koncepter" data-en="Workshop ideas into visual concepts">Workshop ideas into visual concepts</span> <i aria-hidden="true" class="ti ti-arrow-right"></i></a>
-</div>
-</div>
-<div class="ai-home-lists">
-<div class="aix2-split">
-<div class="aix2-side ai">
-<h3 data-da="AI hjælper mig med" data-en="AI helps me with">AI helps me with</h3>
-<ul>
+<div class="value-grid">
+<article class="value-card">
+<i aria-hidden="true" class="ti ti-sparkles value-icon"></i>
+<h3 class="value-title" data-da="AI hjælper mig med" data-en="AI helps me with">AI helps me with</h3>
+<ul class="ai-list">
 <li data-da="At organisere interview- og feltnoter" data-en="Organising interview and field notes">Organising interview and field notes</li>
 <li data-da="At gruppere feedback og foreslå mønstre" data-en="Grouping feedback and suggesting patterns">Grouping feedback and suggesting patterns</li>
-<li data-da="At visualisere idéer som storyboards og tidlige visuelle MVP'er" data-en="Visualising ideas as storyboards and early visual MVPs">Visualising ideas as storyboards and early visual MVPs</li>
+<li data-da="At visualisere idéer som storyboards og tidlige MVP&#x27;er" data-en="Visualising ideas as storyboards and early MVPs">Visualising ideas as storyboards and early MVPs</li>
 <li data-da="Kode og sproglig gennemgang" data-en="Code and language review">Code and language review</li>
 </ul>
-</div>
-<div class="aix2-side me">
-<h3 data-da="Det gør jeg altid selv" data-en="I always do myself">I always do myself</h3>
-<ul>
+</article>
+<article class="value-card">
+<i aria-hidden="true" class="ti ti-user-check value-icon"></i>
+<h3 class="value-title" data-da="Det gør jeg altid selv" data-en="I always do myself">I always do myself</h3>
+<ul class="ai-list">
 <li data-da="Tale med brugere og køre tests" data-en="Talking to users and running tests">Talking to users and running tests</li>
 <li data-da="Vurdere, hvad fundene betyder" data-en="Deciding what the findings mean">Deciding what the findings mean</li>
 <li data-da="Formulere og præsentere anbefalinger" data-en="Writing and presenting recommendations">Writing and presenting recommendations</li>
-<li data-da="Tjekke hvert AI-forslag" data-en="Checking every AI suggestion">Checking every AI suggestion</li>
+<li data-da="Tjekke hvert AI-forslag mod kildematerialet" data-en="Checking every AI suggestion against the source material">Checking every AI suggestion against the source material</li>
 </ul>
+</article>
+<article class="value-card">
+<i aria-hidden="true" class="ti ti-eye value-icon"></i>
+<h3 class="value-title" data-da="Se det i praksis" data-en="See it in practice">See it in practice</h3>
+<p class="value-text" data-da="Begge cases viser, hvad AI gjorde, og hvad jeg selv besluttede." data-en="Both cases show what AI did, and what I decided myself.">Both cases show what AI did, and what I decided myself.</p>
+<div class="ai-links">
+<a class="value-proof" href="#/case/demant"><span data-da="Researchsyntese · Demant" data-en="Research synthesis · Demant">Research synthesis · Demant</span> <i aria-hidden="true" class="ti ti-arrow-right"></i></a>
+<a class="value-proof" href="#/case/bachelor"><span data-da="Workshopidéer til koncepter · Bachelor" data-en="Workshop ideas to concepts · Bachelor">Workshop ideas to concepts · Bachelor</span> <i aria-hidden="true" class="ti ti-arrow-right"></i></a>
 </div>
+</article>
 </div>
-<p class="aix2-check" data-da="Hvert mønster, AI foreslår, tjekkes mod kildematerialet, før jeg bruger det." data-en="Every pattern AI suggests is checked against the source material before I use it.">Every pattern AI suggests is checked against the source material before I use it.</p>
-<p class="ai-home-tools" data-da="Værktøjer: Claude, ChatGPT, Copilot · Figma, Miro, Canva. Også denne portefølje er bygget med AI som sparringspartner." data-en="Tools: Claude, ChatGPT, Copilot · Figma, Miro, Canva. This portfolio was also built with AI as a sparring partner.">Tools: Claude, ChatGPT, Copilot · Figma, Miro, Canva. This portfolio was also built with AI as a sparring partner.</p>
-</div>
-</div>
+<p class="value-note" data-da="Værktøjer: Claude, ChatGPT, Copilot · Figma, Miro, Canva" data-en="Tools: Claude, ChatGPT, Copilot · Figma, Miro, Canva">Tools: Claude, ChatGPT, Copilot · Figma, Miro, Canva</p>
 </section>
+</div>
 <div class="home-reference">
 <div class="reference-card">
 <i aria-hidden="true" class="ti ti-quote reference-quote-icon"></i>
@@ -385,8 +389,8 @@
 <a href="https://linkedin.com/in/nicoline-lodahl" rel="noopener" target="_blank">linkedin.com/in/nicoline-lodahl <i aria-hidden="true" class="ti ti-external-link"></i></a>
 </div>
 </footer>
-<script src="js/cases.js"></script>
-<script src="js/app.js"></script>
+<script src="js/cases.js?v=20261129"></script>
+<script src="js/app.js?v=20261129"></script>
 <script async="" data-goatcounter="https://nicolineisachsen.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
