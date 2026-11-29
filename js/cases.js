@@ -28,7 +28,7 @@ const cases = [
       en: {
         eyebrow: "Demant · Internship", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
         h1: "Comparing first-time experiences with AirPods Pro 2 and Oticon Intent",
-        lead: "Apple's Hearing Aid feature in AirPods Pro 2 introduced a more accessible entry point for people who suspected hearing loss but had not yet chosen a traditional hearing aid. During my internship at Demant, I led an exploratory study examining how first-time users experienced Apple's self-guided solution compared with a professionally fitted Oticon Intent. The goal was not to determine an overall winner, but to understand how the two user journeys shaped comfort, confidence, sound quality and acceptance.",
+        lead: "During my internship at Demant, I led a study of how first-time users experience Apple's self-guided hearing solution compared with a professionally fitted Oticon Intent.",
         meta: [
           ["Role", "UX Researcher"],
           ["Project", "Internship study at Demant"],
@@ -101,7 +101,7 @@ const cases = [
       da: {
         eyebrow: "Demant · Praktik", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
         h1: "Førstegangsoplevelsen med AirPods Pro 2 og Oticon Intent",
-        lead: "Apples Hearing Aid-funktion i AirPods Pro 2 gav en mere tilgængelig indgang for mennesker, der havde mistanke om høretab, men endnu ikke havde valgt et traditionelt høreapparat. Under min praktik hos Demant stod jeg for et eksplorativt studie af, hvordan førstegangsbrugere oplevede Apples selvbetjente løsning sammenlignet med et professionelt tilpasset Oticon Intent. Formålet var ikke at kåre en vinder, men at forstå, hvordan de to forløb påvirkede komfort, tryghed, lydkvalitet og accept.",
+        lead: "Under min praktik hos Demant stod jeg for et studie af, hvordan førstegangsbrugere oplever Apples selvbetjente høreløsning sammenlignet med et professionelt tilpasset Oticon Intent.",
         meta: [
           ["Rolle", "UX Researcher"],
           ["Projekt", "Praktikstudie hos Demant"],
