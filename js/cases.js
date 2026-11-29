@@ -22,7 +22,7 @@ const cases = [
     },
     skills: ["Study design", "User Recruitment", "Qualitative Analysis"],
     skillsDa: ["Studiedesign", "Brugerrekruttering", "Kvalitativ analyse"],
-    img: `<img loading="lazy" decoding="async" src="aipods-vs-oticon.png" alt="AirPods Pro 2 and Oticon Intent">`,
+    img: `<img loading="lazy" decoding="async" src="airpods-vs-oticon-card.webp" alt="AirPods Pro 2 and Oticon Intent">`,
     detail: {
       en: {
         eyebrow: "Demant · Internship", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
@@ -35,7 +35,7 @@ const cases = [
           ["Methods", "Product trials, semi-structured interviews, comparative evaluation"],
           ["Year", "2025"]
         ],
-        bannerImg: "case-airpods-vs-oticon.png",
+        bannerImg: "airpods-vs-oticon-banner.webp",
         sections: [
           {
             label: "Context", title: "Why this mattered to Demant",
@@ -121,7 +121,7 @@ const cases = [
           ["Metoder", "Produkttest, semistrukturerede interviews, sammenlignende evaluering"],
           ["År", "2025"]
         ],
-        bannerImg: "case-airpods-vs-oticon.png",
+        bannerImg: "airpods-vs-oticon-banner.webp",
         sections: [
           {
             label: "Kontekst", title: "Hvorfor det betød noget for Demant",
@@ -215,7 +215,7 @@ const cases = [
     },
     skills: ["Feature adoption", "Concept development", "Usability testing"],
     skillsDa: ["Udbredelse af funktion", "Konceptudvikling", "Brugertest"],
-    img: `<img loading="lazy" decoding="async" src="./tap-kontrol.png" alt="Tap control for hearing aids">`,
+    img: `<img loading="lazy" decoding="async" src="tap-kontrol.webp" alt="Tap control for hearing aids">`,
     detail: {
       en: {
         eyebrow: "Demant · Bachelor project", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
@@ -262,7 +262,7 @@ const cases = [
               "The independent convergence gave us confidence that in-app guidance was the right direction to prototype and test."
             ],
             images: [
-              { src: "workshop-users.png", alt: "Workshop with hearing aid users", caption: "Workshop with hearing aid users. Participants have been anonymised." }
+              { src: "workshop-users.webp", alt: "Workshop with hearing aid users", caption: "Workshop with hearing aid users. Participants have been anonymised." }
             ]
           },
           {
@@ -357,7 +357,7 @@ const cases = [
               "At de to grupper nåede frem til det samme uafhængigt af hinanden gav os tillid til, at vejledning i appen var den rigtige retning at prototype og teste."
             ],
             images: [
-              { src: "workshop-users.png", alt: "Workshop med høreapparatbrugere", caption: "Workshop med høreapparatbrugere. Deltagerne er anonymiseret." }
+              { src: "workshop-users.webp", alt: "Workshop med høreapparatbrugere", caption: "Workshop med høreapparatbrugere. Deltagerne er anonymiseret." }
             ]
           },
           {
@@ -426,7 +426,7 @@ const cases = [
     },
     skills: ["Figma", "Usability testing", "Wireframes"],
     skillsDa: ["Figma", "Brugertest", "Wireframes"],
-    img: `<img loading="lazy" decoding="async" src="Rejsekort.png" alt="Digital Rejsekort app concept">`,
+    img: `<img loading="lazy" decoding="async" src="rejsekort.webp" alt="Digital Rejsekort app concept">`,
     detail: {
       en: {
         eyebrow: "DTU · Interaction Design", eyebrowStyle: "background:#9c2a20;color:#ffffff",
@@ -436,7 +436,7 @@ const cases = [
           ["Approach", "Design Thinking (Double Diamond)"], ["Team", "4 people"], ["Year", "2024"]],
         methodTags: ["Ethnographic observations", "Generative workshop", "Value Proposition Canvas", "Storyboard", "Task flow", "Iterative usability testing (4 rounds)"],
         bannerFull: true,
-        bannerImg: "embedded-3-83b596f4.jpg",
+        bannerImg: "rejsekort-banner.webp",
         context: [
           "Users encounter several friction points with the Rejsekort: readers may be out of order or poorly placed, checking in multiple travellers can be difficult, and forgetting to check out often requires navigating a complicated website afterwards.",
           "The system is also unintuitive for new users: should you swipe the card past or hold it still? And check-in and check-out readers share the same blue colour, making them hard to distinguish from a distance."
@@ -467,7 +467,7 @@ const cases = [
           ["Tilgang", "Design Thinking (Double Diamond)"], ["Team", "4 personer"], ["År", "2024"]],
         methodTags: ["Etnografiske observationer", "Generativ workshop", "Value Proposition Canvas", "Storyboard", "Opgaveflow", "Iterativ brugertest (4 runder)"],
         bannerFull: true,
-        bannerImg: "embedded-3-83b596f4.jpg",
+        bannerImg: "rejsekort-banner.webp",
         context: [
           "Brugerne møder flere friktionspunkter med Rejsekortet: standere kan være ude af drift eller placeret uhensigtsmæssigt, og et glemt check-ud kræver ofte, at man navigerer på en kompliceret hjemmeside bagefter.",
           "Systemet er heller ikke intuitivt for nye brugere: skal man swipe kortet forbi eller holde det stille? Og check-in og check-ud-standere har samme blå farve, så de er svære at skelne på afstand."
@@ -509,14 +509,14 @@ const cases = [
     },
     skills: ["Design Thinking", "MVP", "Pitch"],
     skillsDa: ["Design Thinking", "MVP", "Pitch"],
-    img: `<img loading="lazy" decoding="async" src="./Napz.png" alt="NapZ – cuddly toy with soothing sounds">`,
+    img: `<img loading="lazy" decoding="async" src="napz.webp" alt="NapZ – cuddly toy with soothing sounds">`,
     detail: {
       en: {
         eyebrow: "DTU · Product innovation", eyebrowStyle: "background:#9c2a20;color:#ffffff",
         h1: "NapZ: From idea to a Letter of Intent from BabySam",
         lead: "Can you build a strong emotional connection into a product? We developed a cuddly toy that plays the mother's heartbeat — and took it all the way from idea to validated concept.",
         meta: [["Role", "Product innovation & UX"], ["Method", "Design Thinking (Double Diamond), Lean Startup"], ["Result", "Won pitch + LOI"], ["Year", "2024"]],
-        bannerImg: "Napz banner.png",
+        bannerImg: "napz-banner.webp",
         context: [
           "We worked through the entire innovation process from idea development to validating a finished concept, driven by Design Thinking and Lean Startup principles.",
           "Through market research, we identified a growing demand for personalised products — this inspired a cuddly toy where mothers can record and play back their own heartbeat."
@@ -544,7 +544,7 @@ const cases = [
         h1: "NapZ: Fra idé til et Letter of Intent fra BabySam",
         lead: "Kan man bygge en stærk følelsesmæssig forbindelse ind i et produkt? Vi udviklede en bamse, der afspiller moderens hjertelyd — og tog den hele vejen fra idé til valideret koncept.",
         meta: [["Rolle", "Produktinnovation & UX"], ["Metode", "Design Thinking (Double Diamond), Lean Startup"], ["Resultat", "Vandt pitch + LOI"], ["År", "2024"]],
-        bannerImg: "Napz banner.png",
+        bannerImg: "napz-banner.webp",
         context: [
           "Vi arbejdede med hele innovationsprocessen fra idéudvikling til validering af et færdigt koncept, drevet af Design Thinking og Lean Startup-principper.",
           "Gennem markedsresearch identificerede vi en stigende efterspørgsel efter personlige produkter — det inspirerede til en bamse, hvor mødre kan optage og afspille deres egen hjertelyd."
@@ -586,7 +586,7 @@ const cases = [
     },
     skills: ["Product innovation", "Sustainability", "Pitch"],
     skillsDa: ["Produktinnovation", "Bæredygtighed", "Pitch"],
-    img: `<img loading="lazy" decoding="async" src="./oceansplate.png" alt="Sustainable product concept Oceansplate">`,
+    img: `<img loading="lazy" decoding="async" src="oceansplate.webp" alt="Sustainable product concept Oceansplate">`,
     detail: {
       en: {
         eyebrow: "DTU · Product innovation", eyebrowStyle: "background:#9c2a20;color:#ffffff",
@@ -594,7 +594,7 @@ const cases = [
         lead: "Drawing on the UN Sustainable Development Goals, we developed a sustainable alternative to traditional disposable tableware made from cardboard and plastic, using seaweed as a raw material.",
         meta: [["Role", "Product innovation & Sustainability"], ["Context", "DTU · Green Entrepreneurship"],
           ["Approach", "Design Thinking (Double Diamond), Lean Startup"], ["Result", "Presented at Grøn Dyst"], ["Year", "2024"]],
-        bannerImg: "Oceanplate banner.png",
+        bannerImg: "oceanplate-banner.webp",
         context: [
           "The project began with an opportunity to reduce the use of conventional cardboard and plastic disposable tableware by exploring seaweed as an alternative material.",
           "We investigated the material's properties, production possibilities and economic sustainability, with a focus on making the solution competitive on both price and quality."
@@ -622,7 +622,7 @@ const cases = [
         h1: "Bæredygtigt produktkoncept: tang som alternativ til engangsservice",
         lead: "Med udgangspunkt i FN's verdensmål udviklede vi et bæredygtigt alternativ til traditionel engangsservice af pap og plast med tang som råmateriale.",
         meta: [["Rolle", "Produktinnovation & Bæredygtighed"], ["Kontekst", "DTU · Grøn Entreprenørskab"], ["Tilgang", "Design Thinking (Double Diamond), Lean Startup"], ["Resultat", "Præsenteret ved Grøn Dyst"], ["År", "2024"]],
-        bannerImg: "Oceanplate banner.png",
+        bannerImg: "oceanplate-banner.webp",
         context: [
           "Projektet tog afsæt i en mulighed for at reducere brugen af traditionel engangsservice af pap og plast ved at undersøge tang som et alternativt materiale.",
           "Vi undersøgte materialets egenskaber, produktionsmuligheder og økonomiske bæredygtighed med fokus på at gøre løsningen konkurrencedygtig på både pris og kvalitet."
