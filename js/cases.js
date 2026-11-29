@@ -61,8 +61,7 @@ const cases = [
             label: "Findings", title: "Discretion is not only about how visible a device is",
             paras: [
               "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
-              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person.",
-              "The rest of the findings, including how the two products compared on individual areas and the recommendations that followed, stay with Demant."
+              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person."
             ]
           },
           {
@@ -135,8 +134,7 @@ const cases = [
             label: "Fund", title: "Diskretion handler ikke kun om, hvor synligt et apparat er",
             paras: [
               "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
-              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på.",
-              "Resten af fundene, herunder hvordan de to produkter klarede sig på de enkelte områder og de anbefalinger, der fulgte, bliver hos Demant."
+              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på."
             ]
           },
           {
@@ -407,7 +405,7 @@ const cases = [
     detail: {
       en: {
         eyebrow: "DTU · Interaction Design", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Human-centred design of a digital transit card solution",
+        h1: "A digital Rejsekort, tested in four rounds",
         lead: "The physical Rejsekort is often one of the last cards left in the wallet. In the Interaction Design course, we designed a digital solution from scratch through research and four rounds of usability testing.",
         meta: [["Role", "UX Designer"], ["Type", "Course project"],
           ["Approach", "Design Thinking (Double Diamond)"], ["Team", "4 people"], ["Year", "2024"]],
@@ -438,7 +436,7 @@ const cases = [
       },
       da: {
         eyebrow: "DTU · Interaktionsdesign", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Brugercentreret design af digital rejsekortsløsning",
+        h1: "Et digitalt Rejsekort, testet i fire runder",
         lead: "Det fysiske Rejsekort er ofte et af de sidste kort tilbage i pungen. I faget Interaction Design designede vi en digital løsning fra grunden gennem research og fire runder brugertest.",
         meta: [["Rolle", "UX Designer"], ["Type", "Kursusprojekt"],
           ["Tilgang", "Design Thinking (Double Diamond)"], ["Team", "4 personer"], ["År", "2024"]],
@@ -451,8 +449,8 @@ const cases = [
         ],
         processIntro: "Vi udviklede løsningen gennem en iterativ research- og designproces og forbedrede den på tværs af fire runder brugertest.",
         process: [
-          ["Feltobservationer", "Korte etnografiske observationer på togstationer og i busser. Vi kortlagde hvordan folk interagerede med validatorer, navigerede apps og håndterede deres kort — for at validere identificerede smertepunkter inden design.emer."],
-          ["Generativ workshop", "En toTimers workshop med 8 brugere. Vi brugte Draw Toast til at afdække mentale modeller, en Impact–Effort Matrix til at prioritere idéer og åben idégenerering til at definere hvad en digital løsning skulle gøre."],
+          ["Feltobservationer", "Korte etnografiske observationer på togstationer og i busser. Vi kortlagde hvordan folk interagerede med validatorer, navigerede apps og håndterede deres kort — for at validere identificerede smertepunkter inden designarbejdet."],
+          ["Generativ workshop", "En to timers workshop med 8 brugere. Vi brugte Draw Toast til at afdække mentale modeller, en Impact–Effort Matrix til at prioritere idéer og åben idégenerering til at definere hvad en digital løsning skulle gøre."],
           ["Konceptudvikling", "Value Proposition Canvas til at afklare brugerbehov, service blueprint til at kortlægge hele rejsen, storyboard til at teste fortællingen og opgaveflow til at definere interaktionsstrukturen."],
           ["Iterativ brugertest", "Fire runder brugertest på en papirprototype — hver runde med nye deltagere (erfarne og førstegangskort), efterfulgt af målrettede revisioner inden næste runde."]
         ],
