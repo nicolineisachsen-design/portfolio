@@ -591,7 +591,7 @@ const cases = [
     },
     skills: ["Cultural screening", "Co-creation", "Iterative design"],
     skillsDa: ["Kulturscreening", "Co-creation", "Iterativt design"],
-    img: `<img loading="lazy" decoding="async" src="iok-praesentation.webp" alt="Presenting our findings to staff at Nordsjællands Hospital's Endoscopy unit">`,
+    img: `<img loading="lazy" decoding="async" src="embedded-4-1b7cbb2c.jpg" alt="Case: Redesigning a patient instruction at Nordsjællands Hospital" style="object-fit:cover; object-position:center top">`,
     detail: {
       en: {
         eyebrow: "DTU · Nordsjællands Hospital", eyebrowStyle: "background:#9c2a20;color:#ffffff",
