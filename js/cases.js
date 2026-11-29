@@ -12,13 +12,13 @@ const cases = [
     tag: { en: "Demant · Internship", da: "Demant · Praktik" },
     title: { en: "Comparing first-time experiences with two hearing solutions", da: "Førstegangsoplevelsen med to høreløsninger" },
     desc: {
-      en: "I led a three-visit study with 8 first-time users comparing a self-guided and a professionally fitted hearing solution – and presented the findings to 50+ stakeholders.",
-      da: "Jeg stod for et studie med tre besøg hos 8 førstegangsbrugere, der sammenlignede en selvbetjent og en professionelt tilpasset høreløsning – og præsenterede fundene for 50+ interessenter."
+      en: "I was given ownership of a study comparing a self-guided and a professionally fitted hearing solution: 8 first-time users, 24 test sessions and findings presented to 50+ colleagues in R&D.",
+      da: "Jeg fik ansvaret for et studie, der sammenlignede en selvbetjent og en professionelt tilpasset høreløsning: 8 førstegangsbrugere, 24 testsessioner og fund præsenteret for 50+ kolleger i R&D."
     },
     // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
     summary: {
-      en: ["Understand how first-time users experience a self-guided versus a professionally fitted hearing solution.", "Led the study: design, recruitment, all interviews, analysis and presentation.", "Findings presented to 50+ stakeholders across two sessions. Detailed results stay with Demant."],
-      da: ["Forstå, hvordan førstegangsbrugere oplever en selvbetjent og en professionelt tilpasset høreløsning.", "Stod for studiet: design, rekruttering, alle interviews, analyse og præsentation.", "Fund præsenteret for 50+ interessenter over to sessioner. De detaljerede resultater bliver hos Demant."]
+      en: ["Understand how first-time users experience a self-guided versus a professionally fitted hearing solution.", "Given ownership of the study: design, recruitment, 24 test sessions, input from ~15 specialists, analysis and presentation.", "Findings presented to 50+ colleagues in R&D across two sessions. Detailed results stay with Demant."],
+      da: ["Forstå, hvordan førstegangsbrugere oplever en selvbetjent og en professionelt tilpasset høreløsning.", "Fik ansvaret for hele studiet: design, rekruttering, 24 testsessioner, input fra ~15 specialister, analyse og præsentation.", "Fund præsenteret for 50+ kolleger i R&D over to sessioner. De detaljerede resultater bliver hos Demant."]
     },
     skills: ["Study design", "User Recruitment", "Qualitative Analysis"],
     skillsDa: ["Studiedesign", "Brugerrekruttering", "Kvalitativ analyse"],
@@ -65,7 +65,8 @@ const cases = [
             label: "Project scope", title: "Study at a glance", type: "stats",
             items: [
               ["8", "first-time users"],
-              ["3", "visits per participant"],
+              ["24", "test sessions (3 per participant)"],
+              ["~15", "specialists involved across the organisation"],
               ["6", "comparison areas"],
               ["50+", "stakeholders reached across two sessions"]
             ],
@@ -83,6 +84,13 @@ const cases = [
               "Presenting findings and recommendations to more than 50 stakeholders across two sessions"
             ],
             parasAfter: ["Hearing tests and the professional fitting of Oticon Intent were carried out by an audiologist."]
+          },
+          {
+            type: "story", label: "Ownership", title: "The project I grew the most from",
+            paras: [
+              "My supervisor trusted me to drive the study and gave me the freedom to plan the work, make decisions and reach out to the specialists I needed.",
+              "I learned to stand on my own feet, keep the work moving and bring many perspectives together into recommendations others could build on."
+            ]
           },
           {
             type: "ai", label: "AI in practice", title: "Support for sense-making, not a shortcut to conclusions",
@@ -151,7 +159,8 @@ const cases = [
             label: "Omfang", title: "Studiet i tal", type: "stats",
             items: [
               ["8", "førstegangsbrugere"],
-              ["3", "besøg per deltager"],
+              ["24", "testsessioner (3 per deltager)"],
+              ["~15", "specialister inddraget på tværs af organisationen"],
               ["6", "sammenligningsområder"],
               ["50+", "interessenter nået over to sessioner"]
             ],
@@ -169,6 +178,13 @@ const cases = [
               "Præsentation af fund og anbefalinger for mere end 50 interessenter over to sessioner"
             ],
             parasAfter: ["Høretest og den professionelle tilpasning af Oticon Intent blev udført af en audiolog."]
+          },
+          {
+            type: "story", label: "Ansvar", title: "Det projekt, jeg voksede mest med",
+            paras: [
+              "Min supervisor havde tillid til, at jeg kunne drive studiet, og gav mig frihed til selv at planlægge arbejdet, træffe beslutninger og opsøge de specialister, jeg havde brug for.",
+              "Jeg lærte at stå på egne ben, holde fremdriften og samle mange perspektiver til anbefalinger, som andre kunne arbejde videre med."
+            ]
           },
           {
             type: "ai", label: "AI i praksis", title: "Støtte til analyse, ikke en genvej til konklusioner",

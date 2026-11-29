@@ -164,6 +164,10 @@ function renderSection(s) {
   if (s.type === "list") {
     body = `<ul class="responsibility-list">${s.items.map(x => `<li><i class="ti ti-check" aria-hidden="true"></i> ${x}</li>`).join("")}</ul>`;
   }
+  // Personlig fortælling, fremhævet som citat-agtigt kort
+  if (s.type === "story") {
+    return `<div class="csection"><div class="story"><p class="sec-label">${s.label}</p><h2 class="story-title">${s.title}</h2>${(s.paras || []).map(p => `<p>${p}</p>`).join("")}</div></div>`;
+  }
   if (s.type === "ai") {
     return `<div class="csection"><div class="ai-practice"><div class="ai-practice-head"><i class="ti ti-sparkles" aria-hidden="true"></i><div><p class="sec-label">${s.label}</p><h2 class="ai-practice-title">${s.title}</h2></div></div><div class="ai-practice-grid">${s.items.map(i => `<div class="ai-practice-item"><p class="ai-practice-label">${i[0]}</p><p class="ai-practice-text">${i[1]}</p></div>`).join("")}</div></div></div>`;
   }
