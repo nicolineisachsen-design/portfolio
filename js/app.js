@@ -184,7 +184,7 @@ function renderSection(s) {
 function renderBanner(d) {
   let media = "";
   if (d.video) {
-    media = `<iframe src="${d.video}" title="Figma prototype" allowfullscreen></iframe>`;
+    media = `<iframe src="${d.video}" title="${d.h1}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   } else if (d.bannerImg) {
     const style = d.bannerPosition ? ` style="object-fit:cover;object-position:${d.bannerPosition}"`
       : d.bannerPad ? ` style="padding:${d.bannerPad};box-sizing:border-box"` : "";
@@ -198,27 +198,34 @@ function renderBanner(d) {
   return `<div class="hero-banner${d.bannerFull ? " banner-full" : ""}">${media}</div>`;
 }
 
-// "Kort fortalt": udfordring, rolle og resultat – til den travle læser
+// "Kort fortalt": min rolle og resultatet – til den travle læser.
+// (Udfordringen, summary[0], står allerede i indledningen og vises derfor ikke.)
 function renderGlance(c) {
   if (!c.summary) return "";
   const t = UI[currentLang];
-  const items = c.summary[currentLang].map((txt, i) =>
+  const items = c.summary[currentLang].map((txt, i) => i === 0 ? "" :
     `<div class="glance-item"><dt>${t.glanceLabels[i]}</dt><dd>${txt}</dd></div>`).join("");
   return `<section class="glance" aria-label="${t.glance}"><p class="glance-title">${t.glance}</p><dl class="glance-grid">${items}</dl></section>`;
 }
 
 function renderCase(c) {
   const d = c.detail[currentLang];
-  const meta = d.meta.map(m => `<div class="meta-item"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
+  // Resultatet står i "Kort fortalt" og i resultatboksen – ikke også i metadata
+  const meta = d.meta.filter(m => !/^(Result|Resultat)$/i.test(m[0]))
+    .map(m => `<div class="meta-item"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
+  // Læsetid vises kun, når casen er længere end et par minutter
+  const time = readingTime(c) >= 2 ? `<span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span>` : "";
 
   const head = `<div class="case-header">
-    <div class="case-eyebrow-row"><span class="case-eyebrow" style="${d.eyebrowStyle}">${d.eyebrow}</span><span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span></div>
+    <div class="case-eyebrow-row"><span class="case-eyebrow" style="${d.eyebrowStyle}">${d.eyebrow}</span>${time}</div>
     <h1 class="case-h1" tabindex="-1">${d.h1}</h1>
     <p class="case-lead">${d.lead}</p>
-    ${renderGlance(c)}
-    <div class="meta-row">${meta}</div>
   </div>
-  ${renderBanner(d)}`;
+  ${renderBanner(d)}
+  <div class="case-facts">
+    ${renderGlance(c)}
+    <dl class="meta-grid">${meta}</dl>
+  </div>`;
 
   // Sektionsbaseret layout (cases med egen struktur)
   if (d.sections) {
@@ -228,7 +235,6 @@ function renderCase(c) {
 
   const context = d.context.map(p => `<p class="sec-text">${p}</p>`).join("");
   const process = d.process.map(p => `<div class="process-card"><div class="process-num">${p[0]}</div><div class="process-card-text">${p[1]}</div></div>`).join("");
-  const resp = d.responsibilities.map(r => `<li><i class="ti ti-check" aria-hidden="true"></i> ${r}</li>`).join("");
   const stats = d.resultStats.map(s => `<div><div class="result-stat-num">${s[0]}</div><div class="result-stat-lbl">${s[1]}</div></div>`).join("");
   const conf = d.confidential ? `<p class="confidential-note">${d.confidential}</p>` : "";
   const extra = d.extra
@@ -242,7 +248,6 @@ function renderCase(c) {
   <div class="csection"><p class="sec-label">${L.context}</p><h2 class="sec-title">${L.problem}</h2>${context}</div>
   <div class="csection"><p class="sec-label">${L.process}</p><h2 class="sec-title">${L.approach}</h2>${d.methodTags ? `<div class="method-tags">${d.methodTags.map(t => `<span class="method-tag">${t}</span>`).join("")}</div>` : ""}<p class="sec-text">${d.processIntro}</p><div class="process-grid">${process}</div></div>
   ${extra}
-  <div class="csection"><p class="sec-label">${L.responsibility}</p><h2 class="sec-title">${L.stood}</h2><ul class="responsibility-list">${resp}</ul></div>
   <div class="csection"><p class="sec-label">${L.result}</p><h2 class="sec-title">${L.led}</h2><div class="result-card"><div class="result-stats">${stats}</div><div class="result-text">${d.resultText}</div></div>${conf}</div>`;
 }
 
