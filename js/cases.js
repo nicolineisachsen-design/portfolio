@@ -1,6 +1,7 @@
 // ─── CASE DATA ─────────────────────────────────────────────────────────────────
 // Her redigerer du indholdet af dine cases. Hver case har et "id" (bruges i linket,
-// fx #/case/demant), et kort til forsiden (tag, title, desc, img, skills) og en
+// fx #/case/demant), et kort til forsiden (tag, title, desc, img, skills), en
+// "summary" (kort fortalt: udfordring, rolle, resultat) og en
 // "detail" med en engelsk (en) og dansk (da) version af case-siden.
 // Rækkefølgen på forsiden styres af CASE_ORDER nederst i filen.
 const cases = [
@@ -11,8 +12,13 @@ const cases = [
     tag: { en: "Demant · Internship", da: "Demant · Praktik" },
     title: { en: "Comparing first-time experiences with two hearing solutions", da: "Førstegangsoplevelsen med to høreløsninger" },
     desc: {
-      en: "I led a three-visit study with 8 first-time users comparing Apple's self-guided AirPods Pro 2 setup with a professionally fitted Oticon Intent, and presented the findings to more than 50 stakeholders.",
-      da: "Jeg stod for et studie over tre besøg med 8 førstegangsbrugere, hvor Apples selvbetjente opsætning i AirPods Pro 2 blev sammenlignet med et professionelt tilpasset Oticon Intent, og præsenterede fundene for mere end 50 interessenter."
+      en: "I led a three-visit study with 8 first-time users comparing a self-guided and a professionally fitted hearing solution – and presented the findings to 50+ stakeholders.",
+      da: "Jeg stod for et studie med tre besøg hos 8 førstegangsbrugere, der sammenlignede en selvbetjent og en professionelt tilpasset høreløsning – og præsenterede fundene for 50+ interessenter."
+    },
+    // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
+    summary: {
+      en: ["Understand how first-time users experience a self-guided versus a professionally fitted hearing solution.", "Led the study: design, recruitment, all interviews, analysis and presentation.", "Findings presented to 50+ stakeholders across two sessions. Detailed results stay with Demant."],
+      da: ["Forstå, hvordan førstegangsbrugere oplever en selvbetjent og en professionelt tilpasset høreløsning.", "Stod for studiet: design, rekruttering, alle interviews, analyse og præsentation.", "Fund præsenteret for 50+ interessenter over to sessioner. De detaljerede resultater bliver hos Demant."]
     },
     skills: ["Study design", "User Recruitment", "Qualitative Analysis"],
     skillsDa: ["Studiedesign", "Brugerrekruttering", "Kvalitativ analyse"],
@@ -199,8 +205,13 @@ const cases = [
     tag: { en: "Demant · Bachelor project", da: "Demant · Bachelorprojekt" },
     title: { en: "Helping users learn tap control independently", da: "Sådan lærer brugerne tap-kontrol på egen hånd" },
     desc: {
-      en: "A feature adoption problem: 73% of the hearing aid users we surveyed had never tried tap control. We designed an in-app training experience that lets them practise the gesture with immediate feedback.",
-      da: "Et udbredelsesproblem: 73 % af de høreapparatbrugere, vi spurgte, havde aldrig prøvet tap-kontrol. Vi designede en træningsfunktion i appen, hvor de kan øve bevægelsen med feedback med det samme."
+      en: "73% of surveyed users had never tried tap control. We found out why and designed an in-app training that lets them practise with instant feedback – tested with 9 users.",
+      da: "73 % af de adspurgte brugere havde aldrig prøvet tap-kontrol. Vi fandt ud af hvorfor og designede en træning i appen med feedback med det samme – testet med 9 brugere."
+    },
+    // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
+    summary: {
+      en: ["73% of surveyed hearing aid users had never tried tap control.", "UX research and design in a team of two: workshops, interviews, analysis, Figma prototype and usability tests.", "An in-app training concept, tested with 9 users and improved in one full iteration."],
+      da: ["73 % af de adspurgte høreapparatbrugere havde aldrig prøvet tap-kontrol.", "UX-research og design i et team på to: workshops, interviews, analyse, Figma-prototype og brugertest.", "Et træningskoncept i appen, testet med 9 brugere og forbedret i en hel iteration."]
     },
     skills: ["Feature adoption", "Concept development", "Usability testing"],
     skillsDa: ["Udbredelse af funktion", "Konceptudvikling", "Brugertest"],
@@ -405,8 +416,13 @@ const cases = [
     tag: { en: "DTU · Interaction Design", da: "DTU · Interaktionsdesign" },
     title: { en: "Human-centred design of digital transit card solution", da: "Brugercentreret design af digital rejsekortsløsning" },
     desc: {
-      en: "From field observations to an iterated Figma prototype — developed through four rounds of usability testing.",
-      da: "Fra feltobservationer til en itereret Figma-prototype — udviklet gennem fire runder brugertest."
+      en: "From field observations to a Figma prototype of a digital Rejsekort – improved across four rounds of usability testing.",
+      da: "Fra feltobservationer til en Figma-prototype af et digitalt Rejsekort – forbedret gennem fire runder brugertest."
+    },
+    // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
+    summary: {
+      en: ["The physical Rejsekort confuses new users, and a forgotten check-out is hard to fix afterwards.", "UX designer in a team of four: observations, workshop, prototyping and usability testing.", "A Figma prototype improved across 4 test rounds – e.g. MitID instead of CPR number and a check-out button matching the yellow readers."],
+      da: ["Det fysiske Rejsekort forvirrer nye brugere, og et glemt check-ud er besværligt at rette bagefter.", "UX designer i et team på fire: observationer, workshop, prototyping og brugertest.", "En Figma-prototype forbedret over 4 testrunder – fx MitID i stedet for CPR-nummer og en check-ud-knap i samme gule farve som standerne."]
     },
     skills: ["Figma", "Usability testing", "Wireframes"],
     skillsDa: ["Figma", "Brugertest", "Wireframes"],
@@ -483,8 +499,13 @@ const cases = [
     tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
     title: { en: "From idea to Letter of Intent from BabySam", da: "Fra idé til Letter of Intent fra BabySam" },
     desc: {
-      en: "Developed through Design Thinking and Lean Startup. The project won the pitch competition and received a Letter of Intent from BabySam.",
-      da: "Udviklet gennem Design Thinking og Lean Startup. Projektet vandt pitchkonkurrencen og modtog et Letter of Intent fra BabySam."
+      en: "A cuddly toy that plays the mother's heartbeat. We took it from idea to tested MVP, won the pitch competition and received a Letter of Intent from BabySam.",
+      da: "En bamse, der afspiller moderens hjertelyd. Vi tog den fra idé til testet MVP, vandt pitchkonkurrencen og fik et Letter of Intent fra BabySam."
+    },
+    // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
+    summary: {
+      en: ["Can you build a strong emotional connection into a product?", "Product innovation and UX: concept, MVP, testing and pitch.", "1st place in the pitch competition and a Letter of Intent from BabySam."],
+      da: ["Kan man bygge en stærk følelsesmæssig forbindelse ind i et produkt?", "Produktinnovation og UX: koncept, MVP, test og pitch.", "1. plads i pitchkonkurrencen og et Letter of Intent fra BabySam."]
     },
     skills: ["Design Thinking", "MVP", "Pitch"],
     skillsDa: ["Design Thinking", "MVP", "Pitch"],
@@ -555,8 +576,13 @@ const cases = [
     tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
     title: { en: "Sustainable product concept: from seaweed to disposable tableware", da: "Bæredygtigt produktkoncept: fra tang til engangsservice" },
     desc: {
-      en: "A sustainable alternative to disposable plastic and cardboard tableware, developed using seaweed as a raw material and presented at Grøn Dyst.",
-      da: "Et bæredygtigt alternativ til engangsservice af plast og pap, udviklet med tang som råmateriale og præsenteret ved Grøn Dyst."
+      en: "Disposable tableware made from seaweed instead of plastic and cardboard – developed into a tested MVP and presented at DTU's Grøn Dyst.",
+      da: "Engangsservice af tang i stedet for plast og pap – udviklet til en testet MVP og præsenteret ved DTU's Grøn Dyst."
+    },
+    // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
+    summary: {
+      en: ["Disposable tableware made from plastic and cardboard is a sustainability problem.", "Product innovation and sustainability: concept, business case and MVP.", "MVP developed and tested, and presented at Grøn Dyst alongside 60+ projects."],
+      da: ["Engangsservice af plast og pap er et bæredygtighedsproblem.", "Produktinnovation og bæredygtighed: koncept, forretningsgrundlag og MVP.", "MVP udviklet og testet og præsenteret ved Grøn Dyst sammen med 60+ projekter."]
     },
     skills: ["Product innovation", "Sustainability", "Pitch"],
     skillsDa: ["Produktinnovation", "Bæredygtighed", "Pitch"],
@@ -628,8 +654,13 @@ const cases = [
     tag: { en: "DTU · Innovation", da: "DTU · Innovation" },
     title: { en: "Redesigning a hospital patient instruction from scratch", da: "Redesign af en patientvejledning fra bunden" },
     desc: {
-      en: "Five visits to Nordsjællands Hospital Endoscopy unit, a co-creation workshop, and four design iterations — resulting in a clearer colonoscopy preparation guide adopted by the ward.",
-      da: "Fem besøg på Nordsjællands Hospital Endoskopi, en co-creation workshop og fire designiterationer — og en klarere udrensningsvejledning, som afsnittet tog i brug."
+      en: "Unprepared patients caused delays and cancellations. Five ward visits, a co-creation workshop and four iterations led to a new colonoscopy instruction – adopted by the ward.",
+      da: "Uforberedte patienter skabte forsinkelser og aflysninger. Fem besøg, en co-creation workshop og fire iterationer førte til en ny udrensningsvejledning – som afsnittet tog i brug."
+    },
+    // "Kort fortalt"-boksen øverst på case-siden: [udfordring, min rolle, resultat]
+    summary: {
+      en: ["Unprepared patients caused delays, extra calls and cancelled procedures.", "Innovation and UX researcher: cultural screening, interviews, co-creation workshop and iterative design.", "A new preparation instruction, adopted by the ward, which formed its own working group to implement it."],
+      da: ["Uforberedte patienter skabte forsinkelser, ekstra opkald og aflyste undersøgelser.", "Innovation og UX researcher: kulturscreening, interviews, co-creation workshop og iterativt design.", "En ny udrensningsvejledning, som afsnittet tog i brug og nedsatte sin egen arbejdsgruppe for at implementere."]
     },
     skills: ["Cultural screening", "Co-creation", "Iterative design"],
     skillsDa: ["Kulturscreening", "Co-creation", "Iterativt design"],

@@ -15,7 +15,9 @@ const UI = {
     ctaText: "I'm happy to walk you through the process and what I learned.",
     ctaContact: "Get in touch",
     ctaCv: "Download CV",
-    titles: { home: "Portfolio", about: "About", ai: "AI in my work", recommendations: "Recommendations", contact: "Contact" },
+    titles: { home: "Portfolio", about: "About", recommendations: "Recommendations", contact: "Contact" },
+    glance: "In short",
+    glanceLabels: ["Challenge", "My role", "Outcome"],
     copied: "Copied!",
     copy: "Copy email"
   },
@@ -28,7 +30,9 @@ const UI = {
     ctaText: "Jeg fortæller gerne om processen, og hvad jeg lærte undervejs.",
     ctaContact: "Kontakt mig",
     ctaCv: "Download CV",
-    titles: { home: "Portefølje", about: "Om mig", ai: "AI i mit arbejde", recommendations: "Anbefalinger", contact: "Kontakt" },
+    titles: { home: "Portefølje", about: "Om mig", recommendations: "Anbefalinger", contact: "Kontakt" },
+    glance: "Kort fortalt",
+    glanceLabels: ["Udfordring", "Min rolle", "Resultat"],
     copied: "Kopieret!",
     copy: "Kopiér e-mail"
   }
@@ -186,6 +190,15 @@ function renderBanner(d) {
   return `<div class="hero-banner${d.bannerFull ? " banner-full" : ""}">${media}</div>`;
 }
 
+// "Kort fortalt": udfordring, rolle og resultat – til den travle læser
+function renderGlance(c) {
+  if (!c.summary) return "";
+  const t = UI[currentLang];
+  const items = c.summary[currentLang].map((txt, i) =>
+    `<div class="glance-item"><dt>${t.glanceLabels[i]}</dt><dd>${txt}</dd></div>`).join("");
+  return `<section class="glance" aria-label="${t.glance}"><p class="glance-title">${t.glance}</p><dl class="glance-grid">${items}</dl></section>`;
+}
+
 function renderCase(c) {
   const d = c.detail[currentLang];
   const meta = d.meta.map(m => `<div class="meta-item"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
@@ -194,6 +207,7 @@ function renderCase(c) {
     <span class="case-eyebrow" style="${d.eyebrowStyle}">${d.eyebrow}</span>
     <h1 class="case-h1" tabindex="-1">${d.h1}</h1>
     <p class="case-lead">${d.lead}</p>
+    ${renderGlance(c)}
     <div class="meta-row">${meta}</div>
   </div>
   ${renderBanner(d)}`;
@@ -270,7 +284,7 @@ function renderCaseView(id) {
 //
 // Scroll-hukommelse: Når man går TILBAGE (browser-knap eller "Alle cases"),
 // lander man der, hvor man slap – ikke i toppen af siden.
-const PAGES = ["home", "about", "ai", "recommendations", "contact"];
+const PAGES = ["home", "about", "recommendations", "contact"];
 const scrollMemory = {};
 let currentRoute = null;
 let currentKey = null;
@@ -284,6 +298,8 @@ function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "case" && parts[1]) return { type: "case", id: parts[1] };
   if (parts[0] === "cases") return { type: "cases", filter: parts[1] };
+  // AI-afsnittet ligger nu på Om mig – gamle links til #/ai virker stadig
+  if (parts[0] === "ai") return { type: "page", name: "about", anchor: "ai" };
   if (PAGES.includes(parts[0])) return { type: "page", name: parts[0] };
   return { type: "page", name: "home" };
 }
@@ -367,7 +383,10 @@ function renderRoute() {
   updateTitle();
 
   // Scroll: tilbage/frem → husket position · "Se cases" → cases-sektionen · ellers toppen
-  if (r.type === "cases" && (fromClick || scrollMemory[key] === undefined)) {
+  const anchorEl = r.anchor && document.getElementById(r.anchor);
+  if (anchorEl) {
+    requestAnimationFrame(() => anchorEl.scrollIntoView({ block: "start" }));
+  } else if (r.type === "cases" && (fromClick || scrollMemory[key] === undefined)) {
     requestAnimationFrame(() => scrollToCases(samePage));
   } else if (!fromClick && scrollMemory[key] !== undefined) {
     const y = scrollMemory[key];
@@ -378,14 +397,14 @@ function renderRoute() {
   // Ikke ved første indlæsning – kun når brugeren navigerer
   if (routerStarted) {
     const pageEl = document.querySelector(`.page[data-page="${page}"]`);
-    focusMain(r.type === "cases" ? document.getElementById("cases-section") : pageEl);
+    focusMain(r.type === "cases" ? document.getElementById("cases-section") : anchorEl || pageEl);
   }
   routerStarted = true;
 
   const basePath = location.pathname;
   if (r.type === "case") track(basePath + "#/case/" + r.id, "Case: " + r.id);
   else if (r.type === "cases") track(basePath + "#/cases" + (r.filter ? "/" + r.filter : ""), "Cases overview");
-  else track(basePath + "#/" + page, "Page: " + page);
+  else track(basePath + "#/" + (r.anchor || page), "Page: " + (r.anchor || page));
 }
 
 // "Alle cases"/"Tilbage": brug browserens historik, hvis brugeren kom fra
