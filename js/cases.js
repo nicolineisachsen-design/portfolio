@@ -934,6 +934,6 @@ const cases = [
   }
 ];
 
-// Rækkefølge på forsiden: den stærkeste case først.
-const CASE_ORDER = ["bachelor", "demant", "rejsekort", "napz", "oceansplate", "iok"];
+// Rækkefølge på forsiden: den stærkeste case først (Demant: mest ansvar og ægte industri).
+const CASE_ORDER = ["demant", "bachelor", "rejsekort", "napz", "oceansplate", "iok"];
 cases.sort((a, b) => CASE_ORDER.indexOf(a.id) - CASE_ORDER.indexOf(b.id));
