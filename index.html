@@ -16,609 +16,30 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --bg-primary:#f9fafe;
-  --bg-secondary:#eaf0f8;
-  --bg-tertiary:#f3f6fc;
-  --text-primary:#15161a;
-  --text-secondary:#465369;
-  --text-tertiary:#5f6f86;
-  --border-tertiary:rgba(40,66,103,0.14);
-  --border-secondary:rgba(40,66,103,0.30);
-  --accent:#284267;
-  --accent-soft:#e3ebf7;
-  --navy:#284267;
-  --radius-md:8px;
-  --radius-lg:12px;
-  --font-sans:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);color:var(--text-primary);background:var(--bg-primary);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.accent{color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto}
-
-.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:0.5px solid var(--border-tertiary);background:var(--bg-primary);position:sticky;top:0;z-index:10}
-.nav-inner{max-width:1080px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-size:15px;font-weight:500;cursor:pointer}
-.nav-links{display:flex;gap:1.75rem}
-.nav-links button{background:none;border:none;font-family:inherit;font-size:13px;color:var(--text-secondary);cursor:pointer;padding:0;white-space:nowrap}
-.nav-links button.active{color:var(--text-primary);font-weight:500}
-.nav-right{display:flex;align-items:center;gap:10px}
-.nav-cta{font-size:13px;padding:6px 14px;border:0.5px solid var(--border-secondary);border-radius:var(--radius-md);cursor:pointer;background:transparent;color:var(--text-primary);font-family:inherit}
-.lang-toggle{display:flex;border:0.5px solid var(--border-secondary);border-radius:var(--radius-md);overflow:hidden;font-size:12px;font-family:inherit}
-.lang-toggle button{background:transparent;border:none;padding:5px 10px;cursor:pointer;color:var(--text-secondary);font-family:inherit;font-size:12px;transition:background 0.15s,color 0.15s}
-.lang-toggle button.lang-active{background:var(--accent);color:#fff;font-weight:500}
-
-.page{display:none}
-.page.show{display:block}
-
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:3.5rem;padding:4rem 2rem 3rem;align-items:start;max-width:1080px;margin:0 auto}
-.hero-eyebrow{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:0.6rem}
-.hero-name{font-size:35px;font-weight:600;line-height:1.18;margin-bottom:1.1rem;max-width:20em;color:var(--navy);letter-spacing:-0.01em}
-.hero-desc{font-size:15px;color:var(--text-secondary);line-height:1.75;margin-bottom:1.1rem;max-width:36em}
-.hero-avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--navy);background:var(--accent-soft);border-radius:999px;padding:5px 12px;margin-bottom:1.5rem}
-.hero-avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#2e7d6b;flex-shrink:0}
-.hero-desc u{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--navy)}
-.hero-wash{background:linear-gradient(100deg,#e0eaf4 0%,#f9fafe 42%,#f9fafe 72%,#ebf1f9 100%)}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem}
-.tag{font-size:12px;padding:4px 10px;border-radius:var(--radius-md);border:0.5px solid var(--border-tertiary);color:var(--text-secondary)}
-.hero-btns{display:flex;gap:12px}
-.btn-primary{font-size:13px;padding:9px 18px;border-radius:var(--radius-md);border:none;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit}
-.btn-secondary{font-size:13px;padding:9px 18px;border-radius:var(--radius-md);border:0.5px solid var(--border-secondary);background:transparent;color:var(--text-primary);cursor:pointer;font-family:inherit}
-.hero-img{width:232px;justify-self:end;align-self:center;margin:0 0.5rem 0 0;transform:none;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg-secondary);border:1px solid var(--border-tertiary);box-shadow:0 12px 30px rgba(28,42,68,0.10);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:13px}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
-
-.divider{height:0.5px;background:var(--border-tertiary);margin:0 2rem;max-width:1080px;margin-left:auto;margin-right:auto}
-
-/* AI WORKFLOW */
-.ai-band{padding:1.45rem 2rem;background:var(--bg-secondary)}
-.page[data-page="home"] .ai-band{display:none}
-.ai-page-shell .ai-band{display:block;min-height:calc(100vh - 64px);padding:3.5rem 2rem}
-.ai-inner{max-width:1080px;margin:0 auto}
-.ai-heading{display:block;margin-bottom:0.8rem}
-.ai-title{font-size:22px;font-weight:500;line-height:1.25;margin-top:0.4rem}
-.ai-intro{font-size:13px;color:var(--text-secondary);line-height:1.7;max-width:720px;margin-top:0.65rem}
-.ai-note{font-size:12px;color:var(--text-secondary);margin-top:1.1rem;line-height:1.5}
-.ai-tools-row{display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;margin-bottom:0.85rem}
-.ai-tool-logo{display:flex;align-items:center;gap:0.4rem;padding:0.38rem 0.58rem;background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:999px;font-size:11px;color:var(--text-secondary);line-height:1}
-.ai-tool-logo svg{width:16px;height:16px;display:block;flex:none}
-.ai-proof{background:#1c2a44;color:#fff;border-radius:var(--radius-lg);padding:1.35rem 1.6rem;margin-bottom:1.1rem}
-.ai-proof-kicker{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.3rem;font-weight:600}
-.ai-proof-title{font-size:16px;font-weight:500;color:#fff;line-height:1.35;margin-bottom:1rem;padding-bottom:1rem;border-bottom:0.5px solid rgba(255,255,255,0.16)}
-.ai-proof-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.35rem}
-.ai-proof-step{position:relative}
-.ai-proof-step:not(:last-child)::after{content:"→";position:absolute;top:0;right:-1.15rem;color:var(--accent);font-size:13px;font-weight:600}
-.ai-proof-label{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-bottom:0.4rem;font-weight:600}
-.ai-proof-text{font-size:12px;color:#c7d3e6;line-height:1.55}
-.ai-value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem;margin-bottom:1.1rem}
-.ai-value-card{border:0.5px solid var(--border-tertiary);border-radius:var(--radius-lg);background:var(--bg-primary);padding:1.15rem;display:flex;flex-direction:column;min-width:0}
-.ai-value-num{font-size:11px;font-weight:600;color:var(--accent);width:24px;height:24px;border-radius:50%;border:0.5px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;margin-bottom:0.65rem}
-.ai-value-title{font-size:14px;font-weight:600;margin-bottom:0.5rem}
-.ai-value-text{font-size:12px;color:var(--text-secondary);line-height:1.6;flex:1}
-.ai-tool-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.85rem;padding-top:0.75rem;border-top:0.5px solid var(--border-tertiary)}
-.ai-tool-tag{font-size:10px;padding:2px 7px;border-radius:999px;background:#e3ebf7;color:#284267}
-.ai-mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.85rem;margin-bottom:1.1rem}
-.ai-mini-card{border:0.5px solid var(--border-tertiary);border-radius:var(--radius-lg);background:var(--bg-primary);padding:1.3rem;display:flex;flex-direction:column;min-width:0}
-.ai-mini-head{display:flex;align-items:flex-start;gap:0.8rem;padding-bottom:0.9rem;margin-bottom:0.9rem;border-bottom:0.5px solid var(--border-tertiary)}
-.ai-mini-num{font-size:11px;font-weight:600;color:var(--accent);width:28px;height:28px;border-radius:50%;border:0.5px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ai-mini-title{font-size:15px;font-weight:600;line-height:1.4}
-.ai-mini-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:0.85rem 1rem;flex:1}
-.ai-mini-label{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.3rem}
-.ai-mini-text{font-size:12px;color:var(--text-secondary);line-height:1.55}
-.ai-cases-grid{display:grid;grid-template-columns:1fr;gap:0.65rem;margin-bottom:0.75rem}
-.ai-compact-card{background:var(--bg-primary);color:var(--text-primary);border:0.5px solid var(--border-tertiary);border-left:2px solid var(--accent);border-radius:var(--radius-lg);padding:1.05rem 1.25rem;display:grid;grid-template-columns:1fr;gap:0.35rem;align-items:center;min-width:0}
-.ai-compact-num{grid-column:1;grid-row:1;font-size:10px;letter-spacing:0.08em;color:var(--accent);font-weight:600;margin:0;white-space:nowrap}
-.ai-compact-title{grid-column:1;grid-row:1;font-size:14px;font-weight:600;line-height:1.3;color:var(--text-primary);margin:0;padding:0;border:0;text-align:left;justify-self:start}
-.ai-compact-fields{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;min-width:0;margin-top:0.5rem;padding-top:0.75rem;border-top:0.5px solid var(--border-tertiary)}
-.ai-compact-field{display:block;border-left:0.5px solid var(--border-tertiary);padding-left:0.75rem}
-.ai-compact-label{font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);font-weight:600;padding-top:2px;margin-bottom:0.25rem}
-.ai-compact-text{font-size:11.5px;color:var(--text-secondary);line-height:1.55}
-.ai-compact-card .ai-tool-tags{grid-column:1 / -1;grid-row:3;display:flex;gap:0.45rem;margin:0.75rem 0 0;padding:0.7rem 0 0;border-top:0.5px solid var(--border-tertiary);justify-content:flex-start}
-.ai-card-tool{width:29px;height:29px;border-radius:50%;background:#e3ebf7;display:flex;align-items:center;justify-content:center}
-.ai-card-tool svg{width:17px;height:17px;display:block}
-.ai-practice{background:#e3ebf7;border:0.5px solid rgba(40,66,103,0.20);border-radius:var(--radius-lg);padding:1.25rem 1.35rem}
-.ai-practice-head{display:flex;align-items:center;gap:9px;margin-bottom:0.8rem}
-.ai-practice-head i{font-size:20px;color:var(--accent)}
-.ai-practice-title{font-size:15px;font-weight:600}
-.ai-practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
-.ai-practice-item{background:rgba(255,255,255,0.65);border-radius:var(--radius-md);padding:0.8rem 0.9rem}
-.ai-practice-label{font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.3rem}
-.ai-practice-text{font-size:12px;color:var(--text-secondary);line-height:1.55}
-
-.section{padding:2.5rem 2rem;max-width:1080px;margin:0 auto}
-.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem}
-.section-label{font-size:12px;letter-spacing:0.08em;color:var(--text-secondary);text-transform:uppercase}
-.section-link{font-size:13px;color:var(--text-secondary);cursor:pointer}
-
-.cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.25rem}
-.case-card{border:0.5px solid var(--border-tertiary);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-primary);cursor:pointer;transition:border-color 0.15s;min-width:0}
-.case-card:hover{border-color:var(--border-secondary)}
-.case-img{width:100%;overflow:hidden;background:var(--bg-tertiary);padding:0;line-height:0}
-.case-img img{width:100%;height:auto;display:block}
-.case-body{padding:1rem 1.1rem 1.1rem}
-.case-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.case-tag{font-size:11px;padding:3px 8px;border-radius:var(--radius-md);font-weight:500}
-.tag-ux{background:#e8f0e8;color:#3a6633}
-.tag-innovation{background:#e3ebf7;color:#284267}
-.tag-demant{background:#2a4d7a;color:#ffffff}
-.tag-dtu{background:#9c2a20;color:#ffffff}
-.case-arrow{font-size:15px;color:var(--text-secondary)}
-.case-title{font-size:14px;font-weight:500;margin-bottom:6px;line-height:1.4}
-.case-desc{font-size:12px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px}
-.case-skills{display:flex;gap:6px;flex-wrap:wrap}
-.skill-pill{font-size:10px;padding:2px 7px;border-radius:var(--radius-md);border:0.5px solid var(--border-tertiary);color:var(--text-secondary)}
-
-.about-strip{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
-.about-text{font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:0.75rem}
-.stats{display:flex;flex-direction:column;gap:0.75rem}
-.stat{background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.75rem 1rem}
-.stat-num{font-size:22px;font-weight:500;color:var(--accent)}
-.stat-lbl{font-size:11px;color:var(--text-secondary);margin-top:2px}
-
-.back{padding:1.25rem 2rem 0;font-size:13px;color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:1080px;margin:0 auto;width:100%}
-.case-header{padding:1.25rem 2rem 2rem;max-width:680px;margin:0 auto}
-.case-eyebrow{display:inline-block;font-size:11px;padding:3px 9px;border-radius:var(--radius-md);font-weight:500;margin-bottom:1rem}
-.case-h1{font-size:30px;font-weight:500;line-height:1.2;margin-bottom:1rem;max-width:600px}
-.case-lead{font-size:16px;color:var(--text-secondary);line-height:1.7;max-width:620px}
-.meta-row{display:flex;gap:2.5rem;margin-top:1.75rem;flex-wrap:wrap}
-.meta-item{display:flex;flex-direction:column;gap:3px}
-.meta-label{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-tertiary)}
-.meta-value{font-size:14px}
-.hero-banner{margin:0 2rem 2.5rem;border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-secondary);border:0.5px solid var(--border-tertiary);max-width:1080px;margin-left:auto;margin-right:auto;aspect-ratio:16/9;max-height:420px}
-.hero-banner img{width:100%;height:100%;object-fit:contain}
-.hero-banner img.banner-contain{object-fit:contain;background:#eef5ff;padding:10px}
-.hero-banner iframe{width:100%;height:500px;border:none}
-.hero-banner{position:relative}
-.banner-caption{position:absolute;bottom:0;left:0;right:0;padding:8px 14px;background:linear-gradient(transparent,rgba(0,0,0,0.45));color:#fff;font-size:12px;font-style:italic;letter-spacing:0.02em;opacity:0.9}
-.banner-portrait-wrap{max-width:680px;margin:0 auto;padding:0 2rem 2.5rem}
-.hero-banner.banner-full{margin-left:0;margin-right:0;max-width:100%;border-radius:0;aspect-ratio:auto;max-height:none}
-.hero-banner.banner-portrait{aspect-ratio:3/4;max-width:460px;max-height:660px;margin-left:0;margin-right:auto;margin-bottom:0}
-.csection{padding:0 2rem 2.5rem;max-width:680px;margin:0 auto}
-.sec-label{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:0.75rem}
-.sec-title{font-size:20px;font-weight:500;margin-bottom:1rem}
-.sec-text{font-size:15px;color:var(--text-secondary);line-height:1.8;margin-bottom:1rem}
-.sec-text strong{color:var(--text-primary);font-weight:500}
-.process-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;margin-top:1.25rem}
-.method-tags{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0 1.5rem}
-.method-tag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;background:var(--bg-secondary);border:0.5px solid var(--border-secondary);color:var(--text-primary)}
-.process-card{border:0.5px solid var(--border-tertiary);border-radius:var(--radius-md);padding:0.9rem 1rem}
-.process-num{font-size:13px;color:var(--accent);font-weight:500;margin-bottom:4px}
-.process-card-text{font-size:13px;color:var(--text-secondary);line-height:1.5}
-.responsibility-list{list-style:none;margin-top:0.5rem}
-.responsibility-list li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--text-secondary);line-height:1.6;padding:7px 0}
-.responsibility-list i{color:#3a6633;font-size:17px;margin-top:1px;flex-shrink:0}
-.result-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:1.5rem;margin-top:0.5rem}
-.result-stats{display:flex;gap:2rem;margin-bottom:1rem;flex-wrap:wrap}
-.result-stat-num{font-size:26px;font-weight:500;color:var(--accent)}
-.result-stat-lbl{font-size:12px;color:var(--text-secondary);margin-top:2px}
-.result-text p{font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:0.6rem}
-.result-text p:last-child{margin-bottom:0}
-.result-text strong{color:var(--text-primary);font-weight:500}
-.confidential-note{font-size:13px;color:var(--text-tertiary);font-style:italic;margin-top:1rem;padding-left:12px;border-left:2px solid var(--border-tertiary)}
-
-.about-page{padding:3rem 2rem;max-width:720px;margin:0 auto}
-.about-page h1{font-size:30px;font-weight:500;margin-bottom:1.5rem}
-.about-page p{font-size:16px;color:var(--text-secondary);line-height:1.85;margin-bottom:1.1rem}
-.skill-section{margin-top:2rem}
-.skill-section h3{font-size:14px;font-weight:500;margin-bottom:0.75rem}
-.skill-row{display:flex;flex-wrap:wrap;gap:8px}
-
-.reference-card{margin-top:2rem;background:var(--bg-secondary);border-radius:var(--radius-lg);padding:1.75rem 2rem;position:relative}
-.reference-quote-icon{font-size:28px;color:var(--accent);opacity:0.5;margin-bottom:0.75rem;display:block}
-.reference-quote{font-size:16px;color:var(--text-primary);line-height:1.7;font-style:italic;margin-bottom:1.25rem}
-.reference-highlight{background:#e3ebf7;color:#284267;padding:2px 4px;border-radius:3px;font-style:italic}
-.reference-author{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.reference-author-info{display:flex;flex-direction:column}
-.reference-author-name{font-size:14px;font-weight:500}
-.reference-author-title{font-size:12px;color:var(--text-secondary)}
-.reference-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px 14px;border-radius:var(--radius-md);border:0.5px solid var(--border-secondary);color:var(--text-primary);cursor:pointer;white-space:nowrap}
-.reference-link:hover{border-color:var(--accent);color:var(--accent)}
-.home-reference{max-width:1080px;margin:2rem auto 0;padding:0 2rem}
-.home-reference .reference-card{margin-top:0;padding:1.35rem 1.6rem}
-.home-reference .reference-quote{font-size:15px;margin-bottom:1rem}
-
-.outside-band{padding:3.25rem 2rem 4rem;background:#eef3fa}
-.outside-inner{max-width:1080px;margin:0 auto}
-.outside-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.25rem;margin-bottom:1.35rem}
-.outside-line{height:1px;background:var(--border-tertiary)}
-.outside-head h2{font-size:34px;font-weight:600;line-height:1.2;text-align:center;color:var(--navy);margin:0}
-.outside-intro{max-width:760px;margin:0 auto 2.15rem;text-align:center;font-size:15px;color:var(--text-secondary);line-height:1.8}
-.outside-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem}
-.outside-card{background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:var(--radius-lg);overflow:hidden}
-.outside-card img{width:100%;height:340px;object-fit:cover;display:block}
-.outside-card.outside-exp img{object-position:center 35%}
-.outside-card.outside-floorball img{object-position:center 24%}
-.outside-card.outside-coffee img{object-position:center 45%}
-.outside-body{padding:1rem 1.1rem 1.2rem}
-.outside-title{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:0.35rem}
-.outside-text{font-size:13px;color:var(--text-secondary);line-height:1.65}
-
-/* 5 REASONS TO HIRE ME — bygget 1:1 efter maalene i PDF'en.
-   --u = 1 punkt i PDF'en. Alt herunder er PDF-maal gange --u,
-   saa hele sektionen skalerer proportionalt. Vil du have den mindre,
-   saett foerste vaerdi i min() ned (fx 1.5px). */
-.reasons-band{
-  --u:min(1.36px, calc((100vw - 80px) / 595.28));
-  position:relative;
-  padding:calc(30*var(--u)) 2rem calc(45*var(--u));
-  background-color:#eef3fa;
-  background-image:repeating-linear-gradient(115deg,
-      #e0e9f5 0 calc(17*var(--u)),
-      #eef3fa calc(17*var(--u)) calc(36*var(--u)));
-  font-family:"Poppins",var(--font-sans);
-  overflow:hidden;
-}
-.reasons-inner{width:100%;max-width:calc(595.28*var(--u));margin:0 auto}
-
-/* Overskrift: "5" i 150pt, titel i 38pt, underlinje i 15pt */
-.reasons-head{display:flex;align-items:flex-start;gap:calc(12.5*var(--u));padding-left:calc(40*var(--u));margin-bottom:calc(35*var(--u))}
-.reasons-num{font-size:calc(150*var(--u));line-height:0.74;font-weight:700;color:#1f3864;letter-spacing:-0.02em}
-.reasons-title{font-size:calc(38*var(--u));line-height:1.05;font-weight:700;color:#1f3864;text-transform:uppercase;margin-top:calc(6*var(--u))}
-.reasons-sub{font-size:calc(15*var(--u));font-weight:500;color:#2d64bc;margin-top:calc(8*var(--u))}
-
-/* Bjaelker: 525.28 x 104 pt, 8 pt luft imellem, skiftevis flush venstre/hoejre */
-.reason{
-  position:relative;
-  display:flex;
-  align-items:center;
-  width:calc(525.28*var(--u));
-  min-height:calc(104*var(--u));
-  margin-bottom:calc(8*var(--u));
-  padding:calc(12*var(--u)) 0;
-  color:#ffffff;
-  opacity:0;
-  transition:opacity .75s cubic-bezier(.22,.61,.36,1),
-             transform .75s cubic-bezier(.22,.61,.36,1);
-  will-change:opacity,transform;
-}
-/* .left  = billedet i hoejre ende, bjaelken glider ind fra venstre
-   .right = billedet i venstre ende, bjaelken glider ind fra hoejre */
-.reason.left{margin-right:auto;transform:translateX(-72px)}
-.reason.right{margin-left:auto;transform:translateX(72px)}
-.reason.visible{opacity:1;transform:translateX(0)}
-
-/* Cirklen: 110 pt, centreret lodret, 45 pt ud over bjaelkens ende */
-.reason-img{
-  position:absolute;
-  top:50%;
-  width:calc(110*var(--u));
-  height:calc(110*var(--u));
-  transform:translateY(-50%);
-  border-radius:50%;
-  overflow:hidden;
-  border:calc(4*var(--u)) solid #eef3fa;
-  background:#eef3fa;
-}
-.reason.left .reason-img{right:calc(-45*var(--u))}
-.reason.right .reason-img{left:calc(-45*var(--u))}
-.reason-img img{width:100%;height:100%;object-fit:cover;display:block}
-/* Finjuster udsnittet paa det enkelte billede: lavere procent viser mere af toppen */
-.reason-img.pos-livsnyder img{object-position:center 40%}
-.reason-img.pos-floorball img{object-position:center 40%}
-.reason-img.pos-halloween img{object-position:center 45%}
-.reason-img.pos-biavl img{object-position:center 45%}
-.reason-img.pos-kaffe img{object-position:center 35%}
-
-/* Tekst: 40 pt fra bjaelkens frie kant, 80 pt i billedsiden */
-.reason-body{flex:1;min-width:0}
-.reason.left .reason-body{padding:0 calc(80*var(--u)) 0 calc(40*var(--u))}
-.reason.right .reason-body{padding:0 calc(40*var(--u)) 0 calc(80*var(--u))}
-.reason-title{font-size:calc(17*var(--u));font-weight:700;text-transform:uppercase;line-height:1.2;margin-bottom:calc(7*var(--u))}
-.reason-text{font-size:calc(10.2*var(--u));line-height:1.32;color:rgba(255,255,255,0.95)}
-
-/* Farver aflaest direkte i PDF'en */
-.reason.r1{background:#1f3864}
-.reason.r2{background:#2d64bc}
-.reason.r3{background:#5b5fa8}
-.reason.r4{background:#2e7d6b}
-.reason.r5{background:#2c7aa8}
-
-.reasons-foot{font-size:calc(10*var(--u));font-style:italic;color:#2d64bc;text-align:right;margin-top:calc(22*var(--u));padding-right:calc(40*var(--u))}
-
-@media(prefers-reduced-motion:reduce){
-  .reason{transition:none}
-  .reason.left,.reason.right{transform:none}
-}
-
-/* Mobil: bjaelkerne stabler, billedet oeverst */
-@media(max-width:720px){
-  .reasons-band{padding:2.5rem 1.25rem}
-  .reasons-head{padding-left:0;gap:0.7rem;margin-bottom:1.6rem}
-  .reasons-num{font-size:58px;line-height:0.8}
-  .reasons-title{font-size:22px;margin-top:2px}
-  .reasons-sub{font-size:13px;margin-top:4px}
-  .reason,.reason.left,.reason.right{
-    width:100%;
-    min-height:0;
-    margin:0 0 1.1rem;
-    padding:1.5rem 1.35rem;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:1rem;
-  }
-  .reason.left{transform:translateX(-34px)}
-  .reason.right{transform:translateX(34px)}
-  .reason.visible{transform:translateX(0)}
-  .reason-img,.reason.left .reason-img,.reason.right .reason-img{
-    position:static;transform:none;left:auto;right:auto;
-    width:112px;height:112px;border-width:4px;
-  }
-  .reason.left .reason-body,.reason.right .reason-body{padding:0}
-  .reason-title{font-size:17px;margin-bottom:0.45rem}
-  .reason-text{font-size:13.5px;line-height:1.6}
-  .reasons-foot{text-align:left;padding-right:0;font-size:12.5px;margin-top:1rem}
-  .outside-band{padding:2.5rem 1.5rem 3rem}
-  .outside-head{grid-template-columns:1fr;gap:0.8rem;margin-bottom:1rem}
-  .outside-line{display:none}
-  .outside-head h2{font-size:26px}
-  .outside-intro{margin-bottom:1.5rem;font-size:14px}
-  .outside-grid{grid-template-columns:1fr}
-  .outside-card img{height:280px}
-}
-
-/* CASE SECTION MODULES */
-.research-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.7rem;margin-top:0.5rem}
-.research-stat{background:var(--bg-secondary);border-radius:var(--radius-md);padding:0.85rem 0.9rem}
-.research-stat-num{font-size:20px;font-weight:500;color:var(--accent);line-height:1.2}
-.research-stat-lbl{font-size:11px;color:var(--text-secondary);margin-top:3px;line-height:1.45}
-.insight{border-left:3px solid var(--accent);background:var(--bg-tertiary);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:1.15rem 1.35rem}
-.insight-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:0.5rem}
-.insight-text{font-size:17px;line-height:1.6;color:var(--text-primary)}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 1.75rem}
-.flow-step{flex:1 1 105px;border:0.5px solid var(--border-tertiary);border-radius:var(--radius-md);padding:0.7rem 0.6rem;font-size:12px;line-height:1.4;text-align:center;min-width:0}
-.flow-step span{display:block;font-size:10px;color:var(--accent);margin-bottom:4px}
-.findings-head{display:grid;grid-template-columns:1fr 20px 1fr;gap:0.75rem;padding:0 1rem 0.4rem;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-tertiary)}
-.findings{display:flex;flex-direction:column;gap:0.6rem}
-.finding{display:grid;grid-template-columns:1fr 20px 1fr;gap:0.75rem;align-items:center;border:0.5px solid var(--border-tertiary);border-radius:var(--radius-md);padding:0.85rem 1rem}
-.finding-a{font-size:13px;color:var(--text-secondary);line-height:1.55}
-.finding-b{font-size:13px;color:var(--text-primary);line-height:1.55}
-.finding-arrow{color:var(--accent);font-size:15px}
-.sec-figure{margin:1.5rem 0;width:100%}
-.sec-figure img{width:100%;height:auto;display:block;border-radius:var(--radius-md);border:0.5px solid var(--border-tertiary)}
-.sec-caption{font-size:12px;color:var(--text-tertiary);margin-top:0.5rem;line-height:1.5;text-align:center}
-.sec-figure-narrow{width:min(300px,100%);margin-left:auto;margin-right:auto}
-
-/* RECOMMENDATIONS PAGE */
-.recommendations-page{padding:3rem 2rem;max-width:720px;margin:0 auto}
-.recommendations-page h1{font-size:30px;font-weight:500;margin-bottom:1rem}
-.recommendations-intro{font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:2rem}
-.rec-grid{display:flex;flex-direction:column;gap:1.25rem}
-.rec-card{border:0.5px solid var(--border-tertiary);border-radius:var(--radius-lg);padding:1.5rem;background:var(--bg-primary)}
-.rec-quote{font-size:15px;color:var(--text-secondary);line-height:1.8;font-style:italic;border-left:2px solid var(--border-secondary);padding-left:12px;margin-bottom:0.75rem}
-.rec-more{display:none}
-.rec-more.open{display:inline}
-.rec-toggle{font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;margin-bottom:1rem;font-family:inherit}
-.rec-person{display:flex;align-items:center;gap:10px}
-.rec-initials{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
-.rec-name{font-size:14px;font-weight:500;margin-bottom:2px}
-.rec-title{font-size:12px;color:var(--text-secondary);margin-bottom:4px}
-.rec-linkedin{font-size:12px;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
-.letter-placeholder{display:flex;align-items:center;gap:12px;margin-top:2rem;padding:1rem 1.25rem;border:0.5px dashed var(--border-secondary);border-radius:var(--radius-lg);color:var(--text-tertiary)}
-.letter-placeholder i{font-size:24px}
-.letter-title{font-size:14px;font-weight:500;color:var(--text-secondary)}
-.letter-sub{font-size:12px}
-
-
-/* TEMA-FILTER PAA ANBEFALINGER */
-.themes-label{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.7rem}
-.themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0.85rem}
-.chip{font-family:inherit;font-size:13px;cursor:pointer;padding:7px 14px;border-radius:999px;border:0.5px solid var(--border-secondary);background:transparent;color:var(--text-primary);display:inline-flex;align-items:center;gap:7px;transition:background .18s ease,color .18s ease,border-color .18s ease}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chip .n{font-size:11px;color:var(--text-tertiary)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip.on .n{color:rgba(255,255,255,0.75)}
-.themes-status{font-size:12.5px;color:var(--text-secondary);min-height:1.4em;margin-bottom:2rem}
-.rec-card{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
-.rec-card.in{opacity:1;transform:translateY(0)}
-.rec-card.dim{opacity:0.3}
-.rec-card.hit .rec-quote{border-left-color:var(--accent)}
-.rec-quote mark{background:transparent;color:inherit;border-radius:3px;transition:background .25s ease,color .25s ease}
-.rec-quote mark.on{background:#e3ebf7;color:#284267;padding:1px 4px;margin:0 -2px}
-@media(prefers-reduced-motion:reduce){
-  .rec-card{transition:none;opacity:1;transform:none}
-}
-
-.contact-page{padding:3rem 2rem;max-width:560px;margin:0 auto}
-.contact-page h1{font-size:30px;font-weight:500;margin-bottom:1rem}
-.contact-page p{font-size:16px;color:var(--text-secondary);line-height:1.7;margin-bottom:2rem}
-.contact-links{display:flex;flex-direction:column;gap:0.75rem}
-.contact-link{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;border:0.5px solid var(--border-tertiary);border-radius:var(--radius-lg);cursor:pointer}
-.contact-link:hover{border-color:var(--border-secondary)}
-.contact-link i{font-size:20px;color:var(--accent)}
-.contact-link-text{font-size:14px}
-.contact-link-sub{font-size:12px;color:var(--text-secondary)}
-
-.footer-bar{padding:1.25rem 2rem;border-top:0.5px solid var(--border-tertiary);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:1080px;margin:0 auto}
-.footer-bar span,.footer-bar a{font-size:12px;color:var(--text-secondary)}
-svg text{font-family:var(--font-sans)}
-
-@media(max-width:720px){
-  .hero{grid-template-columns:1fr;gap:2rem;padding:2.5rem 1.5rem}
-  .hero-name{font-size:25px}
-  .hero-tags{display:none}
-  .hero-avail{margin-bottom:1.1rem}
-  .hero-img{width:104px;max-width:100%;justify-self:start;align-self:start;margin:0;transform:none;order:-1}
-  .cases-grid{grid-template-columns:1fr}
-  .case-img{padding:0}
-  .about-strip{grid-template-columns:1fr}
-  .ai-heading{display:block}
-  .ai-tools-row{gap:0.4rem}
-  .ai-tool-logo{padding:0.35rem 0.5rem}
-  .ai-practice-grid{grid-template-columns:1fr}
-  .ai-proof-flow{grid-template-columns:1fr;gap:0.9rem}
-  .ai-proof-step{padding:0.6rem 0 0;border-top:1px solid rgba(255,255,255,0.16)}
-  .ai-proof-step:first-child{padding-top:0;border-top:0}
-  .ai-proof-step:not(:last-child)::after{display:none}
-  .ai-value-grid{grid-template-columns:1fr}
-  .ai-mini-grid{grid-template-columns:1fr}
-  .ai-mini-fields{grid-template-columns:1fr}
-  .ai-cases-grid{grid-template-columns:1fr}
-  .ai-compact-card{grid-template-columns:1fr;padding:0.9rem;gap:0.35rem}
-  .ai-compact-num,.ai-compact-title,.ai-compact-fields,.ai-compact-card .ai-tool-tags{grid-column:1;grid-row:auto}
-  .ai-compact-fields{grid-template-columns:1fr;gap:0.6rem}
-  .ai-compact-card .ai-tool-tags{grid-column:2;justify-content:flex-start}
-  .ai-compact-field{border-left:0;border-top:1px solid rgba(255,255,255,0.16);padding:0.65rem 0 0}
-  .process-grid{grid-template-columns:1fr}
-  .nav{padding:0.85rem 1.25rem}
-  .nav-inner{flex-wrap:wrap;row-gap:0.65rem}
-  .nav-logo{font-size:13px;order:1}
-  .nav-right{order:2;gap:6px}
-  .nav-links{order:3;width:100%;justify-content:center;gap:1.1rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav{padding:0.6rem 1.25rem}
-  .nav-inner{row-gap:0.35rem}
-  .lang-toggle button{padding:5px 7px}
-  .section,.about-page,.contact-page,.recommendations-page{padding-left:1.5rem;padding-right:1.5rem}
-  .case-header,.back{padding-left:1.5rem;padding-right:1.5rem}
-  .hero-banner{margin-left:1.5rem;margin-right:1.5rem}
-  .hero-banner iframe{height:220px}
-  .csection{padding-left:1.5rem;padding-right:1.5rem}
-  .case-h1{font-size:24px}
-  .case-lead{font-size:14px}
-  .meta-row{gap:1.25rem}
-  .result-stats{gap:1.25rem}
-  .findings-head{display:none}
-  .finding{grid-template-columns:1fr;gap:0.5rem}
-  .finding-arrow{display:none}
-  .finding-b{padding-left:10px;border-left:2px solid var(--accent)}
-  .footer-bar{padding:1rem 1.5rem;flex-direction:column;align-items:flex-start;gap:6px}
-}
-
-@media(max-width:400px){
-  .hero-name{font-size:23px}
-  .case-img{padding:0}
-  .nav-logo{font-size:12px}
-  .hero-tags{gap:6px}
-  .tag{font-size:11px;padding:3px 8px}
-}
-
-.about-lead{font-size:20px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:500;max-width:30em}
-.about-h2{font-size:13px;font-weight:600;color:var(--navy);margin:2.4rem 0 0.9rem;letter-spacing:0}
-.path{display:grid;gap:0;border-top:1px solid var(--border-tertiary)}
-.path-row{display:grid;grid-template-columns:150px 1fr;gap:1.25rem;padding:1rem 0;border-bottom:1px solid var(--border-tertiary)}
-.path-when{font-size:13px;color:var(--text-tertiary);line-height:1.5}
-.path-what{font-size:15px;color:var(--text-primary);font-weight:500;line-height:1.5;margin:0 !important}
-.path-what strong{display:block;font-weight:600}
-.path-what span{display:block;font-size:14px;color:var(--text-secondary);font-weight:400;margin-top:2px}
-.evidence{display:grid;gap:0;border-top:1px solid var(--border-tertiary)}
-.ev-row{display:grid;grid-template-columns:190px 1fr;gap:1.25rem;padding:0.8rem 0;border-bottom:1px solid var(--border-tertiary);align-items:baseline}
-.ev-method{font-size:14px;font-weight:500;color:var(--text-primary)}
-.ev-links{display:flex;flex-wrap:wrap;gap:6px}
-.ev-link{font-family:inherit;font-size:12.5px;padding:3px 10px;border-radius:999px;border:0.5px solid var(--border-secondary);background:var(--accent-soft);color:var(--navy);cursor:pointer}
-.ev-link:hover{background:var(--navy);color:#fff}
-.ev-link:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.ev-note{font-size:13px !important;color:var(--text-tertiary) !important;margin-top:0.8rem !important;line-height:1.6 !important}
-@media(max-width:720px){
-  .about-lead{font-size:18px !important}
-  .path-row,.ev-row{grid-template-columns:1fr;gap:0.25rem}
-}
-
-.edu{border:1px solid var(--border-tertiary);border-radius:var(--radius-lg);padding:1.25rem 1.4rem;background:var(--bg-tertiary)}
-.edu-degree{font-size:18px !important;font-weight:600;color:var(--navy) !important;margin:0 0 0.15rem !important;line-height:1.4 !important}
-.edu-meta{font-size:13px !important;color:var(--text-tertiary) !important;margin:0 0 0.9rem !important;line-height:1.5 !important}
-.edu-desc{font-size:14px !important;line-height:1.75 !important;margin-bottom:1rem !important}
-.edu-themes{display:grid;gap:0;margin:0 0 1.1rem;border-top:1px solid var(--border-tertiary)}
-.edu-themes>div{display:grid;grid-template-columns:170px 1fr;gap:1rem;padding:0.6rem 0;border-bottom:1px solid var(--border-tertiary)}
-.edu-themes dt{font-size:13px;font-weight:600;color:var(--text-primary)}
-.edu-themes dd{font-size:13px;color:var(--text-secondary);line-height:1.6;margin:0}
-.edu-label{font-size:13px !important;font-weight:600;color:var(--navy) !important;margin:0 0 0.5rem !important;line-height:1.4 !important}
-.edu-chips{display:flex;flex-wrap:wrap;gap:6px}
-.exp-body{margin:0}
-.exp-body strong{display:block;font-size:15px;font-weight:600;color:var(--text-primary)}
-.exp-sub{display:block;font-size:14px;color:var(--text-secondary);margin:2px 0 0.6rem}
-.exp-hl{margin:0 0 0.6rem;padding-left:1.1rem}
-.exp-hl li{font-size:14px;color:var(--text-secondary);line-height:1.65;margin-bottom:0.35rem}
-.exp-hl li b{color:var(--text-primary);font-weight:600}
-.exp-more{margin-top:0.2rem}
-.exp-more summary{cursor:pointer;font-size:13px;color:var(--navy);font-weight:500;padding:4px 0}
-.exp-more summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.exp-more ul{margin:0.4rem 0 0;padding-left:1.1rem}
-.exp-more li{font-size:13.5px;color:var(--text-secondary);line-height:1.65;margin-bottom:0.25rem}
-.exp-case{font-family:inherit;font-size:12.5px;padding:2px 9px;border-radius:999px;border:0.5px solid var(--border-secondary);background:var(--accent-soft);color:var(--navy);cursor:pointer;margin-left:4px}
-.exp-case:hover{background:var(--navy);color:#fff}
-@media(max-width:720px){.edu-themes>div{grid-template-columns:1fr;gap:0.1rem}.edu{padding:1rem}}
-
-
-.aix2{max-width:760px;margin:0 auto}
-.aix2 h2.aix2-title{font-size:30px;font-weight:600;color:var(--navy);line-height:1.2;margin-bottom:0.8rem}
-.aix2-lead{font-size:18px;line-height:1.6;color:var(--text-primary);font-weight:500;margin-bottom:1.6rem;max-width:32em}
-.aix2-split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-tertiary);border-radius:var(--radius-lg);overflow:hidden}
-.aix2-side{padding:1.1rem 1.3rem}
-.aix2-side.ai{background:var(--accent-soft)}
-.aix2-side.me{border-left:3px solid var(--navy);background:var(--bg-primary)}
-.aix2-side h3{font-size:14px;font-weight:600;color:var(--navy);margin:0 0 0.55rem}
-.aix2-side ul{margin:0;padding-left:1.1rem}
-.aix2-side li{font-size:14px;color:var(--text-primary);line-height:1.6;margin-bottom:0.3rem}
-.aix2-check{margin:1rem 0 0;padding:0.8rem 1rem;border-left:3px solid var(--navy);background:var(--bg-tertiary);border-radius:0 var(--radius-md) var(--radius-md) 0;font-size:15px;font-weight:500;color:var(--text-primary);line-height:1.55}
-.aix2-h{font-size:13px;font-weight:600;color:var(--navy);margin:2rem 0 0.4rem}
-.aix2-rows{border-top:1px solid var(--border-tertiary)}
-.aix2-row{display:grid;grid-template-columns:170px 1fr auto;gap:1rem;align-items:center;padding:0.8rem 0;border-bottom:1px solid var(--border-tertiary)}
-.aix2-row b{display:block;font-size:14px;font-weight:600;color:var(--text-primary)}
-.aix2-row small{display:block;font-size:12.5px;color:var(--text-tertiary)}
-.aix2-row p{font-size:14px;color:var(--text-secondary);line-height:1.6;margin:0}
-.aix2-tools{font-size:13px;color:var(--text-tertiary);margin-top:1.4rem}
-.edu-focus{margin:0 0 0.9rem}
-.edu-courses{margin-top:0.2rem}
-.edu-courses summary{cursor:pointer;font-size:13px;color:var(--navy);font-weight:500;padding:4px 0}
-.edu-courses summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.edu-courses .edu-themes{margin:0.6rem 0 0}
-@media(max-width:680px){.aix2-split{grid-template-columns:1fr}.aix2-side.me{border-left:0;border-top:3px solid var(--navy)}.aix2-row{grid-template-columns:1fr;gap:0.3rem}.aix2 h2.aix2-title{font-size:25px}.aix2-lead{font-size:16.5px}}
-
-.recommendations-page{max-width:960px !important}
-.recommendations-page h1{font-size:30px;font-weight:600 !important;color:var(--navy)}
-.themes-label{text-transform:none !important;letter-spacing:0 !important;font-size:13px !important;color:var(--navy) !important}
-.rec-grid{display:grid !important;grid-template-columns:1fr 1fr;gap:1.1rem !important;align-items:start}
-.rec-card{display:flex;flex-direction:column;padding:1.3rem 1.4rem !important;background:var(--bg-primary)}
-.rec-role{align-self:flex-start;font-size:12px;font-weight:600;color:var(--navy);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin:0 0 0.8rem}
-.rec-key{font-size:17px;line-height:1.55;font-weight:500;color:var(--text-primary);margin:0 0 0.6rem}
-.rec-full{display:none;margin:0.4rem 0 0.9rem;font-size:14px !important;line-height:1.75 !important}
-.rec-card.open .rec-full{display:block}
-.rec-more,.rec-more.open{display:inline}
-.rec-toggle{align-self:flex-start;margin-bottom:0.9rem !important;font-size:13px !important;font-weight:500;color:var(--navy) !important}
-.rec-person{margin-top:auto;padding-top:0.9rem;border-top:1px solid var(--border-tertiary)}
-.rec-initials{background:var(--navy) !important;color:#fff !important}
-.rec-card.hit .rec-key{color:var(--navy)}
-@media(max-width:760px){.rec-grid{grid-template-columns:1fr}.rec-key{font-size:16px}}
-.methods-more{margin-top:2.2rem;border-top:1px solid var(--border-tertiary)}
-.methods-more>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);padding:0.8rem 0}
-.methods-more>summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-
-.case-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25rem}
-#cases-section{scroll-margin-top:64px}
-.chip:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-</style>
+<link href="css/style.css" rel="stylesheet"/>
 </head>
 <body>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-<symbol id="tool-claude" viewbox="0 0 24 24"><path d="M10.8 2h2.4l.5 6.1 3.4-5 2 1.2-2.7 5.5 5.7-2.3.8 2.2-5.4 3.1 6.1.5-.2 2.4-6.2-.2 4.8 3.8-1.5 1.9-5.3-3.2 1.7 5.9-2.3.6-2.5-5.7-2.5 5.7-2.3-.6 1.7-5.9-5.3 3.2-1.5-1.9 4.8-3.8-6.2.2-.2-2.4 6.1-.5-5.4-3.1.8-2.2 5.7 2.3-2.7-5.5 2-1.2 3.4 5z" fill="#D97757"></path></symbol>
-<symbol id="tool-chatgpt" viewbox="0 0 24 24"><image height="24" href="embedded-1-799b203d.png" preserveaspectratio="xMidYMid meet" width="23.5" x="0.25" y="0"/></symbol>
-<symbol id="tool-copilot" viewbox="0 0 24 24"><image height="23" href="embedded-2-6e0c8b0f.png" preserveaspectratio="xMidYMid meet" width="24" x="0" y="0.5"/></symbol>
-<symbol id="tool-figma" viewbox="0 0 24 24"><path d="M6 2h6v6H6a3 3 0 0 1 0-6Z" fill="#F24E1E"></path><path d="M12 2h3a3 3 0 0 1 0 6h-3V2Z" fill="#A259FF"></path><path d="M6 8h6v6H6a3 3 0 0 1 0-6Z" fill="#FF7262"></path><circle cx="15" cy="11" fill="#1ABCFE" r="3"></circle><path d="M6 14h6v3a3 3 0 1 1-6 0v-3Z" fill="#0ACF83"></path></symbol>
-<symbol id="tool-canva" viewbox="0 0 24 24"><defs><radialgradient cx="18%" cy="8%" id="canva-symbol-gradient" r="108%"><stop offset="0" stop-color="#00C4CC"></stop><stop offset=".34" stop-color="#12B8D5"></stop><stop offset=".62" stop-color="#2E78E8"></stop><stop offset=".82" stop-color="#4B50ED"></stop><stop offset="1" stop-color="#7D18F5"></stop></radialgradient></defs><circle cx="12" cy="12" fill="url(#canva-symbol-gradient)" r="10"></circle><path d="M16.7 8c-2-1.9-5.8-1-7.3 1.8-1.6 2.9.2 6.3 3.4 6.1 1.5-.1 2.8-.9 3.7-2.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.9"></path></symbol>
-<symbol id="tool-miro" viewbox="0 0 24 24"><rect fill="#FFD02F" height="20" rx="3" width="20" x="2" y="2"></rect><path d="m7 17 3.2-10H13L9.8 17H7Zm4.2 0 3.2-10h2.8L14 17h-2.8Zm4.2 0 2.2-7h2.8l-2.2 7h-2.8Z" fill="#292521"></path></symbol>
-</svg>
-<nav class="nav">
+<a class="skip-link" data-da="Spring til indhold" data-en="Skip to content" href="#main">Skip to content</a>
+<header class="nav">
 <div class="nav-inner">
-<div class="nav-logo" onclick="nav('home')">Nicoline Lodahl Isachsen <span style="color:var(--text-tertiary);font-weight:400">· Portfolio</span></div>
-<div class="nav-links">
-<button class="active" data-da="Hjem" data-en="Home" data-nav="home" onclick="nav('home')">Home</button>
-<button data-da="Om mig" data-en="About" data-nav="about" onclick="nav('about')">About</button>
-<button data-da="AI" data-en="AI" data-nav="ai" onclick="nav('ai')">AI</button>
-<button data-da="Anbefalinger" data-en="Recommendations" data-nav="recommendations" onclick="nav('recommendations')">Recommendations</button>
-<button data-da="Kontakt" data-en="Contact" data-nav="contact" onclick="nav('contact')">Contact</button>
-</div>
-<div class="nav-right">
-<div class="lang-toggle">
-<button class="lang-active" id="btn-en" onclick="setLang('en')">EN</button>
-<button id="btn-da" onclick="setLang('da')">DA</button>
-</div>
-<button class="nav-cta" onclick="openCv()"><i aria-hidden="true" class="ti ti-download"></i> CV</button>
-</div>
-</div>
+<a class="nav-logo" href="#/home">Nicoline Lodahl Isachsen <span>· Portfolio</span></a>
+<nav aria-label="Main" class="nav-links">
+<a data-da="Hjem" data-en="Home" data-nav="home" href="#/home">Home</a>
+<a data-da="Om mig" data-en="About" data-nav="about" href="#/about">About</a>
+<a data-da="AI" data-en="AI" data-nav="ai" href="#/ai">AI</a>
+<a data-da="Anbefalinger" data-en="Recommendations" data-nav="recommendations" href="#/recommendations">Recommendations</a>
+<a data-da="Kontakt" data-en="Contact" data-nav="contact" href="#/contact">Contact</a>
 </nav>
+<div class="nav-right">
+<div aria-label="Language / Sprog" class="lang-toggle" role="group">
+<button aria-pressed="true" class="lang-active" data-lang="en" lang="en" type="button">EN</button>
+<button aria-pressed="false" data-lang="da" lang="da" type="button">DA</button>
+</div>
+<a class="nav-cta" data-cv-link="" href="cv-en.pdf" rel="noopener" target="_blank"><i aria-hidden="true" class="ti ti-download"></i> CV</a>
+</div>
+</div>
+</header>
+<main id="main">
 <!-- HOME -->
 <div class="page show" data-page="home">
 <div class="hero-wash">
@@ -637,8 +58,8 @@ svg text{font-family:var(--font-sans)}
 <span class="tag" data-da="AI-understøttet workflow" data-en="AI-supported workflow">AI-supported workflow</span>
 </div>
 <div class="hero-btns">
-<button class="btn-primary" data-da="Se mine cases" data-en="See my cases" onclick="nav('cases')">See my cases</button>
-<button class="btn-secondary" data-da="Kontakt mig" data-en="Get in touch" onclick="nav('contact')">Get in touch</button>
+<a class="btn-primary" data-da="Se mine cases" data-en="See my cases" href="#/cases">See my cases</a>
+<a class="btn-secondary" data-da="Kontakt mig" data-en="Get in touch" href="#/contact">Get in touch</a>
 </div>
 </div>
 <div class="hero-img">
@@ -647,9 +68,52 @@ svg text{font-family:var(--font-sans)}
 </div>
 </div>
 <div class="divider"></div>
+
+<div class="home-reference">
+<div class="reference-card">
+<i aria-hidden="true" class="ti ti-quote reference-quote-icon"></i>
+<p class="reference-quote" data-da='"Det, der adskiller hende, er hendes evne til at skære igennem kompleksitet og hurtigt identificere, hvad der virkelig betyder noget for brugeren og produktet."' data-en='"What sets her apart is her ability to cut through complexity and quickly identify what truly matters for the user and the product."'>"What sets her apart is her ability to cut through complexity and quickly identify what truly matters for the user and the product."</p>
+<div class="reference-author">
+<div class="reference-author-info">
+<span class="reference-author-name">Lisbeth Nøhr Demant</span>
+<span class="reference-author-title" data-da="Design and Usability Engineer · Direkte leder, Demant" data-en="Design and Usability Engineer · Direct manager, Demant">Design and Usability Engineer · Direct manager, Demant</span>
+</div>
+<div class="reference-links">
+<a class="reference-link" href="#/recommendations">
+<i aria-hidden="true" class="ti ti-users"></i>
+<span data-da="Se alle 4 anbefalinger" data-en="See all 4 recommendations">See all 4 recommendations</span>
+</a>
+<a class="reference-link" href="anbefaling.pdf" rel="noopener" target="_blank">
+<i aria-hidden="true" class="ti ti-file-text"></i>
+<span data-da="Læs brevet (PDF)" data-en="Read the letter (PDF)">Read the letter (PDF)</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<section aria-labelledby="cases-title" class="section" id="cases-section">
+<div class="section-header">
+<h2 class="section-title" data-da="Udvalgte cases" data-en="Selected cases" id="cases-title" tabindex="-1">Selected cases</h2>
+</div>
+<div aria-label="Filter cases" class="case-filter" id="case-filter" role="group"></div>
+<div class="cases-grid" id="home-cases"></div>
+</section>
+<section class="home-next">
+<div class="home-next-inner">
+<p><strong data-da="Vil du vide mere om mig?" data-en="Want to know more about me?">Want to know more about me?</strong><span data-da="Læs om min baggrund, eller se hvad mine kolleger siger." data-en="Read about my background, or see what my colleagues say.">Read about my background, or see what my colleagues say.</span></p>
+<div class="home-next-btns">
+<a class="btn-secondary" data-da="Om mig" data-en="About me" href="#/about">About me</a>
+<a class="btn-secondary" data-da="Anbefalinger" data-en="Recommendations" href="#/recommendations">Recommendations</a>
+<a class="btn-primary" data-da="Kontakt mig" data-en="Get in touch" href="#/contact">Get in touch</a>
+</div>
+</div>
+</section>
+</div>
+<!-- AI IN MY WORK -->
+<div class="page" data-page="ai">
 <section aria-labelledby="ai-workflow-title" class="ai-band">
 <div class="aix2">
-<h2 class="aix2-title" data-da="AI i mit arbejde" data-en="AI in my work" id="ai-workflow-title">AI in my work</h2>
+<h1 class="aix2-title" data-da="AI i mit arbejde" data-en="AI in my work" id="ai-workflow-title">AI in my work</h1>
 <p class="aix2-lead" data-da="Jeg bruger AI til at arbejde hurtigere på de tunge dele af research. Jeg bestemmer, hvad den får, tjekker det, den giver tilbage, og står inde for resultatet." data-en="I use AI to work faster on the heavy parts of research. I decide what it gets, check what comes back, and stand behind the result.">I use AI to work faster on the heavy parts of research. I decide what it gets, check what comes back, and stand behind the result.</p>
 <div class="aix2-split">
 <div class="aix2-side ai">
@@ -677,12 +141,12 @@ svg text{font-family:var(--font-sans)}
 <div class="aix2-row">
 <div><b data-da="Researchsyntese" data-en="Research synthesis">Research synthesis</b><small data-da="Demant-praktik" data-en="Demant internship">Demant internship</small></div>
 <p data-da="AI grupperede feedback og pegede på mønstre. Jeg tjekkede hvert tema mod kildematerialet." data-en="AI grouped feedback and flagged patterns. I checked every theme against the source material.">AI grouped feedback and flagged patterns. I checked every theme against the source material.</p>
-<button class="ev-link" data-da="Se casen" data-en="See the case" onclick="openCase('demant')">See the case</button>
+<a class="ev-link" data-da="Se casen" data-en="See the case" href="#/case/demant">See the case</a>
 </div>
 <div class="aix2-row">
 <div><b data-da="Workshopidéer til visuelle koncepter" data-en="Workshop ideas to visual concepts">Workshop ideas to visual concepts</b><small data-da="Bachelorprojekt" data-en="Bachelor project">Bachelor project</small></div>
 <p data-da="Claude omsatte brugeres og specialisters idéer til storyboards og tidlige visuelle MVP'er, så koncepterne var nemme at forestille sig og bygge videre på. Jeg valgte og forfinede retningerne. Visualiseringerne blev aldrig brugt som brugerevidens." data-en="Claude turned users' and specialists' ideas into storyboards and early visual MVPs, so the concepts were easy to picture and build on. I chose and refined the directions. The visuals were never used as user evidence.">Claude turned users' and specialists' ideas into storyboards and early visual MVPs, so the concepts were easy to picture and build on. I chose and refined the directions. The visuals were never used as user evidence.</p>
-<button class="ev-link" data-da="Se casen" data-en="See the case" onclick="openCase('bachelor')">See the case</button>
+<a class="ev-link" data-da="Se casen" data-en="See the case" href="#/case/bachelor">See the case</a>
 </div>
 <div class="aix2-row">
 <div><b data-da="Denne portefølje" data-en="This portfolio">This portfolio</b><small data-da="Eget projekt" data-en="Own project">Own project</small></div>
@@ -693,22 +157,13 @@ svg text{font-family:var(--font-sans)}
 <p class="aix2-tools" data-da="Værktøjer: Claude, ChatGPT, Copilot · Figma, Miro, Canva" data-en="Tools: Claude, ChatGPT, Copilot · Figma, Miro, Canva">Tools: Claude, ChatGPT, Copilot · Figma, Miro, Canva</p>
 </div>
 </section>
-<div class="home-reference" id="home-reference-slot"></div>
-<div class="section" id="cases-section">
-<div class="section-header">
-<span class="section-label" data-da="Udvalgte cases" data-en="Selected cases">Selected cases</span>
-</div>
-<div aria-label="Filter cases" class="case-filter" id="case-filter" role="group"></div>
-<div class="cases-grid" id="home-cases"></div>
-</div>
-</div>
-<!-- AI IN MY WORK -->
-<div class="page ai-page-shell" data-page="ai">
-<div id="ai-page-slot"></div>
 </div>
 <!-- CASE DETAIL -->
 <div class="page" data-page="case">
-<span class="back" onclick="nav('home')"><i aria-hidden="true" class="ti ti-arrow-left"></i> <span data-da="Tilbage til forsiden" data-en="Back to home">Back to home</span></span>
+<div class="case-topbar">
+<a class="back" data-back="" href="#/cases"><i aria-hidden="true" class="ti ti-arrow-left"></i> <span data-da="Alle cases" data-en="All cases">All cases</span></a>
+<span class="case-progress" id="case-progress"></span>
+</div>
 <div id="case-detail"></div>
 </div>
 <!-- ABOUT -->
@@ -725,7 +180,7 @@ svg text{font-family:var(--font-sans)}
 <strong>Demant</strong>
 <span class="exp-sub" data-da="Usability &amp; Co-creation · Studentermedhjælper og praktikant (20 uger i 2025)" data-en="Usability &amp; Co-creation · Student assistant and intern (20 weeks in 2025)">Usability &amp; Co-creation · Student assistant and intern (20 weeks in 2025)</span>
 <ul class="exp-hl">
-<li data-da="&lt;b&gt;Ledede et sammenlignende brugerstudie&lt;/b&gt; af AirPods Pro 2 og Oticon Intent, fra plan til præsentation for 50+ interessenter. &lt;button class='exp-case' onclick=&quot;openCase('demant')&quot;&gt;Se casen&lt;/button&gt;" data-en="&lt;b&gt;Led a comparative user study&lt;/b&gt; of AirPods Pro 2 and Oticon Intent, from plan to presentation for 50+ stakeholders. &lt;button class='exp-case' onclick=&quot;openCase('demant')&quot;&gt;See the case&lt;/button&gt;"><b>Led a comparative user study</b> of AirPods Pro 2 and Oticon Intent, from plan to presentation for 50+ stakeholders. <button class="exp-case" onclick="openCase('demant')">See the case</button></li>
+<li data-da="&lt;b&gt;Ledede et sammenlignende brugerstudie&lt;/b&gt; af AirPods Pro 2 og Oticon Intent, fra plan til præsentation for 50+ interessenter. &lt;a class='exp-case' href='#/case/demant'&gt;Se casen&lt;/a&gt;" data-en="&lt;b&gt;Led a comparative user study&lt;/b&gt; of AirPods Pro 2 and Oticon Intent, from plan to presentation for 50+ stakeholders. &lt;a class='exp-case' href='#/case/demant'&gt;See the case&lt;/a&gt;"><b>Led a comparative user study</b> of AirPods Pro 2 and Oticon Intent, from plan to presentation for 50+ stakeholders. <a class="exp-case" href="#/case/demant">See the case</a></li>
 <li data-da="&lt;b&gt;Planlagde, gennemførte og afrapporterede usability-tests&lt;/b&gt; af fysiske høreapparatprodukter, fx hvor læselige markeringer er, hvor let brugerne skifter batterier i opladere (i tråd med nye lovkrav) og komfort." data-en="&lt;b&gt;Planned, ran and reported usability tests&lt;/b&gt; of physical hearing-aid products, for example how readable markings are, how easily users replace charger batteries (in line with new regulatory requirements) and comfort."><b>Planned, ran and reported usability tests</b> of physical hearing-aid products, for example how readable markings are, how easily users replace charger batteries (in line with new regulatory requirements) and comfort.</li>
 <li data-da="&lt;b&gt;Omsatte resultater til anbefalinger til R&amp;D&lt;/b&gt;, herunder input til brugervejledninger, sammen med udviklere, designere og audiologer." data-en="&lt;b&gt;Turned results into recommendations for R&amp;D&lt;/b&gt;, including input to user instructions, together with developers, designers and audiologists."><b>Turned results into recommendations for R&amp;D</b>, including input to user instructions, together with developers, designers and audiologists.</li>
 <li data-da="&lt;b&gt;Forbedrede indholdsstruktur og brugerrejser&lt;/b&gt; i Oticon Companion-appen." data-en="&lt;b&gt;Improved content structure and user journeys&lt;/b&gt; in the Oticon Companion app."><b>Improved content structure and user journeys</b> in the Oticon Companion app.</li>
@@ -739,7 +194,7 @@ svg text{font-family:var(--font-sans)}
 <li data-da="Analyserede konkurrenters produktløsninger." data-en="Analysed competitors’ product solutions.">Analysed competitors’ product solutions.</li>
 <li data-da="Modererede studier og stod for tekniske testopsætninger." data-en="Moderated studies and managed technical test setups.">Moderated studies and managed technical test setups.</li>
 <li data-da="Udarbejdede præsentationer og usability-dokumentation." data-en="Prepared presentations and usability documentation.">Prepared presentations and usability documentation.</li>
-<li data-da="Lavede mit bachelorprojekt med Demant og Oticon om tap-kontrol. &lt;button class='exp-case' onclick=&quot;openCase('bachelor')&quot;&gt;Se casen&lt;/button&gt;" data-en="Did my bachelor project with Demant and Oticon on tap control. &lt;button class='exp-case' onclick=&quot;openCase('bachelor')&quot;&gt;See the case&lt;/button&gt;">Did my bachelor project with Demant and Oticon on tap control. <button class="exp-case" onclick="openCase('bachelor')">See the case</button></li>
+<li data-da="Lavede mit bachelorprojekt med Demant og Oticon om tap-kontrol. &lt;a class='exp-case' href='#/case/bachelor'&gt;Se casen&lt;/a&gt;" data-en="Did my bachelor project with Demant and Oticon on tap control. &lt;a class='exp-case' href='#/case/bachelor'&gt;See the case&lt;/a&gt;">Did my bachelor project with Demant and Oticon on tap control. <a class="exp-case" href="#/case/bachelor">See the case</a></li>
 </ul>
 </details>
 </div>
@@ -769,19 +224,12 @@ svg text{font-family:var(--font-sans)}
 </dl>
 </details>
 </div>
-<!-- Må blive stående i About: scriptet nederst flytter kortet herfra til forsiden -->
-<div class="reference-card">
-<i aria-hidden="true" class="ti ti-quote reference-quote-icon"></i>
-<p class="reference-quote" data-da='"Det, der adskiller hende, er hendes evne til at skære igennem kompleksitet og hurtigt identificere, hvad der virkelig betyder noget for brugeren og produktet."' data-en='"What sets her apart is her ability to cut through complexity and quickly identify what truly matters for the user and the product."'>"What sets her apart is her ability to cut through complexity and quickly identify what truly matters for the user and the product."</p>
-<div class="reference-author">
-<div class="reference-author-info">
-<span class="reference-author-name">Lisbeth Nøhr Demant</span>
-<span class="reference-author-title" data-da="Design and Usability Engineer · Direkte leder, Demant" data-en="Design and Usability Engineer · Direct manager, Demant">Design and Usability Engineer · Direct manager, Demant</span>
 </div>
-<a class="reference-link" href="anbefaling.pdf" rel="noopener" target="_blank">
-<i aria-hidden="true" class="ti ti-file-text"></i>
-<span data-da="Læs hele brevet" data-en="Read full letter">Read full letter</span>
-</a>
+<div class="about-page about-cta-wrap">
+<div class="home-next-inner">
+<p><strong data-da="Se hvordan jeg arbejder i praksis" data-en="See how I work in practice">See how I work in practice</strong><span data-da="Seks cases fra Demant og DTU." data-en="Six cases from Demant and DTU.">Six cases from Demant and DTU.</span></p>
+<div class="home-next-btns">
+<a class="btn-primary" data-da="Se mine cases" data-en="See my cases" href="#/cases">See my cases</a>
 </div>
 </div>
 </div>
@@ -825,13 +273,13 @@ svg text{font-family:var(--font-sans)}
 <h1 data-da="Hvad mine kolleger siger" data-en="What my colleagues say">What my colleagues say</h1>
 <p class="recommendations-intro" data-da="Fire personer fra mit team hos Demant, hvor jeg var studentermedhjælper i to år, herunder 20 ugers praktik." data-en="Four people from my team at Demant, where I worked as a student assistant for two years, including a 20-week internship.">Four people from my team at Demant, where I worked as a student assistant for two years, including a 20-week internship.</p>
 <p class="themes-label" data-da="Det, der går igen (klik på et ord)" data-en="What comes up again and again (tap a word)">What comes up again and again (tap a word)</p>
-<div class="themes" id="themes"></div>
-<p class="themes-status" id="themes-status"></p>
+<div aria-label="Themes" class="themes" id="themes" role="group"></div>
+<p aria-live="polite" class="themes-status" id="themes-status"></p>
 <div class="rec-grid">
 <article class="rec-card">
 <p class="rec-role" data-da="Direkte leder" data-en="Direct manager">Direct manager</p>
 <p class="rec-key">“She approaches every task with initiative and curiosity - quickly figuring out who to involve, how to structure the work, and how to deliver strong results.”</p>
-<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" onclick="toggleRec(this)">Read the full recommendation ↓</button>
+<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" aria-expanded="false" type="button">Read the full recommendation ↓</button>
 <div class="rec-quote rec-full">"I wholeheartedly recommend Nicoline to anyone seeking a talented and reliable new colleague. As a student assistant in Demant's Team of Usability &amp; CoCreation, she has been a great asset to our team, highly contributing both professionally and socially.<span class="rec-more" id="r1"> She approaches every task with <mark data-t="initiative">initiative</mark> and <mark data-t="curiosity">curiosity</mark> - quickly figuring out <mark data-t="collaboration">who to involve</mark>, <mark data-t="structure">how to structure the work</mark>, and how to deliver strong results. Nicoline is <mark data-t="initiative">proactive</mark>, positive, and simply a joy to work with. Any team will be very lucky to have her!"</span></div>
 <div class="rec-person">
 <div class="rec-initials">LN</div>
@@ -845,7 +293,7 @@ svg text{font-family:var(--font-sans)}
 <article class="rec-card">
 <p class="rec-role" data-da="Teamleder" data-en="Team manager">Team manager</p>
 <p class="rec-key">“She is pleasant to work with, meets others with respect and a good attitude, and is able to build strong relationships across the organisation.”</p>
-<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" onclick="toggleRec(this)">Read the full recommendation ↓</button>
+<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" aria-expanded="false" type="button">Read the full recommendation ↓</button>
 <div class="rec-quote rec-full">"It is my pleasure to recommend Nicoline, who has worked as a student assistant in my team for Usability Engineering, Lean UX and CoCreation for the past two years. She approaches her tasks with a strong sense of responsibility and always delivers solid work.<span class="rec-more" id="r4"> Nicoline is <mark data-t="initiative">not afraid to take initiative</mark>, and she approaches new tasks and challenges with both <mark data-t="curiosity">curiosity and drive</mark> - two highly valued qualities. Furthermore, Nicoline is an open and welcoming person who contributes positively to the collaboration in the team. She is pleasant to work with, meets others with respect and a good attitude, and is able to <mark data-t="collaboration">build strong relationships across the organisation</mark>. Her positive approach and helpful nature mean that she is well-liked by both colleagues and managers. Nicoline has been a valuable part of the team throughout her employment, and I am convinced that she will be a great asset in any future position. I can therefore give her my warmest recommendations."</span></div>
 <div class="rec-person">
 <div class="rec-initials">AR</div>
@@ -859,7 +307,7 @@ svg text{font-family:var(--font-sans)}
 <article class="rec-card">
 <p class="rec-role" data-da="Kollega" data-en="Colleague">Colleague</p>
 <p class="rec-key">“She has also independently planned, prepared, and executed several user tests and UX evaluations.”</p>
-<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" onclick="toggleRec(this)">Read the full recommendation ↓</button>
+<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" aria-expanded="false" type="button">Read the full recommendation ↓</button>
 <div class="rec-quote rec-full">"It has been a real pleasure to have Nicoline as part of our team, and I would highly recommend her. Nicoline has a very positive mindset and is not afraid to take on new challenges. <mark data-t="initiative">She works independently and is great at driving tasks forward.</mark><span class="rec-more" id="r2"> During her time with us, she has contributed to a wide range of usability studies, supporting everything from recruitment and planning to conducting sessions and analyzing results. She has also independently planned, prepared, and executed several user tests and UX evaluations. The insights from this work have been highly valuable for our product development and <mark data-t="structure">in our communication with stakeholders</mark>. Nicoline has a strong understanding of design theory and practice, which she naturally applies in her work. <mark data-t="structure">She works efficiently, in a structured way, and communicates results clearly.</mark> Lastly, <mark data-t="collaboration">she is a great colleague - easy to work with</mark> and always contributing to a positive and fun team environment."</span></div>
 <div class="rec-person">
 <div class="rec-initials">SK</div>
@@ -873,7 +321,7 @@ svg text{font-family:var(--font-sans)}
 <article class="rec-card">
 <p class="rec-role" data-da="Kollega" data-en="Colleague">Colleague</p>
 <p class="rec-key">“Her proactive mindset and can-do attitude make her a great team player and a joy to work with.”</p>
-<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" onclick="toggleRec(this)">Read the full recommendation ↓</button>
+<button class="rec-toggle" data-less-da="Vis mindre ↑" data-less-en="Show less ↑" data-more-da="Læs hele anbefalingen ↓" data-more-en="Read the full recommendation ↓" aria-expanded="false" type="button">Read the full recommendation ↓</button>
 <div class="rec-quote rec-full">"I've had the pleasure of working with Nicoline during her time as a student assistant, and I can warmly recommend her. Nicoline brings a rare combination of positivity, energy, and <mark data-t="collaboration">a strong willingness to help others</mark>.<span class="rec-more" id="r3"> She approaches new tasks with <mark data-t="curiosity">a genuine curiosity</mark> and a smile, and she is not afraid to take on challenges - even when stepping into unfamiliar territory. <mark data-t="initiative">Her proactive mindset and can-do attitude</mark> make her <mark data-t="collaboration">a great team player</mark> and a joy to work with. She consistently contributes with reliability and enthusiasm, and her supportive nature has been appreciated across the team. I'm confident she will bring great value to any future role she takes on. I wish her all the best in her continued career."</span></div>
 <div class="rec-person">
 <div class="rec-initials">HH</div>
@@ -893,1320 +341,34 @@ svg text{font-family:var(--font-sans)}
 <h1 data-da="Lad os tale sammen" data-en="Let's talk">Let's talk</h1>
 <p data-da="Er du på udkig efter en UX &amp; Innovation Engineer, der omsætter brugerindsigt til bedre produktbeslutninger? Så hører jeg gerne fra dig — uanset om det er en konkret rolle eller bare en god snak." data-en="Looking for a UX &amp; Innovation Engineer who turns user insights into better product decisions? I would love to hear from you — whether it is about a specific role or just a good conversation.">Looking for a UX &amp; Innovation Engineer who turns user insights into better product decisions? I would love to hear from you — whether it is about a specific role or just a good conversation.</p>
 <div class="contact-links">
+<div class="contact-row">
 <a class="contact-link" href="mailto:Nicoline.isachsen@gmail.com">
 <i aria-hidden="true" class="ti ti-mail"></i>
 <div><div class="contact-link-text">Email</div><div class="contact-link-sub">Nicoline.isachsen@gmail.com</div></div>
 </a>
+<button class="copy-btn" data-copy="Nicoline.isachsen@gmail.com" data-da="Kopiér e-mail" data-en="Copy email" type="button">Copy email</button>
+</div>
 <a class="contact-link" href="https://linkedin.com/in/nicoline-lodahl" rel="noopener" target="_blank">
 <i aria-hidden="true" class="ti ti-brand-linkedin"></i>
 <div><div class="contact-link-text">LinkedIn</div><div class="contact-link-sub">linkedin.com/in/nicoline-lodahl</div></div>
 </a>
-<a class="contact-link" href="cv-en.pdf" id="cv-contact-link">
+<a class="contact-link" data-cv-link="" href="cv-en.pdf" rel="noopener" target="_blank">
 <i aria-hidden="true" class="ti ti-file-cv"></i>
 <div><div class="contact-link-text" data-da="Download CV" data-en="Download CV">Download CV</div><div class="contact-link-sub">PDF</div></div>
 </a>
 </div>
 </div>
 </div>
-<div class="footer-bar">
+</main>
+<footer class="footer-bar">
 <span>© 2026 Nicoline Lodahl Isachsen</span>
-<a href="https://linkedin.com/in/nicoline-lodahl" rel="noopener" target="_blank">linkedin.com/in/nicoline-lodahl <i aria-hidden="true" class="ti ti-external-link" style="font-size:11px"></i></a>
+<div class="footer-links">
+<a href="mailto:Nicoline.isachsen@gmail.com">Nicoline.isachsen@gmail.com</a>
+<a href="https://linkedin.com/in/nicoline-lodahl" rel="noopener" target="_blank">linkedin.com/in/nicoline-lodahl <i aria-hidden="true" class="ti ti-external-link"></i></a>
 </div>
-<script>
-// ─── LANGUAGE SYSTEM ───────────────────────────────────────────────────────────
-let currentLang = "en";
-
-function setLang(lang) {
-  currentLang = lang;
-  document.getElementById("btn-en").classList.toggle("lang-active", lang === "en");
-  document.getElementById("btn-da").classList.toggle("lang-active", lang === "da");
-  document.documentElement.lang = lang === "da" ? "da" : "en";
-
-  const cvContactLink = document.getElementById("cv-contact-link");
-  if (cvContactLink) cvContactLink.href = getCvFile();
-
-  document.querySelectorAll("[data-en]").forEach(el => {
-    const val = el.getAttribute("data-" + lang);
-    if (val !== null) el.innerHTML = val;
-  });
-
-  // Update rec-toggle buttons
-  document.querySelectorAll(".rec-toggle").forEach(btn => {
-    const isOpen = btn.textContent.includes("↑");
-    btn.textContent = isOpen
-      ? btn.getAttribute("data-less-" + lang)
-      : btn.getAttribute("data-more-" + lang);
-  });
-
-  renderCaseCards();
-  if (typeof renderEvidence === "function") renderEvidence();
-
-  const casePage = document.querySelector('[data-page="case"]');
-  if (casePage && casePage.classList.contains("show")) {
-    const id = casePage.dataset.openCase;
-    if (id) renderCaseView(id, true);
-  }
-}
-
-function getCvFile() {
-  return currentLang === "da" ? "cv.pdf" : "cv-en.pdf";
-}
-
-function openCv() {
-  window.location.href = getCvFile();
-}
-
-// ─── RECOMMENDATIONS TOGGLE ────────────────────────────────────────────────────
-function toggleRec(btn) {
-  const card = btn.closest(".rec-card");
-  const open = card.classList.toggle("open");
-  btn.textContent = open
-    ? btn.getAttribute("data-less-" + currentLang)
-    : btn.getAttribute("data-more-" + currentLang);
-}
-
-// ─── CASE DATA ─────────────────────────────────────────────────────────────────
-const cases = [
-  {
-    id: "demant",
-    areas: ["ux"],
-    tagClass: "tag-demant",
-    tag: { en: "Demant · Internship", da: "Demant · Praktik" },
-    title: { en: "Comparing first-time experiences with two hearing solutions", da: "Førstegangsoplevelsen med to høreløsninger" },
-    desc: {
-      en: "I led a three-visit study with 8 first-time users comparing Apple's self-guided AirPods Pro 2 setup with a professionally fitted Oticon Intent, and presented the findings to more than 50 stakeholders.",
-      da: "Jeg stod for et studie over tre besøg med 8 førstegangsbrugere, hvor Apples selvbetjente opsætning i AirPods Pro 2 blev sammenlignet med et professionelt tilpasset Oticon Intent, og præsenterede fundene for mere end 50 interessenter."
-    },
-    skills: ["Study design", "User Recruitment", "Qualitative Analysis"],
-    skillsDa: ["Studiedesign", "Brugerrekruttering", "Kvalitativ analyse"],
-    img: `<img loading="lazy" decoding="async" src="aipods-vs-oticon.png" alt="AirPods Pro 2 and Oticon Intent">`,
-    detail: {
-      en: {
-        eyebrow: "Demant · Internship", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
-        h1: "Comparing first-time experiences with AirPods Pro 2 and Oticon Intent",
-        lead: "Apple's Hearing Aid feature in AirPods Pro 2 introduced a more accessible entry point for people who suspected hearing loss but had not yet chosen a traditional hearing aid. During my internship at Demant, I led an exploratory study examining how first-time users experienced Apple's self-guided solution compared with a professionally fitted Oticon Intent. The goal was not to determine an overall winner, but to understand how the two user journeys shaped comfort, confidence, sound quality and acceptance.",
-        meta: [
-          ["Role", "UX Researcher"],
-          ["Project", "Internship study at Demant"],
-          ["Participants", "8 first-time users"],
-          ["Methods", "Product trials, semi-structured interviews, comparative evaluation"],
-          ["Year", "2025"]
-        ],
-        bannerImg: "case-airpods-vs-oticon.png",
-        sections: [
-          {
-            label: "Context", title: "Why this mattered to Demant",
-            paras: [
-              "Cost, inconvenience and stigma can all delay the decision to get a hearing aid. Apple's launch put a self-guided alternative into the hands of exactly the group that had not yet made that decision, and it did so without an audiologist involved at any point.",
-              "For Demant, the open question was not whether Apple's solution measured up technically. It was what a first-time user takes away from each journey, and what that means for how a hearing aid is introduced."
-            ]
-          },
-          {
-            type: "insight", label: "Research question",
-            text: "How do first-time users experience Apple's self-guided hearing aid journey compared with a professionally fitted hearing aid?"
-          },
-          {
-            label: "Study design", title: "Three visits, one product at a time", type: "flow",
-            paras: [
-              "I recruited 8 participants aged 43 to 68 with mild to moderate hearing loss and no previous hearing aid experience, since the point was to capture a first encounter rather than a comparison against something already familiar.",
-              "I designed the study so participants met each solution on its own terms before being asked to compare them."
-            ],
-            steps: [["Visit 1", "Self-guided setup"], ["Visit 2", "Professional fitting"], ["Visit 3", "Comparison"]],
-            parasAfter: [
-              "Participants began by completing Apple's hearing test and setting up the AirPods Hearing Aid feature for the first time, without guidance from me.",
-              "At the second visit, an audiologist conducted a hearing test and fitted participants with Oticon Intent.",
-              "Only at the third visit did participants reflect on and compare the two experiences, across the defined research areas: comfort, sound quality, streaming, battery life, visibility and discretion, alongside the wider experience of setting up and starting to use each product."
-            ]
-          },
-          {
-            label: "Project scope", title: "Study at a glance", type: "stats",
-            items: [
-              ["8", "first-time users"],
-              ["3", "visits per participant"],
-              ["6", "comparison areas"],
-              ["50+", "stakeholders reached across two sessions"]
-            ],
-            parasAfter: ["These figures describe the scope of the study, not its impact on the product."]
-          },
-          {
-            label: "My role", title: "What I owned and where I relied on others", type: "list",
-            paras: ["I led the study end to end. The clinical work was handled by colleagues with the qualifications for it."],
-            items: [
-              "Designing the three-visit study and defining the comparison areas",
-              "Recruiting participants against the first-time-user criteria",
-              "Facilitating all interviews and product evaluations",
-              "Analysing the material and identifying patterns across participants",
-              "Coordinating stakeholders and keeping contributors aligned",
-              "Presenting findings and recommendations to more than 50 stakeholders across two sessions"
-            ],
-            parasAfter: ["Hearing tests and the professional fitting of Oticon Intent were carried out by an audiologist."]
-          },
-          {
-            type: "ai", label: "AI in practice", title: "Support for sense-making, not a shortcut to conclusions",
-            items: [
-              ["Input", "A week's worth of field notes and interview material"],
-              ["AI support", "Compiled the material, created an overview and surfaced possible patterns"],
-              ["My judgement", "Checked every pattern against the source material and research context before using it"]
-            ]
-          },
-          {
-            label: "Findings", title: "Discretion is not only about how visible a device is",
-            paras: [
-              "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
-              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person.",
-              "The rest of the findings, including how the two products compared on individual areas and the recommendations that followed, stay with Demant."
-            ]
-          },
-          {
-            label: "Learning", title: "Stakeholder communication needs its own structure",
-            paras: [
-              "As interest in the project grew, more stakeholders became involved and expectations became harder to coordinate. Occasional updates were not enough once several teams had a view on what the study should answer.",
-              "I learned that stakeholder communication needs its own structure rather than being handled as it comes up. In my bachelor project I applied that by establishing a communication plan early and using focused sessions to align contributors before decisions were needed."
-            ]
-          }
-        ],
-        confidential: "To respect confidentiality, product-specific results, supporting data and strategic recommendations have been omitted. This case focuses on my research approach, responsibilities and professional learning."
-      },
-      da: {
-        eyebrow: "Demant · Praktik", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
-        h1: "Førstegangsoplevelsen med AirPods Pro 2 og Oticon Intent",
-        lead: "Apples Hearing Aid-funktion i AirPods Pro 2 gav en mere tilgængelig indgang for mennesker, der havde mistanke om høretab, men endnu ikke havde valgt et traditionelt høreapparat. Under min praktik hos Demant stod jeg for et eksplorativt studie af, hvordan førstegangsbrugere oplevede Apples selvbetjente løsning sammenlignet med et professionelt tilpasset Oticon Intent. Formålet var ikke at kåre en vinder, men at forstå, hvordan de to forløb påvirkede komfort, tryghed, lydkvalitet og accept.",
-        meta: [
-          ["Rolle", "UX Researcher"],
-          ["Projekt", "Praktikstudie hos Demant"],
-          ["Deltagere", "8 førstegangsbrugere"],
-          ["Metoder", "Produkttest, semistrukturerede interviews, sammenlignende evaluering"],
-          ["År", "2025"]
-        ],
-        bannerImg: "case-airpods-vs-oticon.png",
-        sections: [
-          {
-            label: "Kontekst", title: "Hvorfor det betød noget for Demant",
-            paras: [
-              "Pris, besvær og stigma kan alle udskyde beslutningen om at få et høreapparat. Apples lancering lagde et selvbetjent alternativ i hænderne på præcis den gruppe, der endnu ikke havde truffet beslutningen, og uden at en audiolog var involveret på noget tidspunkt.",
-              "For Demant var det åbne spørgsmål ikke, om Apples løsning kunne måle sig teknisk. Det var, hvad en førstegangsbruger tager med sig fra hvert forløb, og hvad det betyder for, hvordan et høreapparat introduceres."
-            ]
-          },
-          {
-            type: "insight", label: "Undersøgelsesspørgsmål",
-            text: "Hvordan oplever førstegangsbrugere Apples selvbetjente forløb sammenlignet med et professionelt tilpasset høreapparat?"
-          },
-          {
-            label: "Studiedesign", title: "Tre besøg, ét produkt ad gangen", type: "flow",
-            paras: [
-              "Jeg rekrutterede 8 deltagere mellem 43 og 68 år med let til moderat høretab og uden tidligere erfaring med høreapparater, fordi pointen var at indfange et førstegangsmøde og ikke en sammenligning med noget kendt.",
-              "Jeg designede studiet, så deltagerne mødte hver løsning på dens egne præmisser, inden de blev bedt om at sammenligne."
-            ],
-            steps: [["Besøg 1", "Selvbetjent opsætning"], ["Besøg 2", "Professionel tilpasning"], ["Besøg 3", "Sammenligning"]],
-            parasAfter: [
-              "Deltagerne begyndte med at gennemføre Apples høretest og sætte Hearing Aid-funktionen op for første gang uden vejledning fra mig.",
-              "Ved andet besøg gennemførte en audiolog en høretest og tilpassede Oticon Intent til den enkelte deltager.",
-              "Først ved tredje besøg reflekterede deltagerne over og sammenlignede de to oplevelser på tværs af de fastlagte fokusområder: komfort, lydkvalitet, streaming, batterilevetid, synlighed og diskretion, samt den bredere oplevelse af at sætte op og komme i gang med hvert produkt."
-            ]
-          },
-          {
-            label: "Omfang", title: "Studiet i tal", type: "stats",
-            items: [
-              ["8", "førstegangsbrugere"],
-              ["3", "besøg per deltager"],
-              ["6", "sammenligningsområder"],
-              ["50+", "interessenter nået over to sessioner"]
-            ],
-            parasAfter: ["Tallene beskriver studiets omfang og ikke dets effekt på produktet."]
-          },
-          {
-            label: "Min rolle", title: "Det jeg selv stod for, og hvor jeg trak på andre", type: "list",
-            paras: ["Jeg stod for studiet fra start til slut. Det kliniske arbejde blev varetaget af kolleger med kvalifikationerne til det."],
-            items: [
-              "Design af studiet over tre besøg og fastlæggelse af sammenligningsområderne",
-              "Rekruttering af deltagere efter kriterierne for førstegangsbrugere",
-              "Facilitering af alle interviews og produktevalueringer",
-              "Analyse af materialet og identifikation af mønstre på tværs af deltagerne",
-              "Koordinering af interessenter og løbende afstemning",
-              "Præsentation af fund og anbefalinger for mere end 50 interessenter over to sessioner"
-            ],
-            parasAfter: ["Høretest og den professionelle tilpasning af Oticon Intent blev udført af en audiolog."]
-          },
-          {
-            type: "ai", label: "AI i praksis", title: "Støtte til analyse, ikke en genvej til konklusioner",
-            items: [
-              ["Input", "En uges feltnoter og interviewmateriale"],
-              ["AI-støtte", "Samlede materialet, skabte overblik og pegede på mulige mønstre"],
-              ["Min vurdering", "Tjekkede alle mønstre op imod kildematerialet og researchkonteksten, før de blev brugt"]
-            ]
-          },
-          {
-            label: "Fund", title: "Diskretion handler ikke kun om, hvor synligt et apparat er",
-            paras: [
-              "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
-              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på.",
-              "Resten af fundene, herunder hvordan de to produkter klarede sig på de enkelte områder og de anbefalinger, der fulgte, bliver hos Demant."
-            ]
-          },
-          {
-            label: "Læring", title: "Interessentkommunikation skal have sin egen struktur",
-            paras: [
-              "I takt med at interessen for projektet voksede, blev flere interessenter involveret, og forventningerne blev sværere at koordinere. Løbende opdateringer var ikke nok, når flere teams havde en holdning til, hvad studiet skulle svare på.",
-              "Jeg lærte, at interessentkommunikation skal have sin egen struktur frem for at blive håndteret, som det opstår. I mit bachelorprojekt brugte jeg det ved at lægge en kommunikationsplan tidligt og bruge fokuserede sessioner til at afstemme bidragydere, inden der skulle træffes beslutninger."
-            ]
-          }
-        ],
-        confidential: "Af hensyn til fortrolighed er produktspecifikke resultater, understøttende data og strategiske anbefalinger udeladt. Casen fokuserer på studiedesignet, min rolle og min faglige læring."
-      }
-    }
-  },
-  {
-    id: "bachelor",
-    areas: ["ux", "innovation"],
-    tagClass: "tag-demant",
-    tag: { en: "Demant · Bachelor project", da: "Demant · Bachelorprojekt" },
-    title: { en: "Helping users learn tap control independently", da: "Sådan lærer brugerne tap-kontrol på egen hånd" },
-    desc: {
-      en: "A feature adoption problem: 73% of the hearing aid users we surveyed had never tried tap control. We designed an in-app training experience that lets them practise the gesture with immediate feedback.",
-      da: "Et udbredelsesproblem: 73 % af de høreapparatbrugere, vi spurgte, havde aldrig prøvet tap-kontrol. Vi designede en træningsfunktion i appen, hvor de kan øve bevægelsen med feedback med det samme."
-    },
-    skills: ["Feature adoption", "Concept development", "Usability testing"],
-    skillsDa: ["Udbredelse af funktion", "Konceptudvikling", "Brugertest"],
-    img: `<img loading="lazy" decoding="async" src="./tap-kontrol.png" alt="Tap control for hearing aids">`,
-    detail: {
-      en: {
-        eyebrow: "Demant · Bachelor project", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
-        h1: "Helping hearing aid users learn tap control independently",
-        lead: "Oticon hearing aids can be controlled by tapping the ear, but 73% of the hearing aid users we surveyed had never tried the feature. We investigated what prevented adoption and designed an in-app training experience that lets users practise the gesture with immediate feedback.",
-        meta: [
-          ["Role", "UX Research &amp; Design"],
-          ["Team", "Two-person bachelor project"],
-          ["Partner", "Demant · Oticon"],
-          ["Methods", "Survey, interviews, observation, workshops, prototyping, usability testing"],
-          ["Approach", "Design Thinking (Double Diamond)"],
-          ["Year", "2026"]
-        ],
-        video: "https://www.youtube.com/embed/uJw6iG9zyrc",
-        sections: [
-          {
-            label: "Problem", title: "Adoption depended on a 45-minute appointment",
-            paras: [
-              "Tap control already existed in the product. Users could answer a call or adjust settings by tapping the hearing aid instead of taking out their phone. Almost nobody used it.",
-              "Audiologists have 45 minutes per patient and decide themselves whether to introduce the feature during a fitting. In our interviews with them, that time pressure came up as a reason tap control is often left out. Once users left the clinic, they had no way to learn or practise the gesture on their own."
-            ]
-          },
-          {
-            label: "Research", title: "What the project covered", type: "stats",
-            items: [
-              ["64", "survey responses"],
-              ["21", "interviews with users, audiologists and a technical engineer"],
-              ["3", "observed user test sessions"],
-              ["2", "workshops"],
-              ["9", "usability tests"]
-            ],
-            parasAfter: ["These figures cover the work completed across the two-person project as a whole."]
-          },
-          {
-            type: "insight", label: "Key insight",
-            text: "The main barrier was not whether users could physically perform the gesture. It was that they lacked guidance, practice and confirmation that the hearing aid had registered it."
-          },
-          {
-            label: "Workshops", title: "Two groups, one direction",
-            paras: [
-              "We held separate workshops with five usability engineers and five hearing aid users aged 67 to 85. Both groups independently suggested in-app training.",
-              "Among the experts, two ideas tied at the top of the scoring: training material for audiologists, and in-app training. The tie had to be broken with evidence rather than preference. Since audiologists already have only 45 minutes per patient, adding another task to the consultation was not realistic. In-app training let users keep practising after they left the clinic, so that was the direction we took.",
-              "In the user workshop, the exercise we had planned for prioritising the ideas did not work. Participants found it difficult to rank the ideas against each other, so the format was changed during the session to open discussion followed by individual voting. That produced both a ranking and the reasoning behind it.",
-              "The independent convergence gave us confidence that in-app guidance was the right direction to prototype and test."
-            ],
-            images: [
-              { src: "workshop-users.png", alt: "Workshop with hearing aid users", caption: "Workshop with hearing aid users. Participants have been anonymised." }
-            ]
-          },
-          {
-            type: "ai", label: "AI in practice", title: "Turning workshop ideas into something people could picture and build on",
-            items: [
-              ["Input", "Ideas and descriptions from the co-creation workshops with users and specialists"],
-              ["AI support", "Visualised selected ideas as storyboards and early visual MVPs, so the concepts were easier to picture and work on"],
-              ["My judgement", "Selected, refined and used the visuals as communication material, not as user evidence"]
-            ]
-          },
-          {
-            label: "Solution", title: "An in-app training feature", type: "flow",
-            paras: ["The prototype guides users from understanding the feature to performing the gesture themselves, with immediate visual feedback after each registered tap."],
-            steps: ["Introduction", "Video guide", "Gesture practice", "Immediate feedback", "Simple results"],
-            parasAfter: ["It was built as a high-fidelity Figma prototype inside Oticon's existing app, so it sits in a routine users already have."]
-          },
-          {
-            label: "Usability testing", title: "Nine participants, one full iteration", type: "findings",
-            paras: ["Nine participants aged 56 to 85 tested the prototype in 45-minute sessions. Testing showed that participants understood and engaged with the practice module, which was consistently described as the most appreciated part of the prototype. It also revealed problems with the animation, visual hierarchy, feedback and results screen. These findings informed a full prototype iteration."],
-            headA: "What testing revealed", headB: "What changed",
-            rows: [
-              ["Users could not tell whether a double tap ended a call", "Added ringtone and speech to the video and zoomed in on the gesture"],
-              ["The abstract circular target did not connect to tapping the ear", "Replaced it with an illustration of an ear and hearing aid"],
-              ["Grey buttons appeared disabled", "Changed them to Oticon pink"],
-              ["Average tap speed had no meaning for users", "Reduced the results screen to successful taps only"],
-              ["Participants did not want to save their results", "Removed the option entirely"],
-              ["Text was too small for the age group", "Enlarged text throughout the prototype"]
-            ]
-          },
-          {
-            label: "Limitations", title: "What the study could not tell us",
-            paras: ["All sessions took place at Oticon rather than in participants' homes, which is not where the feature would actually be learned. We also did not have access to Oticon's official design manual, so the prototype was rebuilt manually from the app on our own phones. That was enough to test the concept, but some details will differ from the real design system."]
-          },
-          {
-            label: "Contribution", title: "My role", type: "list",
-            paras: ["This was a two-person bachelor project. The work below was carried out across the project."],
-            items: [
-              "Planning and facilitating workshops with experts and end users",
-              "Semi-structured interviews with users, audiologists and a technical engineer",
-              "Analysing survey, interview and observation data into recurring themes",
-              "Prioritising problem statements and defining the design direction",
-              "Building the high-fidelity prototype in Figma",
-              "Running usability testing and iterating the prototype",
-              "Presenting the project and findings to stakeholders"
-            ]
-          }
-        ],
-        confidential: "This case presents findings from our own bachelor research. Participant data has been anonymised, and internal Demant material has been omitted."
-      },
-      da: {
-        eyebrow: "Demant · Bachelorprojekt", eyebrowStyle: "background:#2a4d7a;color:#ffffff",
-        h1: "Sådan lærer høreapparatbrugere tap-kontrol på egen hånd",
-        lead: "Oticons høreapparater kan styres ved at tappe på øret, men 73 % af de høreapparatbrugere, vi spurgte, havde aldrig prøvet funktionen. Vi undersøgte, hvad der stod i vejen, og designede en træningsfunktion i appen, hvor brugerne kan øve bevægelsen med feedback med det samme.",
-        meta: [
-          ["Rolle", "UX-research &amp; design"],
-          ["Team", "Bachelorprojekt, to personer"],
-          ["Samarbejde", "Demant · Oticon"],
-          ["Metoder", "Survey, interviews, observation, workshops, prototyping, brugertest"],
-          ["Tilgang", "Design Thinking (Double Diamond)"],
-          ["År", "2026"]
-        ],
-        video: "https://www.youtube.com/embed/uJw6iG9zyrc",
-        sections: [
-          {
-            label: "Problem", title: "Udbredelsen afhang af en konsultation på 45 minutter",
-            paras: [
-              "Tap-kontrol fandtes allerede i produktet. Brugerne kunne tage et opkald eller justere indstillinger ved at tappe på høreapparatet i stedet for at finde telefonen frem. Næsten ingen brugte det.",
-              "Audiologer har 45 minutter per patient og vurderer selv, om funktionen skal introduceres under tilpasningen. I vores interviews med dem blev netop det tidspres nævnt som en grund til, at tap-kontrol ofte bliver sprunget over. Når brugerne havde forladt klinikken, havde de ingen mulighed for at lære eller øve bevægelsen selv."
-            ]
-          },
-          {
-            label: "Research", title: "Det projektet dækkede", type: "stats",
-            items: [
-              ["64", "survey-besvarelser"],
-              ["21", "interviews med brugere, audiologer og en teknisk ingeniør"],
-              ["3", "observerede testsessioner"],
-              ["2", "workshops"],
-              ["9", "brugertest"]
-            ],
-            parasAfter: ["Tallene dækker det arbejde, der blev gennemført i bachelorprojektet som helhed, udført af to personer."]
-          },
-          {
-            type: "insight", label: "Central indsigt",
-            text: "Den væsentligste barriere var ikke, om brugerne fysisk kunne udføre bevægelsen. Det var, at de manglede vejledning, træning og en bekræftelse på, at høreapparatet havde registreret den."
-          },
-          {
-            label: "Workshops", title: "To grupper, én retning",
-            paras: [
-              "Vi holdt separate workshops med fem usability engineers og fem høreapparatbrugere mellem 67 og 85 år. Begge grupper foreslog uafhængigt af hinanden træning i appen.",
-              "Blandt eksperterne endte to idéer lige i toppen af scoringen: undervisningsmateriale til audiologer og træning i appen. Det uafgjorte resultat skulle brydes med research frem for præference. Da audiologer i forvejen kun har 45 minutter per patient, var det ikke realistisk at lægge endnu en opgave ind i konsultationen. Træning i appen gjorde det muligt for brugerne at øve videre, efter de havde forladt klinikken, og det blev derfor retningen.",
-              "I brugerworkshoppen fungerede den øvelse, vi havde planlagt til at prioritere idéerne, ikke. Deltagerne havde svært ved at rangere idéerne mod hinanden, så formatet blev lavet om undervejs til åben diskussion efterfulgt af individuel afstemning. Det gav både en rangering og begrundelserne bag.",
-              "At de to grupper nåede frem til det samme uafhængigt af hinanden gav os tillid til, at vejledning i appen var den rigtige retning at prototype og teste."
-            ],
-            images: [
-              { src: "workshop-users.png", alt: "Workshop med høreapparatbrugere", caption: "Workshop med høreapparatbrugere. Deltagerne er anonymiseret." }
-            ]
-          },
-          {
-            type: "ai", label: "AI i praksis", title: "Fra workshopidéer til koncepter, man kunne forestille sig og bygge videre på",
-            items: [
-              ["Input", "Idéer og beskrivelser fra co-creation-workshops med brugere og specialister"],
-              ["AI-støtte", "Visualiserede udvalgte idéer som storyboards og tidlige visuelle MVP'er, så koncepterne var nemmere at forestille sig og arbejde videre på"],
-              ["Min vurdering", "Udvalgte, tilpassede og brugte visualiseringerne som kommunikationsmateriale, ikke som brugerevidens"]
-            ]
-          },
-          {
-            label: "Løsning", title: "En træningsfunktion i appen", type: "flow",
-            paras: ["Prototypen fører brugeren fra at forstå funktionen til selv at udføre bevægelsen, med visuel feedback med det samme efter hvert registreret tap."],
-            steps: ["Introduktion", "Videoguide", "Øv bevægelsen", "Feedback med det samme", "Enkelt resultat"],
-            parasAfter: ["Den blev bygget som en high fidelity-prototype i Figma inde i Oticons eksisterende app, så den ligger i en rutine, brugerne har i forvejen."]
-          },
-          {
-            label: "Brugertest", title: "Ni deltagere, én gennemarbejdet iteration", type: "findings",
-            paras: ["Ni deltagere mellem 56 og 85 år testede prototypen i sessioner på 45 minutter. Testen viste, at deltagerne forstod og brugte træningsmodulet, som gennemgående blev beskrevet som den mest værdsatte del af prototypen. Den afdækkede samtidig problemer med animationen, det visuelle hierarki, feedbacken og resultatskærmen. Fundene førte til en gennemarbejdet iteration af prototypen."],
-            headA: "Det testen viste", headB: "Det vi ændrede",
-            rows: [
-              ["Brugerne kunne ikke se, om et dobbelt tap afsluttede et opkald", "Ringetone og tale blev lagt på videoen, og der blev zoomet ind på bevægelsen"],
-              ["Det abstrakte cirkelfelt hang ikke sammen med at tappe på øret", "Erstattet af en illustration af et øre med høreapparat"],
-              ["Grå knapper blev opfattet som inaktive", "Ændret til Oticons pink"],
-              ["Gennemsnitlig tap-hastighed sagde brugerne ikke noget", "Resultatskærmen skåret ned til antal vellykkede tap"],
-              ["Deltagerne ville ikke gemme deres resultater", "Muligheden blev fjernet helt"],
-              ["Teksten var for lille til aldersgruppen", "Teksten blev forstørret i hele prototypen"]
-            ]
-          },
-          {
-            label: "Begrænsninger", title: "Det studiet ikke kunne sige noget om",
-            paras: ["Alle sessioner foregik hos Oticon og ikke hjemme hos deltagerne, hvilket ikke er der, funktionen reelt skal læres. Vi havde heller ikke adgang til Oticons officielle designmanual, så prototypen blev bygget manuelt ud fra appen på vores egne telefoner. Det var tilstrækkeligt til at teste konceptet, men enkelte detaljer afviger fra det rigtige designsystem."]
-          },
-          {
-            label: "Bidrag", title: "Min rolle", type: "list",
-            paras: ["Projektet var et bachelorprojekt udført af to personer. Arbejdet nedenfor blev gennemført i projektet."],
-            items: [
-              "Planlægning og facilitering af workshops med eksperter og slutbrugere",
-              "Semistrukturerede interviews med brugere, audiologer og en teknisk ingeniør",
-              "Analyse af survey-, interview- og observationsdata til gennemgående temaer",
-              "Prioritering af problemformuleringer og fastlæggelse af designretningen",
-              "Udvikling af high fidelity-prototypen i Figma",
-              "Gennemførelse af brugertest og iteration af prototypen",
-              "Præsentation af projektet og fundene for interessenter"
-            ]
-          }
-        ],
-        confidential: "Casen bygger på fundene fra vores eget bachelorprojekt. Deltagerdata er anonymiseret, og internt Demant-materiale er udeladt."
-      }
-    }
-  },
-  {
-    id: "rejsekort",
-    areas: ["ux"],
-    tagClass: "tag-dtu",
-    tag: { en: "DTU · Interaction Design", da: "DTU · Interaktionsdesign" },
-    title: { en: "Human-centred design of digital transit card solution", da: "Brugercentreret design af digital rejsekortsløsning" },
-    desc: {
-      en: "From field observations to an iterated Figma prototype — developed through four rounds of usability testing.",
-      da: "Fra feltobservationer til en itereret Figma-prototype — udviklet gennem fire runder brugertest."
-    },
-    skills: ["Figma", "Usability testing", "Wireframes"],
-    skillsDa: ["Figma", "Brugertest", "Wireframes"],
-    img: `<img loading="lazy" decoding="async" src="Rejsekort.png" alt="Digital Rejsekort app concept">`,
-    detail: {
-      en: {
-        eyebrow: "DTU · Interaction Design", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Human-centred design of a digital transit card solution",
-        lead: "The physical Rejsekort is often one of the last cards left in the wallet. In the Interaction Design course, we designed a digital solution from scratch through research and four rounds of usability testing.",
-        meta: [["Role", "UX Designer"], ["Type", "Course project"],
-          ["Approach", "Design Thinking (Double Diamond)"], ["Team", "4 people"], ["Year", "2024"]],
-        methodTags: ["Ethnographic observations", "Generative workshop", "Value Proposition Canvas", "Storyboard", "Task flow", "Iterative usability testing (4 rounds)"],
-        bannerFull: true,
-        bannerImg: "embedded-3-83b596f4.jpg",
-        context: [
-          "Users encounter several friction points with the Rejsekort: readers may be out of order or poorly placed, checking in multiple travellers can be difficult, and forgetting to check out often requires navigating a complicated website afterwards.",
-          "The system is also unintuitive for new users: should you swipe the card past or hold it still? And check-in and check-out readers share the same blue colour, making them hard to distinguish from a distance."
-        ],
-        processIntro: "We developed the solution through an iterative research and design process and refined it across four rounds of usability testing.",
-        process: [
-          ["Field observations", "Short ethnographic observations at stations and on buses to validate the identified problems."],
-          ["Generative workshop", "A workshop with 8 users using exercises such as Draw Toast and an Impact–Effort Matrix."],
-          ["User flow", "Value Proposition Canvas, service blueprint, storyboard and task flow used to shape the user journey."],
-          ["4 usability tests", "Paper prototype tested and iterated four times with both frequent and new users."]
-        ],
-        responsibilities: [
-          "Ethnographic field observations at train and bus stations",
-          "Planning and facilitation of a generative workshop with 8 participants",
-          "Developing storyboards, task flows and user flows",
-          "Conducting four rounds of usability testing",
-          "Iterating the prototype after each test round"
-        ],
-        resultStats: [["4", "rounds of usability testing"], ["8", "workshop participants"], ["1", "iterated prototype"]],
-        resultText: "Each test round moved the design forward: after test 1 we added a check-in feature and journey price. We replaced CPR number with MitID, made buttons for multiple travellers larger, and gave the check-out button the same yellow colour as the physical readers.",
-        confidential: ""
-      },
-      da: {
-        eyebrow: "DTU · Interaktionsdesign", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Brugercentreret design af digital rejsekortsløsning",
-        lead: "Det fysiske Rejsekort er ofte et af de sidste kort tilbage i pungen. I faget Interaction Design designede vi en digital løsning fra grunden gennem research og fire runder brugertest.",
-        meta: [["Rolle", "UX Designer"], ["Type", "Kursusprojekt"],
-          ["Tilgang", "Design Thinking (Double Diamond)"], ["Team", "4 personer"], ["År", "2024"]],
-        methodTags: ["Etnografiske observationer", "Generativ workshop", "Value Proposition Canvas", "Storyboard", "Opgaveflow", "Iterativ brugertest (4 runder)"],
-        bannerFull: true,
-        bannerImg: "embedded-3-83b596f4.jpg",
-        context: [
-          "Brugerne møder flere friktionspunkter med Rejsekortet: standere kan være ude af drift eller placeret uhensigtsmæssigt, og et glemt check-ud kræver ofte, at man navigerer på en kompliceret hjemmeside bagefter.",
-          "Systemet er heller ikke intuitivt for nye brugere: skal man swipe kortet forbi eller holde det stille? Og check-in og check-ud-standere har samme blå farve, så de er svære at skelne på afstand."
-        ],
-        processIntro: "Vi udviklede løsningen gennem en iterativ research- og designproces og forbedrede den på tværs af fire runder brugertest.",
-        process: [
-          ["Feltobservationer", "Korte etnografiske observationer på togstationer og i busser. Vi kortlagde hvordan folk interagerede med validatorer, navigerede apps og håndterede deres kort — for at validere identificerede smertepunkter inden design.emer."],
-          ["Generativ workshop", "En toTimers workshop med 8 brugere. Vi brugte Draw Toast til at afdække mentale modeller, en Impact–Effort Matrix til at prioritere idéer og åben idégenerering til at definere hvad en digital løsning skulle gøre."],
-          ["Konceptudvikling", "Value Proposition Canvas til at afklare brugerbehov, service blueprint til at kortlægge hele rejsen, storyboard til at teste fortællingen og opgaveflow til at definere interaktionsstrukturen."],
-          ["Iterativ brugertest", "Fire runder brugertest på en papirprototype — hver runde med nye deltagere (erfarne og førstegangskort), efterfulgt af målrettede revisioner inden næste runde."]
-        ],
-        responsibilities: [
-          "Etnografiske feltobservationer på tog- og busstationer",
-          "Planlægning og facilitering af generativ workshop med 8 deltagere",
-          "Udarbejdelse af storyboards, opgaveflows og brugerflows",
-          "Gennemførelse af fire runder brugertest",
-          "Iteration af prototypen efter hver testrunde"
-        ],
-        resultStats: [["4", "runder brugertest"], ["8", "workshopdeltagere"], ["1", "itereret prototype"]],
-        resultText: "Resultaterne fra hver testrunde blev omsat til konkrete designændringer. Vi tilføjede check-in og rejsepris, erstattede CPR-nummer med MitID, og gav check-ud-knappen samme gule farve som de fysiske standere.",
-        confidential: ""
-      }
-    }
-  },
-  {
-    id: "napz",
-    areas: ["innovation"],
-    tagClass: "tag-dtu",
-    tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
-    title: { en: "From idea to Letter of Intent from BabySam", da: "Fra idé til Letter of Intent fra BabySam" },
-    desc: {
-      en: "Developed through Design Thinking and Lean Startup. The project won the pitch competition and received a Letter of Intent from BabySam.",
-      da: "Udviklet gennem Design Thinking og Lean Startup. Projektet vandt pitchkonkurrencen og modtog et Letter of Intent fra BabySam."
-    },
-    skills: ["Design Thinking", "MVP", "Pitch"],
-    skillsDa: ["Design Thinking", "MVP", "Pitch"],
-    img: `<img loading="lazy" decoding="async" src="./Napz.png" alt="NapZ – cuddly toy with soothing sounds">`,
-    detail: {
-      en: {
-        eyebrow: "DTU · Product innovation", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "NapZ: From idea to a Letter of Intent from BabySam",
-        lead: "Can you build a strong emotional connection into a product? We developed a cuddly toy that plays the mother's heartbeat — and took it all the way from idea to validated concept.",
-        meta: [["Role", "Product innovation & UX"], ["Method", "Design Thinking (Double Diamond), Lean Startup"], ["Result", "Won pitch + LOI"], ["Year", "2024"]],
-        bannerImg: "Napz banner.png",
-        context: [
-          "We worked through the entire innovation process from idea development to validating a finished concept, driven by Design Thinking and Lean Startup principles.",
-          "Through market research, we identified a growing demand for personalised products — this inspired a cuddly toy where mothers can record and play back their own heartbeat."
-        ],
-        processIntro: "We developed an MVP that was continuously tested and improved based on feedback.",
-        process: [
-          ["Research", "Interviews and market research to identify the problem space."],
-          ["Idea", "Cuddly toy with the mother's heartbeat as a unique selling point."],
-          ["MVP", "Minimum Viable Product tested and iterated with users."],
-          ["Pitch", "Presentation of the concept in a Dragons' Den-style pitch."]
-        ],
-        responsibilities: [
-          "User interviews and research following Design Thinking",
-          "Idea development and conceptualisation",
-          "Development and testing of MVP following Lean Startup",
-          "Market research and validation",
-          "Developing and delivering the pitch"
-        ],
-        resultStats: [["1st", "place in pitch competition"], ["LOI", "from BabySam"], ["MVP", "tested & validated"]],
-        resultText: "Our team won the pitch competition, and we received a Letter of Intent from BabySam, who assessed that the concept had significant market potential.",
-        confidential: ""
-      },
-      da: {
-        eyebrow: "DTU · Produktinnovation", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "NapZ: Fra idé til et Letter of Intent fra BabySam",
-        lead: "Kan man bygge en stærk følelsesmæssig forbindelse ind i et produkt? Vi udviklede en bamse, der afspiller moderens hjertelyd — og tog den hele vejen fra idé til valideret koncept.",
-        meta: [["Rolle", "Produktinnovation & UX"], ["Metode", "Design Thinking (Double Diamond), Lean Startup"], ["Resultat", "Vandt pitch + LOI"], ["År", "2024"]],
-        bannerImg: "Napz banner.png",
-        context: [
-          "Vi arbejdede med hele innovationsprocessen fra idéudvikling til validering af et færdigt koncept, drevet af Design Thinking og Lean Startup-principper.",
-          "Gennem markedsresearch identificerede vi en stigende efterspørgsel efter personlige produkter — det inspirerede til en bamse, hvor mødre kan optage og afspille deres egen hjertelyd."
-        ],
-        processIntro: "Vi udviklede en MVP, som løbende blev testet og forbedret på baggrund af feedback.",
-        process: [
-          ["Research", "Interviews og markedsresearch for at finde problemområdet."],
-          ["Idé", "Bamse med moderens hjertelyd som unikt salgspunkt."],
-          ["MVP", "Minimum Viable Product testet og itereret med brugere."],
-          ["Pitch", "Præsentation af konceptet i et Løvens Hule-lignende pitchformat."]
-        ],
-        responsibilities: [
-          "Brugerinterviews og research efter Design Thinking",
-          "Idéudvikling og konceptualisering",
-          "Udvikling og test af MVP efter Lean Startup",
-          "Markedsresearch og validering",
-          "Udarbejdelse og levering af pitch"
-        ],
-        resultStats: [["1.", "plads i pitchkonkurrence"], ["LOI", "fra BabySam"], ["MVP", "testet og valideret"]],
-        resultText: "Vores team vandt pitch-konkurrencen, og vi modtog et Letter of Intent fra BabySam, som vurderede, at konceptet havde et betydeligt markedspotentiale.",
-        confidential: ""
-      }
-    }
-  },
-  {
-    id: "oceansplate",
-    areas: ["innovation"],
-    tagClass: "tag-dtu",
-    tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
-    title: { en: "Sustainable product concept: from seaweed to disposable tableware", da: "Bæredygtigt produktkoncept: fra tang til engangsservice" },
-    desc: {
-      en: "A sustainable alternative to disposable plastic and cardboard tableware, developed using seaweed as a raw material and presented at Grøn Dyst.",
-      da: "Et bæredygtigt alternativ til engangsservice af plast og pap, udviklet med tang som råmateriale og præsenteret ved Grøn Dyst."
-    },
-    skills: ["Product innovation", "Sustainability", "Pitch"],
-    skillsDa: ["Produktinnovation", "Bæredygtighed", "Pitch"],
-    img: `<img loading="lazy" decoding="async" src="./oceansplate.png" alt="Sustainable product concept Oceansplate">`,
-    detail: {
-      en: {
-        eyebrow: "DTU · Product innovation", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Sustainable product concept: seaweed as an alternative to disposable tableware",
-        lead: "Drawing on the UN Sustainable Development Goals, we developed a sustainable alternative to traditional disposable tableware made from cardboard and plastic, using seaweed as a raw material.",
-        meta: [["Role", "Product innovation & Sustainability"], ["Context", "DTU · Green Entrepreneurship"],
-          ["Approach", "Design Thinking (Double Diamond), Lean Startup"], ["Result", "Presented at Grøn Dyst"], ["Year", "2024"]],
-        bannerImg: "Oceanplate banner.png",
-        context: [
-          "The project began with an opportunity to reduce the use of conventional cardboard and plastic disposable tableware by exploring seaweed as an alternative material.",
-          "We investigated the material's properties, production possibilities and economic sustainability, with a focus on making the solution competitive on both price and quality."
-        ],
-        processIntro: "The project followed an innovation process from idea development and materials research to MVP and presentation at Grøn Dyst.",
-        process: [
-          ["Research", "Investigation of seaweed's material properties, production possibilities and sustainability potential."],
-          ["Idea development", "Concept development for a sustainable alternative to disposable tableware based on the UN SDGs."],
-          ["MVP", "Development and testing of a Minimum Viable Product."],
-          ["Grøn Dyst", "Presentation of the concept at DTU's annual student conference alongside more than 60 sustainable projects."]
-        ],
-        responsibilities: [
-          "Idea and concept development based on the UN SDGs",
-          "Research into material properties and production possibilities",
-          "Assessment of economic and environmental sustainability",
-          "Development and testing of MVP",
-          "Developing and delivering pitch at Grøn Dyst"
-        ],
-        resultStats: [["60+", "sustainable projects presented"], ["1", "MVP developed and tested"], ["3", "sustainability dimensions assessed"]],
-        resultText: "The concept was presented at DTU's annual student conference Grøn Dyst alongside more than 60 other sustainable projects. The project strengthened our experience in innovation, sustainable business development and professional communication.",
-        confidential: ""
-      },
-      da: {
-        eyebrow: "DTU · Produktinnovation", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Bæredygtigt produktkoncept: tang som alternativ til engangsservice",
-        lead: "Med udgangspunkt i FN's verdensmål udviklede vi et bæredygtigt alternativ til traditionel engangsservice af pap og plast med tang som råmateriale.",
-        meta: [["Rolle", "Produktinnovation & Bæredygtighed"], ["Kontekst", "DTU · Grøn Entreprenørskab"], ["Tilgang", "Design Thinking (Double Diamond), Lean Startup"], ["Resultat", "Præsenteret ved Grøn Dyst"], ["År", "2024"]],
-        bannerImg: "Oceanplate banner.png",
-        context: [
-          "Projektet tog afsæt i en mulighed for at reducere brugen af traditionel engangsservice af pap og plast ved at undersøge tang som et alternativt materiale.",
-          "Vi undersøgte materialets egenskaber, produktionsmuligheder og økonomiske bæredygtighed med fokus på at gøre løsningen konkurrencedygtig på både pris og kvalitet."
-        ],
-        processIntro: "Projektet fulgte en innovationsproces fra idéudvikling og materialeforskning til MVP og præsentation ved Grøn Dyst.",
-        process: [
-          ["Research", "Undersøgelse af tangs materialegenskaber, produktionsmuligheder og bæredygtighedspotentiale."],
-          ["Idéudvikling", "Konceptudvikling af et bæredygtigt alternativ til engangsservice med udgangspunkt i FN's verdensmål."],
-          ["MVP", "Udvikling og test af et Minimum Viable Product."],
-          ["Grøn Dyst", "Præsentation af konceptet ved DTU's årlige studentkonference sammen med mere end 60 bæredygtige projekter."]
-        ],
-        responsibilities: [
-          "Idé- og konceptudvikling med udgangspunkt i FN's verdensmål",
-          "Research i materialets egenskaber og produktionsmuligheder",
-          "Vurdering af økonomisk og miljømæssig bæredygtighed",
-          "Udvikling og test af MVP",
-          "Udarbejdelse og levering af pitch ved Grøn Dyst"
-        ],
-        resultStats: [["60+", "bæredygtige projekter præsenteret"], ["1", "MVP udviklet og testet"], ["3", "bæredygtighedsdimensioner vurderet"]],
-        resultText: "Konceptet blev præsenteret ved DTU's årlige studentkonference Grøn Dyst sammen med mere end 60 andre bæredygtige projekter. Projektet styrkede vores erfaring med innovation, bæredygtig forretningsudvikling og professionel formidling.",
-        confidential: ""
-      }
-    }
-  },
-  {
-    id: "iok",
-    areas: ["ux", "innovation"],
-    tagClass: "tag-dtu",
-    tag: { en: "DTU · Innovation", da: "DTU · Innovation" },
-    title: { en: "Redesigning a hospital patient instruction from scratch", da: "Redesign af en patientvejledning fra bunden" },
-    desc: {
-      en: "Five visits to Nordsjællands Hospital Endoscopy unit, a co-creation workshop, and four design iterations — resulting in a clearer colonoscopy preparation guide adopted by the ward.",
-      da: "Fem besøg på Nordsjællands Hospital Endoskopi, en co-creation workshop og fire designiterationer — og en klarere udrensningsvejledning, som afsnittet tog i brug."
-    },
-    skills: ["Cultural screening", "Co-creation", "Iterative design"],
-    skillsDa: ["Kulturscreening", "Co-creation", "Iterativt design"],
-    img: `<img loading="lazy" decoding="async" src="embedded-4-1b7cbb2c.jpg" alt="Case: Redesigning a patient instruction at Nordsjællands Hospital" style="object-fit:cover; object-position:center center">`,
-    detail: {
-      en: {
-        eyebrow: "DTU · Innovation in an Organisational Context", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Redesigning a hospital patient instruction from scratch",
-        lead: "Unprepared patients caused delays, extra calls and cancelled procedures at Nordsjællands Hospital Endoscopy unit. In the DTU course Innovation i en Organisatorisk Kontekst, our team spent a semester inside the ward to understand the problem from the inside out — and to redesign the colonoscopy preparation instruction that was at the root of it.",
-        meta: [
-          ["Role", "Innovation & UX Researcher"],
-          ["Context", "DTU course project"],
-          ["Partner", "Nordsjællands Hospital Endoscopy"],
-          ["Methods", "Cultural screening, interviews, co-creation workshop, iterative design"],
-          ["Approach", "Design Thinking (Double Diamond)"],
-          ["Year", "2025"]
-        ],
-        bannerImg: "embedded-5-72db1d9e.jpg",
-        bannerPosition: "center 92%",
-        bannerCaption: "Cultural screening at the endoscopy ward — observing how the unit actually works",
-        sections: [
-          {
-            label: "Context", title: "A ward that kept getting the same phone call",
-            paras: [
-              "The Endoscopy unit at Nordsjællands Hospital performs colonoscopies — a procedure that requires the patient to follow a preparation instruction in the days before the appointment. When they arrive unprepared, the procedure must be cancelled and rescheduled, costing the ward time and resources.",
-              "Secretaries reported that the most common reason patients called was to rebook — and the second most common was confusion about the preparation instruction itself. A patient had even created their own personal system to keep track of the steps. The instruction existed, but it was not working."
-            ]
-          },
-          {
-            type: "insight", label: "Problem statement",
-            text: "How can we improve the colonoscopy preparation instruction so that it is unambiguous for all patients?"
-          },
-          {
-            label: "Cultural screening", title: "Five visits to understand the ward from the inside", type: "flow",
-            paras: [
-              "Before deciding on a problem to solve, we needed to understand the ward as a system. We made five visits over several weeks, combining fly-on-the-wall observation, semi-structured interviews with staff, and spontaneous conversations.",
-              "We coded everything into categories, and three problem areas emerged: unprepared patients, busyness, and a shortage of space."
-            ],
-            steps: [
-              ["Observation", "Fly-on-the-wall visits to the ward across five sessions"],
-              ["Interviews", "Semi-structured conversations with nurses, secretaries and staff"],
-              ["Coding", "Themes coded into three problem areas"],
-              ["Presentation", "Findings shared with the ward — open dialogue with staff and management"]
-            ],
-            parasAfter: [
-              "After presenting our screening findings, the head nurse responded: \"Jeg bliver helt glad i hjerte over at høre hvordan i har oplevet vores kultur\" — a confirmation that we had read the ward accurately."
-            ],
-            images: [
-              { src: "embedded-6-6bead2df.jpg", alt: "Presenting cultural screening findings to ward staff", caption: "Presenting the cultural screening findings to staff and management. Five visits, three problem areas identified." }
-            ]
-          },
-          {
-            label: "Project scope", title: "Research at a glance", type: "stats",
-            items: [
-              ["5", "ward visits during cultural screening"],
-              ["3", "problem areas identified"],
-              ["4", "design iterations"],
-              ["1", "co-creation workshop with staff"]
-            ]
-          },
-          {
-            type: "insight", label: "Direction",
-            text: "We narrowed our focus to unprepared patients — the problem with the most direct impact on the ward and on patients themselves."
-          },
-          {
-            type: "list", label: "Research methods", title: "How we gathered insight",
-            paras: ["We applied four methods across the project — each chosen to access different types of knowledge about the ward, the patients, and the existing instruction."],
-            items: [
-              ["Cultural screening", "Five fly-on-the-wall visits to the ward. We observed daily routines, artefacts, communication patterns and how staff interacted with patients — without interfering."],
-              ["Semi-structured interviews", "Conversations with nurses, secretaries and the head nurse. Guided by a loose topic guide but open to follow-up, letting participants surface what mattered to them."],
-              ["Co-creation workshop", "A two-hour session with ward staff. Three methods — highlight game, patient journey mapping, and idea generation — structured the session to move from problem to concrete direction."],
-              ["Iterative design", "Four rounds of prototyping and informal testing. Each round incorporated feedback from patients and staff, progressively refining both content and format."]
-            ]
-          },
-                    {
-            label: "Deep dive", title: "Listening to patients and staff",
-            paras: [
-              "We investigated the problem from two sides simultaneously. Patients were surveyed about their experience of the waiting time and uncertainty around the instruction. Staff were interviewed in a second round, this time with paid lunch to keep the atmosphere informal and conversations candid.",
-              "One patient had created their own personal tracking system to understand the preparation steps. That detail made concrete what the data suggested: the existing instruction was not clear enough for a significant share of patients."
-            ]
-          },
-          {
-            label: "Workshop", title: "Co-creation with the people who knew the instruction best", type: "list",
-            paras: [
-              "We ran a co-creation workshop with secretaries and nursing staff. The goal was to gather empirical insight and creative input directly from the people who dealt with the confusion every day.",
-              "Three methods structured the session:"
-            ],
-            items: [
-              "Value game — participants noted what made an instruction good or bad",
-              "Highlight game — participants marked what could be removed from the existing instruction",
-              "Create your own — each participant designed their own version of the instruction from scratch"
-            ],
-            parasAfter: [
-              "The workshop surfaced something unexpected: the highlight game opened an important discussion about knowledge sharing that had not come up in any of the interviews. Each participant's homemade version gave us a direct window into what they believed was essential — and what they had always assumed others understood."
-            ]
-          },
-          {
-            label: "Design", title: "Four iterations, two formats", type: "findings",
-            paras: ["Based on the workshop and interviews, we developed two parallel formats — a text-based version and a graphic-based version — and iterated each across four rounds of feedback with staff and patients."],
-            headA: "Design goal", headB: "How we addressed it",
-            rows: [
-              ["Make the instruction unambiguous for all patients", "Simplified language, removed ambiguous steps, added clear headings"],
-              ["Shorten the instruction", "Removed content staff identified as unnecessary in the highlight game"],
-              ["Make the most important information stand out", "Graphic version uses visual hierarchy to lead the patient step by step"],
-              ["Give patients something they could actually follow", "Each participant's homemade version informed the final structure"]
-            ],
-            images: [
-              { src: "embedded-7-3bc5e838.jpg", alt: "Team in the hospital corridor during the iterative design phase", caption: "Checking in at the ward during the iterative design phase." }
-            ]
-          },
-          {
-            label: "Outcome", title: "Presented to the ward — and adopted",
-            paras: [
-              "We presented the process and the final instruction to the entire ward in a closing session. The instruction was distributed physically, and we facilitated an open dialogue about its content. We also presented an implementation plan and discussed how to anchor the new instruction going forward.",
-              "Before we left, the ward had already shown initiative: they formed a working group to manage the transition and take ownership of implementing the redesigned instruction."
-            ],
-            images: [
-              { src: "embedded-8-6c6a913c.jpg", alt: "Final presentation to the ward", caption: "Final presentation to the full ward team, including the implementation plan." }
-            ]
-          },
-          {
-            label: "Learning", title: "Involvement builds ownership",
-            paras: [
-              "The most important methodological insight from the project was that involving the ward at every stage — not just at the end — was what made the outcome stick. The head nurse's working group was not something we designed. It emerged because the staff had been part of the process from the beginning.",
-              "The project also taught me that stepping back is sometimes the right move. We changed direction twice: once narrowing our focus, once expanding it again when new evidence warranted it. Treating the process as genuinely iterative, rather than as a plan to execute, was what allowed the work to reflect what the ward actually needed."
-            ]
-          }
-        ]
-      },
-      da: {
-        eyebrow: "DTU · Innovation i en Organisatorisk Kontekst", eyebrowStyle: "background:#9c2a20;color:#ffffff",
-        h1: "Redesign af en patientvejledning fra bunden",
-        lead: "Uforberedte patienter skabte forsinkelser, ekstra opkald og aflysninger på Nordsjællands Hospital Endoskopi. I DTU-kurset Innovation i en Organisatorisk Kontekst tilbragte vores gruppe et semester i afsnittet for at forstå problemet indefra og ud — og for at redesigne den udrensningsvejledning, der lå til grund for det.",
-        meta: [
-          ["Rolle", "Innovation & UX Researcher"],
-          ["Kontekst", "DTU kursusprojekt"],
-          ["Samarbejde", "Nordsjællands Hospital Endoskopi"],
-          ["Metoder", "Kulturscreening, interviews, co-creation workshop, iterativt design"],
-          ["Tilgang", "Design Thinking (Double Diamond)"],
-          ["År", "2025"]
-        ],
-        bannerImg: "embedded-5-72db1d9e.jpg",
-        bannerPosition: "center 92%",
-        bannerCaption: "Cultural screening på endoskopiafdelingen — observationer af afsnittets hverdagspraksis",
-        sections: [
-          {
-            label: "Kontekst", title: "Et afsnit, der fik det samme opkald igen og igen",
-            paras: [
-              "Endoskopiafsnitttet på Nordsjællands Hospital udfører koloskopier — en procedure, der kræver, at patienten følger en udrensningsvejledning i dagene op til undersøgelsen. Når de møder uforberedte op, skal proceduren aflyses og bookes om, hvilket koster afsnittet tid og ressourcer.",
-              "Sekretærerne fortalte, at den hyppigste årsag til patientopkald var ombooking — og den næsthyppigste var forvirring om udrensningsvejledningen. En patient havde endda lavet sit eget personlige system for at holde styr på trinnene. Vejledningen fandtes, men den virkede ikke."
-            ]
-          },
-          {
-            type: "insight", label: "Problemformulering",
-            text: "Hvordan kan vi forbedre udrensningsvejledningen, så den bliver entydig for alle patienter?"
-          },
-          {
-            label: "Kulturscreening", title: "Fem besøg for at forstå afsnittet indefra", type: "flow",
-            paras: [
-              "Inden vi fastlagde et problem, skulle vi forstå afsnittet som et system. Vi gennemførte fem besøg over flere uger med en kombination af fly-on-the-wall-observation, semistrukturerede interviews med personalet og spontane samtaler.",
-              "Alt blev kodet i kategorier, og tre problemområder tegnede sig: uforberedte patienter, travlhed og pladsmangel."
-            ],
-            steps: [
-              ["Observation", "Fly on the wall observationer i afsnittet over fem sessioner"],
-              ["Interviews", "Semistrukturerede samtaler med sygeplejersker, sekretærer og personale"],
-              ["Kodning", "Temaer kodet til tre problemområder"],
-              ["Præsentation", "Fund præsenteret for afsnittet — åben dialog med personale og ledelse"]
-            ],
-            parasAfter: [
-              "Efter vi præsenterede vores screeningsfund, svarede oversygeplejersken: \"Jeg bliver helt glad i hjerte over at høre hvordan i har oplevet vores kultur\" — en bekræftelse på, at vi havde læst afsnittet rigtigt."
-            ],
-            images: [
-              { src: "embedded-6-6bead2df.jpg", alt: "Præsentation af kulturscreeningsfund for personalet", caption: "Præsentation af kulturscreeningsfundene for personale og ledelse. Fem besøg, tre problemområder identificeret." }
-            ]
-          },
-          {
-            label: "Omfang", title: "Projektet i tal", type: "stats",
-            items: [
-              ["5", "besøg i afsnittet under kulturscreening"],
-              ["3", "identificerede problemområder"],
-              ["4", "designiterationer"],
-              ["1", "co-creation workshop med personalet"]
-            ]
-          },
-          {
-            type: "insight", label: "Retning",
-            text: "Vi indsnævrede vores fokus til uforberedte patienter — det problem med den mest direkte konsekvens for afsnittet og for patienterne selv."
-          },
-          {
-            type: "list", label: "Forskningsmetoder", title: "Sådan indsamlede vi indsigt",
-            paras: ["Vi anvendte fire metoder i projektet — hver valgt for at tilgå forskellig viden om afsnittet, patienterne og den eksisterende vejledning."],
-            items: [
-              ["Kulturscreening", "Fem fly on the wall besøg i afsnittet. Vi observerede daglige rutiner, artefakter, kommunikationsmønstre og personalets interaktion med patienter uden at gribe ind."],
-              ["Semistrukturerede interviews", "Samtaler med sygeplejersker, sekretærer og oversygeplejersken. Styret af en løs emgeguide, men åben for opfølgning, så deltagerne selv kunne sætte ord på det vigtigste."],
-              ["Co-creation workshop", "En toTimers session med afsnitspersonale. Tre metoder — highlightspillet, patientrejsekortlægning og idégenerering — strukturerede sessionen fra problem til konkret retning."],
-              ["Iterativt design", "Fire runder af prototyping og uformel afprøvning. Hver runde indarbejdede feedback fra patienter og personale og finpudsede gradvist både indhold og format."]
-            ]
-          },
-                    {
-            label: "Dybdegående undersøgelse", title: "Lyt til patienter og personale",
-            paras: [
-              "Vi undersøgte problemet fra to sider samtidigt. Patienter blev surveyet om deres oplevelse af ventetid og usikkerhed around vejledningen. Personalet blev interviewet i endnu en runde — denne gang med betalt frokost for at holde stemningen uformel og samtalerne åbne.",
-              "En patient havde lavet sit eget personlige sporingssystem for at forstå forberedelsestrinene. Den detalje konkretiserede, hvad dataene antydede: den eksisterende vejledning var ikke tydelig nok for en betydelig andel af patienterne."
-            ]
-          },
-          {
-            label: "Workshop", title: "Co-creation med dem, der kendte vejledningen bedst", type: "list",
-            paras: [
-              "Vi afholdt en co-creation workshop med sekretærer og sygeplejersker. Formålet var at samle empirisk indsigt og kreativt input direkte fra dem, der håndterede forvirringen til hverdag.",
-              "Tre metoder strukturerede sessionen:"
-            ],
-            items: [
-              "Value game — deltagerne noterede, hvad der gør en vejledning god hhv. dårlig",
-              "Highlight game — deltagerne markerede, hvad der kunne fjernes fra den eksisterende vejledning",
-              "Skab din egen vejledning — hver deltager designede sin egen version af vejledningen fra bunden"
-            ],
-            parasAfter: [
-              "Workshoppen afslørede noget uventet: highlightspillet åbnede en vigtig diskussion om videndeling, der ikke var dukket op i nogen af interviewene. Hver deltagers hjemmelavede version gav os et direkte indblik i, hvad de anså for uundværligt — og hvad de altid havde antaget, at andre forstod."
-            ]
-          },
-          {
-            label: "Design", title: "Fire iterationer, to formater", type: "findings",
-            paras: ["Med afsæt i workshop og interviews udviklede vi to parallelle formater — en tekstbaseret og en grafisk version — og itererede begge over fire feedback-runder med personale og patienter."],
-            headA: "Designmål", headB: "Hvordan vi løste det",
-            rows: [
-              ["Gøre vejledningen entydig for alle patienter", "Forenklet sprog, fjernet tvetydige trin, tilføjet klare overskrifter"],
-              ["Forkorte vejledningen", "Fjernet indhold, som personalet identificerede som unødvendigt i highlightspillet"],
-              ["Fremhæve den vigtigste information", "Den grafiske version bruger visuel hierarki til at lede patienten trin for trin"],
-              ["Give patienterne noget de faktisk kunne følge", "Hver deltagers hjemmelavede version informerede den endelige struktur"]
-            ],
-            images: [
-              { src: "embedded-7-3bc5e838.jpg", alt: "Gruppen i hospitalsgangen under det iterative designforløb", caption: "Opfølgning i afsnittet under det iterative designforløb." }
-            ]
-          },
-          {
-            label: "Resultat", title: "Præsenteret for afsnittet — og taget i brug",
-            paras: [
-              "Vi præsenterede processen og den endelige vejledning for hele afsnittet i en afsluttende session. Vejledningen blev udleveret fysisk, og vi faciliterede en åben dialog om indholdet. Vi præsenterede også en implementeringsplan og drøftede, hvordan den nye vejledning kunne forankres.",
-              "Allerede inden vi forlod afsnittet, havde personalet taget initiativ: de dannede en arbejdsgruppe til at stå for overgangen og tage ejerskab over implementeringen af den redesignede vejledning."
-            ],
-            images: [
-              { src: "embedded-8-6c6a913c.jpg", alt: "Afsluttende præsentation for afsnittet", caption: "Afsluttende præsentation for hele afsnittet inkl. implementeringsplan." }
-            ]
-          },
-          {
-            label: "Læring", title: "Involvering skaber ejerskab",
-            paras: [
-              "Den vigtigste metodiske indsigt fra projektet var, at det at inddrage afsnittet i hele forløbet — ikke kun til sidst — var det, der fik resultatet til at holde. Oversygeplejerskens arbejdsgruppe var ikke noget, vi designede. Den opstod, fordi personalet havde været en del af processen fra begyndelsen.",
-              "Projektet lærte mig også, at det at tage et skridt tilbage ind imellem er det rigtige. Vi ændrede retning to gange: én gang indsnævrede vi fokus, én gang udvidede vi det igen, da ny evidens berettigede det. At behandle processen som genuint iterativ — frem for som en plan, der skulle eksekveres — var det, der lod arbejdet afspejle, hvad afsnittet faktisk havde brug for."
-            ]
-          }
-        ]
-      }
-    }
-  }
-];
-
-// ─── RENDER CASE CARDS ─────────────────────────────────────────────────────────
-// Lead with the case that has the strongest evidence (bachelor project), then the rest in their original order
-const CASE_ORDER = ["bachelor", "demant", "rejsekort", "napz", "oceansplate", "iok"];
-cases.sort((a, b) => CASE_ORDER.indexOf(a.id) - CASE_ORDER.indexOf(b.id));
-
-function caseCard(c) {
-  const lang = currentLang;
-  const skills = lang === "da" ? c.skillsDa : c.skills;
-  return `<div class="case-card" onclick="openCase('${c.id}')">
-    <div class="case-img">${c.img}</div>
-    <div class="case-body">
-      <div class="case-top"><span class="case-tag ${c.tagClass}">${c.tag[lang]}</span><i class="ti ti-arrow-right case-arrow" aria-hidden="true"></i></div>
-      <p class="case-title">${c.title[lang]}</p>
-      <p class="case-desc">${c.desc[lang]}</p>
-      <div class="case-skills">${skills.map(s => `<span class="skill-pill">${s}</span>`).join("")}</div>
-    </div>
-  </div>`;
-}
-
-// Filter chips above the grid. A case can sit in more than one area (see "areas" on each case).
-const CASE_FILTERS = [
-  { key: "all", en: "All cases", da: "Alle cases" },
-  { key: "ux", en: "UX research & usability", da: "UX-research & usability" },
-  { key: "innovation", en: "Product innovation", da: "Produktinnovation" }
-];
-let caseFilter = "all";
-
-function casesFor(key) {
-  return key === "all" ? cases : cases.filter(c => (c.areas || []).includes(key));
-}
-
-function renderCaseCards() {
-  const filterEl = document.getElementById("case-filter");
-  if (filterEl) {
-    filterEl.innerHTML = CASE_FILTERS.map(f =>
-      `<button class="chip${f.key === caseFilter ? " on" : ""}" aria-pressed="${f.key === caseFilter}" onclick="setCaseFilter('${f.key}')">${f[currentLang]}<span class="n">${casesFor(f.key).length}</span></button>`
-    ).join("");
-  }
-  document.getElementById("home-cases").innerHTML = casesFor(caseFilter).map(caseCard).join("");
-}
-
-function setCaseFilter(key) {
-  caseFilter = key;
-  renderCaseCards();
-  if (typeof track === "function") track(location.pathname + "#/cases/" + key, "Cases: " + key);
-}
-
-// ─── RENDER FLEXIBLE CASE SECTIONS ─────────────────────────────────────────────
-function renderSection(s) {
-  const paras = (s.paras || []).map(p => `<p class="sec-text">${p}</p>`).join("");
-  const after = (s.parasAfter || []).map(p => `<p class="sec-text">${p}</p>`).join("");
-  let body = "";
-
-  if (s.type === "insight") {
-    return `<div class="csection"><div class="insight"><p class="insight-label">${s.label}</p><p class="insight-text">${s.text}</p></div></div>`;
-  }
-  if (s.type === "stats") {
-    body = `<div class="research-stats">${s.items.map(i => `<div class="research-stat"><div class="research-stat-num">${i[0]}</div><div class="research-stat-lbl">${i[1]}</div></div>`).join("")}</div>`;
-  }
-  if (s.type === "flow") {
-    body = `<div class="flow">${s.steps.map((st, i) => {
-      const label = Array.isArray(st) ? st[0] : (i + 1);
-      const text = Array.isArray(st) ? st[1] : st;
-      return `<div class="flow-step"><span>${label}</span>${text}</div>`;
-    }).join("")}</div>`;
-  }
-  if (s.type === "findings") {
-    body = `<div class="findings-head"><span>${s.headA}</span><span></span><span>${s.headB}</span></div>
-    <div class="findings">${s.rows.map(r => `<div class="finding"><div class="finding-a">${r[0]}</div><i class="ti ti-arrow-right finding-arrow" aria-hidden="true"></i><div class="finding-b">${r[1]}</div></div>`).join("")}</div>`;
-  }
-  if (s.type === "list") {
-    body = `<ul class="responsibility-list">${s.items.map(x => `<li><i class="ti ti-check" aria-hidden="true"></i> ${x}</li>`).join("")}</ul>`;
-  }
-  if (s.type === "ai") {
-    return `<div class="csection"><div class="ai-practice"><div class="ai-practice-head"><i class="ti ti-sparkles" aria-hidden="true"></i><div><p class="sec-label">${s.label}</p><h2 class="ai-practice-title">${s.title}</h2></div></div><div class="ai-practice-grid">${s.items.map(i => `<div class="ai-practice-item"><p class="ai-practice-label">${i[0]}</p><p class="ai-practice-text">${i[1]}</p></div>`).join("")}</div></div></div>`;
-  }
-
-  const figures = (s.images || []).map(im => `<figure class="sec-figure${im.narrow ? " sec-figure-narrow" : ""}"><img src="${im.src}" alt="${im.alt || ""}">${im.caption ? `<figcaption class="sec-caption">${im.caption}</figcaption>` : ""}</figure>`).join("");
-
-  return `<div class="csection">${s.label ? `<p class="sec-label">${s.label}</p>` : ""}${s.title ? `<h2 class="sec-title">${s.title}</h2>` : ""}${paras}${body}${figures}${after}</div>`;
-}
-
-// ─── RENDER CASE DETAIL ────────────────────────────────────────────────────────
-function renderCase(c) {
-  const d = c.detail[currentLang];
-  const meta = d.meta.map(m => `<div class="meta-item"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
-
-  const head = `<div class="case-header">
-    <span class="case-eyebrow" style="${d.eyebrowStyle}">${d.eyebrow}</span>
-    <h1 class="case-h1">${d.h1}</h1>
-    <p class="case-lead">${d.lead}</p>
-    <div class="meta-row">${meta}</div>
-  </div>
-  ${d.bannerPosition ? `<div class="banner-portrait-wrap"><div class="hero-banner banner-portrait">` : `<div class="hero-banner${d.bannerFull ? ' banner-full' : ''}">`}${d.video ? `<iframe src="${d.video}" title="Figma prototype" allowfullscreen></iframe>` : d.bannerImg ? `<img src="${d.bannerImg}" alt="${d.h1}"${d.bannerPosition ? ` style="object-fit:cover;object-position:${d.bannerPosition}"` : d.bannerPad ? ` style="padding:${d.bannerPad};box-sizing:border-box"` : ""}>${d.bannerCaption ? `<div class="banner-caption">${d.bannerCaption}</div>` : ""}` : d.banner}${d.bannerPosition ? `</div></div>` : `</div>`}`;
-
-  // Sections-based layout (used by cases that need a custom structure)
-  if (d.sections) {
-    const note = d.confidential ? `<div class="csection"><p class="confidential-note">${d.confidential}</p></div>` : "";
-    return head + d.sections.map(renderSection).join("") + note;
-  }
-
-  const context = d.context.map(p => `<p class="sec-text">${p}</p>`).join("");
-  const process = d.process.map(p => `<div class="process-card"><div class="process-num">${p[0]}</div><div class="process-card-text">${p[1]}</div></div>`).join("");
-  const resp = d.responsibilities.map(r => `<li><i class="ti ti-check" aria-hidden="true"></i> ${r}</li>`).join("");
-  const stats = d.resultStats.map(s => `<div><div class="result-stat-num">${s[0]}</div><div class="result-stat-lbl">${s[1]}</div></div>`).join("");
-  const conf = d.confidential ? `<p class="confidential-note">${d.confidential}</p>` : "";
-  const extra = d.extra
-    ? `<div class="csection"><p class="sec-label">${d.extra.label}</p><h2 class="sec-title">${d.extra.title}</h2>${d.extra.paras.map(p => `<p class="sec-text">${p}</p>`).join("")}</div>`
-    : "";
-  const sectionLabels = currentLang === "da"
-    ? { context: "Kontekst", problem: "Problemet", process: "Proces", approach: "Sådan greb jeg det an", responsibility: "Mit ansvar", stood: "Det stod jeg for", result: "Resultat", led: "Hvad det førte til" }
-    : { context: "Context", problem: "The problem", process: "Process", approach: "How I approached it", responsibility: "My responsibilities", stood: "What I owned", result: "Result", led: "What it led to" };
-
-  return head + `
-  <div class="csection"><p class="sec-label">${sectionLabels.context}</p><h2 class="sec-title">${sectionLabels.problem}</h2>${context}</div>
-  <div class="csection"><p class="sec-label">${sectionLabels.process}</p><h2 class="sec-title">${sectionLabels.approach}</h2>${d.methodTags ? `<div class="method-tags">${d.methodTags.map(t=>`<span class="method-tag">${t}</span>`).join("")}</div>` : ""}<p class="sec-text">${d.processIntro}</p><div class="process-grid">${process}</div></div>
-  ${extra}
-  <div class="csection"><p class="sec-label">${sectionLabels.responsibility}</p><h2 class="sec-title">${sectionLabels.stood}</h2><ul class="responsibility-list">${resp}</ul></div>
-  <div class="csection"><p class="sec-label">${sectionLabels.result}</p><h2 class="sec-title">${sectionLabels.led}</h2><div class="result-card"><div class="result-stats">${stats}</div><div class="result-text">${d.resultText}</div></div>${conf}</div>`;
-}
-
-// ─── ROUTING (hash-based, so every view has its own link and shows up in GoatCounter) ───
-const PAGES = ["home", "about", "ai", "recommendations", "contact"];
-let lastTracked = null;
-
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.dataset.page === name));
-}
-
-function setActiveNav(name) {
-  document.querySelectorAll(".nav-links button").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
-}
-
-function track(path, title) {
-  if (path === lastTracked) return;
-  const previous = lastTracked;
-  lastTracked = path;
-  const send = () => {
-    try {
-      if (window.goatcounter && window.goatcounter.count) {
-        const data = { path: path, title: title || document.title };
-        if (previous) data.referrer = location.origin + previous;
-        window.goatcounter.count(data);
-      }
-    } catch (e) {}
-  };
-  if (window.goatcounter && window.goatcounter.count) send();
-  else window.addEventListener("load", () => setTimeout(send, 400), { once: true });
-}
-
-function renderCaseView(id, skipScroll) {
-  const c = cases.find(x => x.id === id);
-  if (!c) return false;
-  document.getElementById("case-detail").innerHTML = renderCase(c);
-  const casePage = document.querySelector('[data-page="case"]');
-  casePage.dataset.openCase = id;
-  showPage("case");
-  setActiveNav("home");
-  if (!skipScroll) window.scrollTo(0, 0);
-  return true;
-}
-
-function parseRoute() {
-  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  if (parts[0] === "case" && parts[1]) return { type: "case", id: parts[1] };
-  if (parts[0] === "cases") return { type: "cases", filter: parts[1] };
-  if (PAGES.includes(parts[0])) return { type: "page", name: parts[0] };
-  return { type: "page", name: "home" };
-}
-
-function renderRoute() {
-  const r = parseRoute();
-  const basePath = location.pathname;
-  if (r.type === "case" && renderCaseView(r.id)) {
-    track(basePath + "#/case/" + r.id, "Case: " + r.id);
-    return;
-  }
-  if (r.type === "cases") {
-    showPage("home");
-    setActiveNav("home");
-    if (r.filter && CASE_FILTERS.some(f => f.key === r.filter)) {
-      caseFilter = r.filter;
-      renderCaseCards();
-    }
-    const el = document.getElementById("cases-section") || document.getElementById("home-cases");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    track(basePath + "#/cases" + (r.filter ? "/" + r.filter : ""), "Cases overview");
-    return;
-  }
-  const name = r.type === "page" ? r.name : "home";
-  showPage(name);
-  setActiveNav(name);
-  window.scrollTo(0, 0);
-  track(basePath + "#/" + name, "Page: " + name);
-}
-
-function goTo(hash) {
-  if (location.hash === hash) renderRoute();
-  else location.hash = hash;
-}
-
-function openCase(id) { goTo("#/case/" + id); }
-function nav(name) { goTo("#/" + name); }
-
-window.addEventListener("hashchange", renderRoute);
-
-
-// ─── ABOUT: methods → cases (each link opens the case that shows the method) ───
-const METHOD_MAP = [
-  { en: "User interviews", da: "Brugerinterviews", cases: ["bachelor", "demant", "iok", "napz"] },
-  { en: "Co-creation workshops", da: "Co-creation-workshops", cases: ["bachelor", "iok", "rejsekort"] },
-  { en: "Usability testing", da: "Brugertest", cases: ["bachelor", "rejsekort"] },
-  { en: "Survey and quantitative data", da: "Survey og kvantitative data", cases: ["bachelor"] },
-  { en: "Field observation", da: "Feltobservation", cases: ["rejsekort", "bachelor"] },
-  { en: "Prototyping in Figma", da: "Prototyping i Figma", cases: ["bachelor", "rejsekort"] },
-  { en: "Presenting to stakeholders", da: "Formidling til interessenter", cases: ["demant", "bachelor"] },
-  { en: "Design Thinking (Double Diamond)", da: "Design Thinking (Double Diamond)", cases: ["bachelor", "rejsekort", "iok", "napz", "oceansplate"] },
-  { en: "Lean Startup principles", da: "Lean Startup-principper", cases: ["napz", "oceansplate"] },
-  { en: "Concept and MVP development", da: "Koncept- og MVP-udvikling", cases: ["napz", "oceansplate"] },
-  { en: "Pitching a concept", da: "Pitch af koncept", cases: ["napz", "oceansplate"] }
-];
-function renderEvidence() {
-  const el = document.getElementById("evidence");
-  if (!el) return;
-  const short = { bachelor: "Tap control", demant: "AirPods vs. Oticon", rejsekort: "Rejsekort", napz: "NapZ", oceansplate: "Oceansplate", iok: "Hospital instruction" };
-  el.innerHTML = METHOD_MAP.map(m =>
-    `<div class="ev-row"><div class="ev-method">${currentLang === "da" ? m.da : m.en}</div><div class="ev-links">${
-      m.cases.map(id => `<button class="ev-link" onclick="openCase('${id}')">${short[id]}</button>`).join("")
-    }</div></div>`).join("");
-}
-
-// ─── INIT ──────────────────────────────────────────────────────────────────────
-renderCaseCards();
-renderEvidence();
-renderRoute();
-</script>
-<script>
-(() => {
-  const aiBand = document.querySelector(".ai-band");
-  const aiPageSlot = document.getElementById("ai-page-slot");
-  if (aiBand && aiPageSlot) aiPageSlot.appendChild(aiBand);
-  const referenceCard = document.querySelector(".reference-card");
-  const homeReferenceSlot = document.getElementById("home-reference-slot");
-  if (referenceCard && homeReferenceSlot) homeReferenceSlot.appendChild(referenceCard);
-})();
-</script>
-<script>
-// ─── 5 REASONS: SCROLL-ANIMATION ───────────────────────────────────────────────
-(() => {
-  const bars = document.querySelectorAll(".reason");
-  if (!bars.length) return;
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    bars.forEach(bar => bar.classList.add("visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
-
-  bars.forEach(bar => observer.observe(bar));
-})();
-</script>
-<script>
-// ─── TEMA-FILTER PAA ANBEFALINGER ──────────────────────────────────────────────
-(() => {
-  const THEMES = [
-    { key:"initiative",    en:"Initiative",               da:"Initiativ" },
-    { key:"curiosity",     en:"Curiosity",                da:"Nysgerrighed" },
-    { key:"structure",     en:"Structure & communication", da:"Struktur & formidling" },
-    { key:"collaboration", en:"Collaboration",            da:"Samarbejde" }
-  ];
-  const TXT = {
-    idle: { en:"Select a theme to see who mentions it — and where.",
-            da:"Klik et tema for at se, hvem der nævner det — og hvor." },
-    hit:  { en:(l,n)=>`${l}: mentioned by ${n} of 4 — highlighted in the text below.`,
-            da:(l,n)=>`${l}: nævnt af ${n} ud af 4 — fremhævet i teksten nedenfor.` }
-  };
-  const lang = () => (typeof currentLang !== "undefined" ? currentLang : "en");
-
-  const themesEl = document.getElementById("themes");
-  const statusEl = document.getElementById("themes-status");
-  const cards = [...document.querySelectorAll(".rec-card")];
-  if (!themesEl || !cards.length) return;
-
-  // hvilke temaer findes i hvert kort
-  const map = {};
-  THEMES.forEach(t => map[t.key] = cards.filter(c =>
-    [...c.querySelectorAll("mark")].some(m => m.dataset.t === t.key)));
-
-  themesEl.innerHTML = THEMES.map(t =>
-    `<button class="chip" data-k="${t.key}"><span data-en="${t.en}" data-da="${t.da}">${t.en}</span><span class="n">${map[t.key].length}</span></button>`
-  ).join("");
-
-  let active = null;
-
-  function setStatus(){
-    if (active === null) {
-      statusEl.dataset.en = TXT.idle.en;
-      statusEl.dataset.da = TXT.idle.da;
-    } else {
-      const t = THEMES.find(x => x.key === active), n = map[active].length;
-      statusEl.dataset.en = TXT.hit.en(t.en, n);
-      statusEl.dataset.da = TXT.hit.da(t.da, n);
-    }
-    statusEl.textContent = statusEl.dataset[lang() === "da" ? "da" : "en"];
-  }
-
-  function expand(card){
-    const btn = card.querySelector(".rec-toggle");
-    if (btn && !card.classList.contains("open")) btn.click();
-  }
-
-  function apply(key){
-    active = (active === key) ? null : key;
-    themesEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === active));
-    document.querySelectorAll(".rec-quote mark").forEach(m =>
-      m.classList.toggle("on", active !== null && m.dataset.t === active));
-    cards.forEach(card => {
-      const hit = active === null || map[active].includes(card);
-      card.classList.toggle("dim", !hit);
-      card.classList.toggle("hit", active !== null && hit);
-      if (active !== null && hit) expand(card);
-    });
-    setStatus();
-  }
-
-  themesEl.addEventListener("click", e => {
-    const c = e.target.closest(".chip");
-    if (c) apply(c.dataset.k);
-  });
-  setStatus();
-
-  // diskret indtoning ved scroll, forskudt
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) {
-    cards.forEach(c => c.classList.add("in"));
-  } else {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add("in"), cards.indexOf(entry.target) * 110);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    cards.forEach(c => io.observe(c));
-  }
-})();
-</script>
+</footer>
+<script src="js/cases.js"></script>
+<script src="js/app.js"></script>
 <script async="" data-goatcounter="https://nicolineisachsen.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
