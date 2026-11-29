@@ -4,6 +4,7 @@
 // "summary" (kort fortalt: udfordring, rolle, resultat) og en
 // "detail" med en engelsk (en) og dansk (da) version af case-siden.
 // Rækkefølgen på forsiden styres af CASE_ORDER nederst i filen.
+// Sæt "secondary: true" på en case for at vise den som et lille kort under "Flere projekter".
 const cases = [
   {
     id: "demant",
@@ -54,23 +55,15 @@ const cases = [
               "I recruited 8 participants aged 43 to 68 with mild to moderate hearing loss and no previous hearing aid experience, since the point was to capture a first encounter rather than a comparison against something already familiar.",
               "I designed the study so participants met each solution on its own terms before being asked to compare them."
             ],
-            steps: [["Visit 1", "Self-guided setup"], ["Visit 2", "Professional fitting"], ["Visit 3", "Comparison"]],
-            parasAfter: [
-              "Participants began by completing Apple's hearing test and setting up the AirPods Hearing Aid feature for the first time, without guidance from me.",
-              "At the second visit, an audiologist conducted a hearing test and fitted participants with Oticon Intent.",
-              "Only at the third visit did participants reflect on and compare the two experiences, across the defined research areas: comfort, sound quality, streaming, battery life, visibility and discretion, alongside the wider experience of setting up and starting to use each product."
-            ]
+            steps: [["Visit 1", "Self-guided setup of the AirPods hearing aid feature, without my help"], ["Visit 2", "Hearing test and fitting of Oticon Intent by an audiologist"], ["Visit 3", "Comparison across six areas, from comfort and sound to discretion"]]
           },
           {
-            label: "Project scope", title: "Study at a glance", type: "stats",
-            items: [
-              ["8", "first-time users"],
-              ["24", "test sessions (3 per participant)"],
-              ["~15", "specialists involved across the organisation"],
-              ["6", "comparison areas"],
-              ["50+", "stakeholders reached across two sessions"]
-            ],
-            parasAfter: ["These figures describe the scope of the study, not its impact on the product."]
+            label: "Findings", title: "Discretion is not only about how visible a device is",
+            paras: [
+              "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
+              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person.",
+              "The rest of the findings, including how the two products compared on individual areas and the recommendations that followed, stay with Demant."
+            ]
           },
           {
             label: "My role", title: "What I owned and where I relied on others", type: "list",
@@ -81,7 +74,7 @@ const cases = [
               "Facilitating all interviews and product evaluations",
               "Analysing the material and identifying patterns across participants",
               "Coordinating stakeholders and keeping contributors aligned",
-              "Presenting findings and recommendations to more than 50 stakeholders across two sessions"
+              "Presenting findings and recommendations to more than 50 colleagues in R&D across two sessions"
             ],
             parasAfter: ["Hearing tests and the professional fitting of Oticon Intent were carried out by an audiologist."]
           },
@@ -103,14 +96,6 @@ const cases = [
               ["My judgement", "Checked every pattern against the source material and research context before using it"]
             ]
           },
-          {
-            label: "Findings", title: "Discretion is not only about how visible a device is",
-            paras: [
-              "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
-              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person.",
-              "The rest of the findings, including how the two products compared on individual areas and the recommendations that followed, stay with Demant."
-            ]
-          }
         ],
         confidential: "To respect confidentiality, product-specific results, supporting data and strategic recommendations have been omitted. This case focuses on my research approach, responsibilities and professional learning."
       },
@@ -144,23 +129,15 @@ const cases = [
               "Jeg rekrutterede 8 deltagere mellem 43 og 68 år med let til moderat høretab og uden tidligere erfaring med høreapparater, fordi pointen var at indfange et førstegangsmøde og ikke en sammenligning med noget kendt.",
               "Jeg designede studiet, så deltagerne mødte hver løsning på dens egne præmisser, inden de blev bedt om at sammenligne."
             ],
-            steps: [["Besøg 1", "Selvbetjent opsætning"], ["Besøg 2", "Professionel tilpasning"], ["Besøg 3", "Sammenligning"]],
-            parasAfter: [
-              "Deltagerne begyndte med at gennemføre Apples høretest og sætte Hearing Aid-funktionen op for første gang uden vejledning fra mig.",
-              "Ved andet besøg gennemførte en audiolog en høretest og tilpassede Oticon Intent til den enkelte deltager.",
-              "Først ved tredje besøg reflekterede deltagerne over og sammenlignede de to oplevelser på tværs af de fastlagte fokusområder: komfort, lydkvalitet, streaming, batterilevetid, synlighed og diskretion, samt den bredere oplevelse af at sætte op og komme i gang med hvert produkt."
-            ]
+            steps: [["Besøg 1", "Selvbetjent opsætning af AirPods' høreapparatfunktion, uden min hjælp"], ["Besøg 2", "Høretest og tilpasning af Oticon Intent ved en audiolog"], ["Besøg 3", "Sammenligning på seks områder, fra komfort og lyd til diskretion"]]
           },
           {
-            label: "Omfang", title: "Studiet i tal", type: "stats",
-            items: [
-              ["8", "førstegangsbrugere"],
-              ["24", "testsessioner (3 per deltager)"],
-              ["~15", "specialister inddraget på tværs af organisationen"],
-              ["6", "sammenligningsområder"],
-              ["50+", "interessenter nået over to sessioner"]
-            ],
-            parasAfter: ["Tallene beskriver studiets omfang og ikke dets effekt på produktet."]
+            label: "Fund", title: "Diskretion handler ikke kun om, hvor synligt et apparat er",
+            paras: [
+              "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
+              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på.",
+              "Resten af fundene, herunder hvordan de to produkter klarede sig på de enkelte områder og de anbefalinger, der fulgte, bliver hos Demant."
+            ]
           },
           {
             label: "Min rolle", title: "Det jeg selv stod for, og hvor jeg trak på andre", type: "list",
@@ -171,7 +148,7 @@ const cases = [
               "Facilitering af alle interviews og produktevalueringer",
               "Analyse af materialet og identifikation af mønstre på tværs af deltagerne",
               "Koordinering af interessenter og løbende afstemning",
-              "Præsentation af fund og anbefalinger for mere end 50 interessenter over to sessioner"
+              "Præsentation af fund og anbefalinger for mere end 50 kolleger i R&D over to sessioner"
             ],
             parasAfter: ["Høretest og den professionelle tilpasning af Oticon Intent blev udført af en audiolog."]
           },
@@ -193,14 +170,6 @@ const cases = [
               ["Min vurdering", "Tjekkede alle mønstre op imod kildematerialet og researchkonteksten, før de blev brugt"]
             ]
           },
-          {
-            label: "Fund", title: "Diskretion handler ikke kun om, hvor synligt et apparat er",
-            paras: [
-              "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
-              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på.",
-              "Resten af fundene, herunder hvordan de to produkter klarede sig på de enkelte områder og de anbefalinger, der fulgte, bliver hos Demant."
-            ]
-          }
         ],
         confidential: "Af hensyn til fortrolighed er produktspecifikke resultater, understøttende data og strategiske anbefalinger udeladt. Casen fokuserer på studiedesignet, min rolle og min faglige læring."
       }
@@ -502,6 +471,7 @@ const cases = [
   },
   {
     id: "napz",
+    secondary: true, // vises under "Flere projekter" på forsiden
     areas: ["innovation"],
     tagClass: "tag-dtu",
     tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
@@ -579,6 +549,7 @@ const cases = [
   },
   {
     id: "oceansplate",
+    secondary: true, // vises under "Flere projekter" på forsiden
     areas: ["innovation"],
     tagClass: "tag-dtu",
     tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
@@ -730,27 +701,6 @@ const cases = [
             ]
           },
           {
-            type: "insight", label: "Direction",
-            text: "We narrowed our focus to unprepared patients — the problem with the most direct impact on the ward and on patients themselves."
-          },
-          {
-            type: "list", label: "Research methods", title: "How we gathered insight",
-            paras: ["We applied four methods across the project — each chosen to access different types of knowledge about the ward, the patients, and the existing instruction."],
-            items: [
-              ["Cultural screening", "Five fly-on-the-wall visits to the ward. We observed daily routines, artefacts, communication patterns and how staff interacted with patients — without interfering."],
-              ["Semi-structured interviews", "Conversations with nurses, secretaries and the head nurse. Guided by a loose topic guide but open to follow-up, letting participants surface what mattered to them."],
-              ["Co-creation workshop", "A two-hour session with ward staff. Three methods — highlight game, patient journey mapping, and idea generation — structured the session to move from problem to concrete direction."],
-              ["Iterative design", "Four rounds of prototyping and informal testing. Each round incorporated feedback from patients and staff, progressively refining both content and format."]
-            ]
-          },
-                    {
-            label: "Deep dive", title: "Listening to patients and staff",
-            paras: [
-              "We investigated the problem from two sides simultaneously. Patients were surveyed about their experience of the waiting time and uncertainty around the instruction. Staff were interviewed in a second round, this time with paid lunch to keep the atmosphere informal and conversations candid.",
-              "One patient had created their own personal tracking system to understand the preparation steps. That detail made concrete what the data suggested: the existing instruction was not clear enough for a significant share of patients."
-            ]
-          },
-          {
             label: "Workshop", title: "Co-creation with the people who knew the instruction best", type: "list",
             paras: [
               "We ran a co-creation workshop with secretaries and nursing staff. The goal was to gather empirical insight and creative input directly from the people who dealt with the confusion every day.",
@@ -854,27 +804,6 @@ const cases = [
             ]
           },
           {
-            type: "insight", label: "Retning",
-            text: "Vi indsnævrede vores fokus til uforberedte patienter — det problem med den mest direkte konsekvens for afsnittet og for patienterne selv."
-          },
-          {
-            type: "list", label: "Forskningsmetoder", title: "Sådan indsamlede vi indsigt",
-            paras: ["Vi anvendte fire metoder i projektet — hver valgt for at tilgå forskellig viden om afsnittet, patienterne og den eksisterende vejledning."],
-            items: [
-              ["Kulturscreening", "Fem fly on the wall besøg i afsnittet. Vi observerede daglige rutiner, artefakter, kommunikationsmønstre og personalets interaktion med patienter uden at gribe ind."],
-              ["Semistrukturerede interviews", "Samtaler med sygeplejersker, sekretærer og oversygeplejersken. Styret af en løs emgeguide, men åben for opfølgning, så deltagerne selv kunne sætte ord på det vigtigste."],
-              ["Co-creation workshop", "En toTimers session med afsnitspersonale. Tre metoder — highlightspillet, patientrejsekortlægning og idégenerering — strukturerede sessionen fra problem til konkret retning."],
-              ["Iterativt design", "Fire runder af prototyping og uformel afprøvning. Hver runde indarbejdede feedback fra patienter og personale og finpudsede gradvist både indhold og format."]
-            ]
-          },
-                    {
-            label: "Dybdegående undersøgelse", title: "Lyt til patienter og personale",
-            paras: [
-              "Vi undersøgte problemet fra to sider samtidigt. Patienter blev surveyet om deres oplevelse af ventetid og usikkerhed around vejledningen. Personalet blev interviewet i endnu en runde — denne gang med betalt frokost for at holde stemningen uformel og samtalerne åbne.",
-              "En patient havde lavet sit eget personlige sporingssystem for at forstå forberedelsestrinene. Den detalje konkretiserede, hvad dataene antydede: den eksisterende vejledning var ikke tydelig nok for en betydelig andel af patienterne."
-            ]
-          },
-          {
             label: "Workshop", title: "Co-creation med dem, der kendte vejledningen bedst", type: "list",
             paras: [
               "Vi afholdt en co-creation workshop med sekretærer og sygeplejersker. Formålet var at samle empirisk indsigt og kreativt input direkte fra dem, der håndterede forvirringen til hverdag.",
@@ -927,5 +856,5 @@ const cases = [
 ];
 
 // Rækkefølge på forsiden: den stærkeste case først (Demant: mest ansvar og ægte industri).
-const CASE_ORDER = ["demant", "bachelor", "rejsekort", "napz", "oceansplate", "iok"];
+const CASE_ORDER = ["demant", "bachelor", "iok", "rejsekort", "napz", "oceansplate"];
 cases.sort((a, b) => CASE_ORDER.indexOf(a.id) - CASE_ORDER.indexOf(b.id));

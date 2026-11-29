@@ -17,6 +17,8 @@ const UI = {
     ctaCv: "Download CV",
     titles: { home: "Portfolio", about: "About", recommendations: "Recommendations", contact: "Contact" },
     glance: "In short",
+    readTime: n => `${n} min read`,
+    readCase: "Read the case",
     glanceLabels: ["Challenge", "My role", "Outcome"],
     copied: "Copied!",
     copy: "Copy email"
@@ -32,6 +34,8 @@ const UI = {
     ctaCv: "Download CV",
     titles: { home: "Portefølje", about: "Om mig", recommendations: "Anbefalinger", contact: "Kontakt" },
     glance: "Kort fortalt",
+    readTime: n => `${n} min. læsning`,
+    readCase: "Læs casen",
     glanceLabels: ["Udfordring", "Min rolle", "Resultat"],
     copied: "Kopieret!",
     copy: "Kopiér e-mail"
@@ -95,15 +99,18 @@ function toggleRec(btn, forceOpen) {
 }
 
 // ─── CASE-KORT PÅ FORSIDEN ──────────────────────────────────────────────────
-const CASE_FILTERS = [
-  { key: "all", en: "All cases", da: "Alle cases" },
-  { key: "ux", en: "UX research & usability", da: "UX-research & usability" },
-  { key: "innovation", en: "Product innovation", da: "Produktinnovation" }
-];
-let caseFilter = "all";
+// Hovedcases vises som store kort. Cases med "secondary: true" i cases.js
+// vises som kompakte kort under "Flere projekter".
+const mainCases = () => cases.filter(c => !c.secondary);
+const moreCases = () => cases.filter(c => c.secondary);
 
-function casesFor(key) {
-  return key === "all" ? cases : cases.filter(c => (c.areas || []).includes(key));
+// Læsetid ud fra antal ord på case-siden (ca. 200 ord i minuttet)
+function readingTime(c) {
+  const text = JSON.stringify(c.detail[currentLang]).replace(/<[^>]+>/g, " ");
+  return Math.max(1, Math.round(text.split(/\s+/).length / 200));
+}
+function readingLabel(c) {
+  return UI[currentLang].readTime(readingTime(c));
 }
 
 // Hele kortet er et rigtigt link: virker med tastatur, kan åbnes i ny fane
@@ -114,28 +121,32 @@ function caseCard(c) {
   return `<a class="case-card" href="#/case/${c.id}">
     <div class="case-img">${c.img}</div>
     <div class="case-body">
-      <div class="case-top"><span class="case-tag ${c.tagClass}">${c.tag[lang]}</span><i class="ti ti-arrow-right case-arrow" aria-hidden="true"></i></div>
+      <div class="case-top"><span class="case-tag ${c.tagClass}">${c.tag[lang]}</span><span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span></div>
       <h3 class="case-title">${c.title[lang]}</h3>
       <p class="case-desc">${c.desc[lang]}</p>
       <div class="case-skills">${skills.map(s => `<span class="skill-pill">${s}</span>`).join("")}</div>
+      <span class="case-more">${UI[lang].readCase} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
     </div>
   </a>`;
 }
 
-function renderCaseCards() {
-  const filterEl = document.getElementById("case-filter");
-  if (filterEl) {
-    filterEl.innerHTML = CASE_FILTERS.map(f =>
-      `<button type="button" class="chip${f.key === caseFilter ? " on" : ""}" aria-pressed="${f.key === caseFilter}" data-filter="${f.key}">${f[currentLang]}<span class="n">${casesFor(f.key).length}</span></button>`
-    ).join("");
-  }
-  document.getElementById("home-cases").innerHTML = casesFor(caseFilter).map(caseCard).join("");
+function moreCard(c) {
+  const lang = currentLang;
+  return `<a class="more-card" href="#/case/${c.id}">
+    <div class="more-img">${c.img}</div>
+    <div class="more-body">
+      <span class="case-tag ${c.tagClass}">${c.tag[lang]}</span>
+      <h4 class="more-title">${c.title[lang]}</h4>
+      <p class="more-desc">${c.desc[lang]}</p>
+    </div>
+    <i class="ti ti-arrow-right more-arrow" aria-hidden="true"></i>
+  </a>`;
 }
 
-function setCaseFilter(key) {
-  caseFilter = key;
-  renderCaseCards();
-  track(location.pathname + "#/cases/" + key, "Cases: " + key);
+function renderCaseCards() {
+  document.getElementById("home-cases").innerHTML = mainCases().map(caseCard).join("");
+  const more = document.getElementById("more-cases");
+  if (more) more.innerHTML = moreCases().map(moreCard).join("");
 }
 
 // ─── CASE-SIDE: FLEKSIBLE SEKTIONER ─────────────────────────────────────────
@@ -210,7 +221,7 @@ function renderCase(c) {
   const meta = d.meta.map(m => `<div class="meta-item"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
 
   const head = `<div class="case-header">
-    <span class="case-eyebrow" style="${d.eyebrowStyle}">${d.eyebrow}</span>
+    <div class="case-eyebrow-row"><span class="case-eyebrow" style="${d.eyebrowStyle}">${d.eyebrow}</span><span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span></div>
     <h1 class="case-h1" tabindex="-1">${d.h1}</h1>
     <p class="case-lead">${d.lead}</p>
     ${renderGlance(c)}
@@ -304,8 +315,8 @@ function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "case" && parts[1]) return { type: "case", id: parts[1] };
   if (parts[0] === "cases") return { type: "cases", filter: parts[1] };
-  // AI-afsnittet ligger nu på Om mig – gamle links til #/ai virker stadig
-  if (parts[0] === "ai") return { type: "page", name: "about", anchor: "ai" };
+  // AI-afsnittet ligger på forsiden – links til #/ai hopper direkte dertil
+  if (parts[0] === "ai") return { type: "page", name: "home", anchor: "ai" };
   if (PAGES.includes(parts[0])) return { type: "page", name: parts[0] };
   return { type: "page", name: "home" };
 }
@@ -373,10 +384,6 @@ function renderRoute() {
 
   if (r.type === "case" && !renderCaseView(r.id)) r = { type: "page", name: "home" };
 
-  if (r.type === "cases" && r.filter && CASE_FILTERS.some(f => f.key === r.filter) && r.filter !== caseFilter) {
-    caseFilter = r.filter;
-    renderCaseCards();
-  }
 
   const key = routeKey(r);
   const page = pageFor(r);
@@ -391,7 +398,7 @@ function renderRoute() {
   // Scroll: tilbage/frem → husket position · "Se cases" → cases-sektionen · ellers toppen
   const anchorEl = r.anchor && document.getElementById(r.anchor);
   if (anchorEl) {
-    requestAnimationFrame(() => anchorEl.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => anchorEl.scrollIntoView({ block: "start", behavior: "instant" }));
   } else if (r.type === "cases" && (fromClick || scrollMemory[key] === undefined)) {
     requestAnimationFrame(() => scrollToCases(samePage));
   } else if (!fromClick && scrollMemory[key] !== undefined) {
@@ -558,10 +565,6 @@ document.querySelectorAll("[data-copy]").forEach(btn => {
 });
 
 // ─── EVENT-HÅNDTERING ───────────────────────────────────────────────────────
-document.getElementById("case-filter").addEventListener("click", e => {
-  const b = e.target.closest("[data-filter]");
-  if (b) setCaseFilter(b.dataset.filter);
-});
 document.querySelectorAll(".lang-toggle button").forEach(b =>
   b.addEventListener("click", () => setLang(b.dataset.lang)));
 document.querySelectorAll(".rec-toggle").forEach(b =>
