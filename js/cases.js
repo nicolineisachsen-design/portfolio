@@ -245,19 +245,6 @@ const cases = [
             label: "Limitations", title: "What the study could not tell us",
             paras: ["All sessions took place at Oticon rather than in participants' homes, which is not where the feature would actually be learned. We also did not have access to Oticon's official design manual, so the prototype was rebuilt manually from the app on our own phones. That was enough to test the concept, but some details will differ from the real design system."]
           },
-          {
-            label: "Contribution", title: "My role", type: "list",
-            paras: ["This was a two-person bachelor project. The work below was carried out across the project."],
-            items: [
-              "Planning and facilitating workshops with experts and end users",
-              "Semi-structured interviews with users, audiologists and a technical engineer",
-              "Analysing survey, interview and observation data into recurring themes",
-              "Prioritising problem statements and defining the design direction",
-              "Building the high-fidelity prototype in Figma",
-              "Running usability testing and iterating the prototype",
-              "Presenting the project and findings to stakeholders"
-            ]
-          }
         ],
         confidential: "This case presents findings from our own bachelor research. Participant data has been anonymised, and internal Demant material has been omitted."
       },
@@ -340,19 +327,6 @@ const cases = [
             label: "Begrænsninger", title: "Det studiet ikke kunne sige noget om",
             paras: ["Alle sessioner foregik hos Oticon og ikke hjemme hos deltagerne, hvilket ikke er der, funktionen reelt skal læres. Vi havde heller ikke adgang til Oticons officielle designmanual, så prototypen blev bygget manuelt ud fra appen på vores egne telefoner. Det var tilstrækkeligt til at teste konceptet, men enkelte detaljer afviger fra det rigtige designsystem."]
           },
-          {
-            label: "Bidrag", title: "Min rolle", type: "list",
-            paras: ["Projektet var et bachelorprojekt udført af to personer. Arbejdet nedenfor blev gennemført i projektet."],
-            items: [
-              "Planlægning og facilitering af workshops med eksperter og slutbrugere",
-              "Semistrukturerede interviews med brugere, audiologer og en teknisk ingeniør",
-              "Analyse af survey-, interview- og observationsdata til gennemgående temaer",
-              "Prioritering af problemformuleringer og fastlæggelse af designretningen",
-              "Udvikling af high fidelity-prototypen i Figma",
-              "Gennemførelse af brugertest og iteration af prototypen",
-              "Præsentation af projektet og fundene for interessenter"
-            ]
-          }
         ],
         confidential: "Casen bygger på fundene fra vores eget bachelorprojekt. Deltagerdata er anonymiseret, og internt Demant-materiale er udeladt."
       }
@@ -666,13 +640,8 @@ const cases = [
             ]
           },
           {
-            label: "Project scope", title: "Research at a glance", type: "stats",
-            items: [
-              ["5", "ward visits during cultural screening"],
-              ["3", "problem areas identified"],
-              ["4", "design iterations"],
-              ["1", "co-creation workshop with staff"]
-            ]
+            type: "insight", label: "Direction",
+            text: "We narrowed our focus to unprepared patients — the problem with the most direct impact on the ward and on patients themselves."
           },
           {
             label: "Workshop", title: "Co-creation with the people who knew the instruction best", type: "list",
@@ -769,13 +738,8 @@ const cases = [
             ]
           },
           {
-            label: "Omfang", title: "Projektet i tal", type: "stats",
-            items: [
-              ["5", "besøg i afsnittet under kulturscreening"],
-              ["3", "identificerede problemområder"],
-              ["4", "designiterationer"],
-              ["1", "co-creation workshop med personalet"]
-            ]
+            type: "insight", label: "Retning",
+            text: "Vi indsnævrede vores fokus til uforberedte patienter — det problem med den mest direkte konsekvens for afsnittet og for patienterne selv."
           },
           {
             label: "Workshop", title: "Co-creation med dem, der kendte vejledningen bedst", type: "list",
