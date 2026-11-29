@@ -86,10 +86,13 @@ const cases = [
             parasAfter: ["Hearing tests and the professional fitting of Oticon Intent were carried out by an audiologist."]
           },
           {
+            // Succeshistorien: ansvar → udfordring → resultat → læring
             type: "story", label: "Ownership", title: "The project I grew the most from",
-            paras: [
-              "My supervisor trusted me to drive the study and gave me the freedom to plan the work, make decisions and reach out to the specialists I needed.",
-              "I learned to stand on my own feet, keep the work moving and bring many perspectives together into recommendations others could build on."
+            steps: [
+              ["The responsibility", "My supervisor gave me ownership of the study from start to finish – and the freedom to plan the work, make decisions and reach out to the specialists I needed."],
+              ["The challenge", "Freedom also meant that no one laid out the plan for me. As interest in the study grew, around 15 specialists across the organisation each had their own view on what it should answer."],
+              ["The result", "24 test sessions with eight first-time users, recommendations built on many perspectives, and findings presented to more than 50 colleagues in R&D across two sessions."],
+              ["What I took with me", "I learned to stand on my own feet and keep the work moving. I also learned that stakeholder communication needs its own structure. In my bachelor project I set up a communication plan from day one and used focused sessions to align expectations before decisions were needed."]
             ]
           },
           {
@@ -106,13 +109,6 @@ const cases = [
               "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
               "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person.",
               "The rest of the findings, including how the two products compared on individual areas and the recommendations that followed, stay with Demant."
-            ]
-          },
-          {
-            label: "Learning", title: "Stakeholder communication needs its own structure",
-            paras: [
-              "As interest in the project grew, more stakeholders became involved and expectations became harder to coordinate. Occasional updates were not enough once several teams had a view on what the study should answer.",
-              "I learned that stakeholder communication needs its own structure rather than being handled as it comes up. In my bachelor project I applied that by establishing a communication plan early and using focused sessions to align contributors before decisions were needed."
             ]
           }
         ],
@@ -180,10 +176,13 @@ const cases = [
             parasAfter: ["Høretest og den professionelle tilpasning af Oticon Intent blev udført af en audiolog."]
           },
           {
+            // Succeshistorien: ansvar → udfordring → resultat → læring
             type: "story", label: "Ansvar", title: "Det projekt, jeg voksede mest med",
-            paras: [
-              "Min supervisor havde tillid til, at jeg kunne drive studiet, og gav mig frihed til selv at planlægge arbejdet, træffe beslutninger og opsøge de specialister, jeg havde brug for.",
-              "Jeg lærte at stå på egne ben, holde fremdriften og samle mange perspektiver til anbefalinger, som andre kunne arbejde videre med."
+            steps: [
+              ["Ansvaret", "Min supervisor gav mig ansvaret for studiet fra start til slut – og frihed til selv at planlægge arbejdet, træffe beslutninger og opsøge de specialister, jeg havde brug for."],
+              ["Udfordringen", "Friheden betød også, at ingen lagde planen for mig. I takt med at interessen voksede, havde omkring 15 specialister på tværs af organisationen hver deres syn på, hvad studiet skulle svare på."],
+              ["Resultatet", "24 testsessioner med otte førstegangsbrugere, anbefalinger bygget på mange perspektiver og fund præsenteret for over 50 kolleger i R&D over to sessioner."],
+              ["Det tager jeg med", "Jeg lærte at stå på egne ben og holde fremdriften. Jeg lærte også, at interessentkommunikation skal have sin egen struktur. I mit bachelorprojekt lagde jeg derfor en kommunikationsplan fra dag ét og brugte fokuserede sessioner til at afstemme forventninger, før der skulle træffes beslutninger."]
             ]
           },
           {
@@ -200,13 +199,6 @@ const cases = [
               "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
               "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på.",
               "Resten af fundene, herunder hvordan de to produkter klarede sig på de enkelte områder og de anbefalinger, der fulgte, bliver hos Demant."
-            ]
-          },
-          {
-            label: "Læring", title: "Interessentkommunikation skal have sin egen struktur",
-            paras: [
-              "I takt med at interessen for projektet voksede, blev flere interessenter involveret, og forventningerne blev sværere at koordinere. Løbende opdateringer var ikke nok, når flere teams havde en holdning til, hvad studiet skulle svare på.",
-              "Jeg lærte, at interessentkommunikation skal have sin egen struktur frem for at blive håndteret, som det opstår. I mit bachelorprojekt brugte jeg det ved at lægge en kommunikationsplan tidligt og bruge fokuserede sessioner til at afstemme bidragydere, inden der skulle træffes beslutninger."
             ]
           }
         ],
