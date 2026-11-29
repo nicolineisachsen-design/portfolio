@@ -387,20 +387,32 @@ img{max-width:100%}
 .more-arrow{color:var(--text-tertiary);font-size:16px;padding-right:0.25rem;transition:transform .15s,color .15s}
 .more-card:hover .more-arrow{transform:translateX(3px);color:var(--navy)}
 
-/* AI på forsiden – samme kort som "Her skaber jeg værdi" */
-.ai-band{background:var(--bg-secondary)}
-.ai-home{scroll-margin-top:var(--nav-h)}
-.section-lead{font-size:16px;line-height:1.7;color:var(--text-secondary);max-width:40em;margin-top:0.6rem}
-.ai-home .value-card{background:#fff}
-.ai-list{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
-.ai-list li{position:relative;padding-left:1.4rem;font-size:14.5px;line-height:1.55;color:var(--text-secondary)}
-.ai-list li::before{content:"";position:absolute;left:0.2rem;top:0.6em;width:7px;height:7px;border-radius:50%;background:var(--navy);opacity:0.55}
-.ai-links{margin-top:auto;display:flex;flex-direction:column}
-.ai-links .value-proof+.value-proof{border-top:1px solid var(--border-tertiary)}
-.ai-cert{display:flex;align-items:center;gap:12px;padding:0.85rem 1rem;margin-bottom:1.25rem;background:#fff;border:1px solid var(--border-secondary);border-left:3px solid var(--green);border-radius:var(--radius-md);max-width:520px}
-.ai-cert i{font-size:26px;color:var(--green)}
-.ai-cert strong{display:block;font-size:14px;font-weight:600;color:var(--text-primary)}
-.ai-cert small{display:block;font-size:12.5px;color:var(--text-secondary)}
+/* AI på forsiden – ét kompakt kort */
+.ai-compact{max-width:1080px;margin:0 auto;padding:1rem 2rem 3.5rem;scroll-margin-top:calc(var(--nav-h) + 1rem)}
+.ai-card{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:2.5rem;background:var(--bg-secondary);border-radius:var(--radius-lg);padding:2rem 2.25rem}
+.ai-h{font-size:24px;font-weight:600;color:var(--navy);line-height:1.2}
+.ai-lead{font-size:15px;line-height:1.65;color:var(--text-secondary);margin:0.6rem 0 1.1rem}
+.ai-cert{display:inline-flex;align-items:center;gap:10px;padding:0.6rem 0.9rem;background:#fff;border:1px dashed var(--border-secondary);border-radius:var(--radius-md)}
+a.ai-cert{border-style:solid;border-left:3px solid var(--green)}
+a.ai-cert:hover{border-color:var(--navy)}
+.ai-cert i{font-size:22px;color:var(--green)}
+.ai-cert strong{display:block;font-size:13.5px;font-weight:600;color:var(--text-primary);line-height:1.3}
+.ai-cert small{display:block;font-size:12px;color:var(--text-tertiary)}
+.ai-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1.75rem;align-content:start}
+.ai-col-h{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:0.5rem}
+.ai-list{list-style:none;display:flex;flex-direction:column;gap:0.35rem}
+.ai-list li{position:relative;padding-left:1.1rem;font-size:14px;line-height:1.5;color:var(--text-primary)}
+.ai-list li::before{content:"";position:absolute;left:0.15rem;top:0.6em;width:6px;height:6px;border-radius:50%;background:var(--navy);opacity:0.5}
+.ai-practice-links{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem 1.1rem;padding-top:1rem;border-top:1px solid var(--border-secondary);font-size:13.5px;color:var(--text-secondary)}
+.ai-practice-links a{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--navy)}
+.ai-practice-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.ai-card{grid-template-columns:1fr;gap:1.5rem}}
+@media(max-width:720px){
+  .ai-compact{padding:0.5rem 1.5rem 3rem}
+  .ai-card{padding:1.5rem 1.25rem}
+  .ai-h{font-size:22px}
+}
+@media(max-width:480px){.ai-cols{gap:1rem}.ai-list li{font-size:13.5px}.ai-lead{margin-bottom:0.9rem}}
 
 @media(max-width:860px){.more-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.more-card{grid-template-columns:96px 1fr auto;gap:0.75rem}}
