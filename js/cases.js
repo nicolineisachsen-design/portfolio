@@ -39,6 +39,16 @@ const cases = [
         bannerImg: "airpods-vs-oticon-banner.webp",
         sections: [
           {
+            // Succeshistorien: ansvar → udfordring → resultat → læring
+            type: "story", label: "Ownership", title: "The project I grew the most from",
+            steps: [
+              ["The responsibility", "My supervisor gave me ownership of the study from start to finish – and the freedom to plan the work, make decisions and reach out to the specialists I needed."],
+              ["The challenge", "Freedom also meant that no one laid out the plan for me. As interest in the study grew, around 15 specialists across the organisation each had their own view on what it should answer."],
+              ["The result", "24 test sessions with eight first-time users, recommendations built on many perspectives, and findings presented to more than 50 colleagues in R&D across two sessions."],
+              ["What I took with me", "I learned to stand on my own feet and keep the work moving. I also learned that stakeholder communication needs its own structure. In my bachelor project I set up a communication plan from day one and used focused sessions to align expectations before decisions were needed."]
+            ]
+          },
+          {
             label: "Context", title: "Why this mattered to Demant",
             paras: [
               "Cost, inconvenience and stigma can all delay the decision to get a hearing aid. Apple's launch put a self-guided alternative into the hands of exactly the group that had not yet made that decision, and it did so without an audiologist involved at any point.",
@@ -58,41 +68,18 @@ const cases = [
             steps: [["Visit 1", "Self-guided setup of the AirPods hearing aid feature, without my help"], ["Visit 2", "Hearing test and fitting of Oticon Intent by an audiologist"], ["Visit 3", "Comparison across six areas, from comfort and sound to discretion"]]
           },
           {
-            label: "Findings", title: "Discretion is not only about how visible a device is",
-            paras: [
-              "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
-              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person."
-            ]
-          },
-          {
-            label: "My role", title: "What I owned and where I relied on others", type: "list",
-            paras: ["I led the study end to end. The clinical work was handled by colleagues with the qualifications for it."],
-            items: [
-              "Designing the three-visit study and defining the comparison areas",
-              "Recruiting participants against the first-time-user criteria",
-              "Facilitating all interviews and product evaluations",
-              "Analysing the material and identifying patterns across participants",
-              "Coordinating stakeholders and keeping contributors aligned",
-              "Presenting findings and recommendations to more than 50 colleagues in R&D across two sessions"
-            ],
-            parasAfter: ["Hearing tests and the professional fitting of Oticon Intent were carried out by an audiologist."]
-          },
-          {
-            // Succeshistorien: ansvar → udfordring → resultat → læring
-            type: "story", label: "Ownership", title: "The project I grew the most from",
-            steps: [
-              ["The responsibility", "My supervisor gave me ownership of the study from start to finish – and the freedom to plan the work, make decisions and reach out to the specialists I needed."],
-              ["The challenge", "Freedom also meant that no one laid out the plan for me. As interest in the study grew, around 15 specialists across the organisation each had their own view on what it should answer."],
-              ["The result", "24 test sessions with eight first-time users, recommendations built on many perspectives, and findings presented to more than 50 colleagues in R&D across two sessions."],
-              ["What I took with me", "I learned to stand on my own feet and keep the work moving. I also learned that stakeholder communication needs its own structure. In my bachelor project I set up a communication plan from day one and used focused sessions to align expectations before decisions were needed."]
-            ]
-          },
-          {
             type: "ai", label: "AI in practice", title: "Support for sense-making, not a shortcut to conclusions",
             items: [
               ["Input", "A week's worth of field notes and interview material"],
               ["AI support", "Compiled the material, created an overview and surfaced possible patterns"],
               ["My judgement", "Checked every pattern against the source material and research context before using it"]
+            ]
+          },
+          {
+            label: "Findings", title: "Discretion is not only about how visible a device is",
+            paras: [
+              "The clearest insight I can share is that discretion is not a purely visual property. How exposed a participant felt was shaped by the social situation they were in, by what the product is associated with, and by how they expected other people to interpret what they were wearing.",
+              "That matters for design, because it means discretion cannot be solved by making a device smaller alone. It also has to account for what wearing it appears to say about the person."
             ]
           },
         ],
@@ -111,6 +98,16 @@ const cases = [
         ],
         bannerImg: "airpods-vs-oticon-banner.webp",
         sections: [
+          {
+            // Succeshistorien: ansvar → udfordring → resultat → læring
+            type: "story", label: "Ansvar", title: "Det projekt, jeg voksede mest med",
+            steps: [
+              ["Ansvaret", "Min supervisor gav mig ansvaret for studiet fra start til slut – og frihed til selv at planlægge arbejdet, træffe beslutninger og opsøge de specialister, jeg havde brug for."],
+              ["Udfordringen", "Friheden betød også, at ingen lagde planen for mig. I takt med at interessen voksede, havde omkring 15 specialister på tværs af organisationen hver deres syn på, hvad studiet skulle svare på."],
+              ["Resultatet", "24 testsessioner med otte førstegangsbrugere, anbefalinger bygget på mange perspektiver og fund præsenteret for over 50 kolleger i R&D over to sessioner."],
+              ["Det tager jeg med", "Jeg lærte at stå på egne ben og holde fremdriften. Jeg lærte også, at interessentkommunikation skal have sin egen struktur. I mit bachelorprojekt lagde jeg derfor en kommunikationsplan fra dag ét og brugte fokuserede sessioner til at afstemme forventninger, før der skulle træffes beslutninger."]
+            ]
+          },
           {
             label: "Kontekst", title: "Hvorfor det betød noget for Demant",
             paras: [
@@ -131,41 +128,18 @@ const cases = [
             steps: [["Besøg 1", "Selvbetjent opsætning af AirPods' høreapparatfunktion, uden min hjælp"], ["Besøg 2", "Høretest og tilpasning af Oticon Intent ved en audiolog"], ["Besøg 3", "Sammenligning på seks områder, fra komfort og lyd til diskretion"]]
           },
           {
-            label: "Fund", title: "Diskretion handler ikke kun om, hvor synligt et apparat er",
-            paras: [
-              "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
-              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på."
-            ]
-          },
-          {
-            label: "Min rolle", title: "Det jeg selv stod for, og hvor jeg trak på andre", type: "list",
-            paras: ["Jeg stod for studiet fra start til slut. Det kliniske arbejde blev varetaget af kolleger med kvalifikationerne til det."],
-            items: [
-              "Design af studiet over tre besøg og fastlæggelse af sammenligningsområderne",
-              "Rekruttering af deltagere efter kriterierne for førstegangsbrugere",
-              "Facilitering af alle interviews og produktevalueringer",
-              "Analyse af materialet og identifikation af mønstre på tværs af deltagerne",
-              "Koordinering af interessenter og løbende afstemning",
-              "Præsentation af fund og anbefalinger for mere end 50 kolleger i R&D over to sessioner"
-            ],
-            parasAfter: ["Høretest og den professionelle tilpasning af Oticon Intent blev udført af en audiolog."]
-          },
-          {
-            // Succeshistorien: ansvar → udfordring → resultat → læring
-            type: "story", label: "Ansvar", title: "Det projekt, jeg voksede mest med",
-            steps: [
-              ["Ansvaret", "Min supervisor gav mig ansvaret for studiet fra start til slut – og frihed til selv at planlægge arbejdet, træffe beslutninger og opsøge de specialister, jeg havde brug for."],
-              ["Udfordringen", "Friheden betød også, at ingen lagde planen for mig. I takt med at interessen voksede, havde omkring 15 specialister på tværs af organisationen hver deres syn på, hvad studiet skulle svare på."],
-              ["Resultatet", "24 testsessioner med otte førstegangsbrugere, anbefalinger bygget på mange perspektiver og fund præsenteret for over 50 kolleger i R&D over to sessioner."],
-              ["Det tager jeg med", "Jeg lærte at stå på egne ben og holde fremdriften. Jeg lærte også, at interessentkommunikation skal have sin egen struktur. I mit bachelorprojekt lagde jeg derfor en kommunikationsplan fra dag ét og brugte fokuserede sessioner til at afstemme forventninger, før der skulle træffes beslutninger."]
-            ]
-          },
-          {
             type: "ai", label: "AI i praksis", title: "Støtte til analyse, ikke en genvej til konklusioner",
             items: [
               ["Input", "En uges feltnoter og interviewmateriale"],
               ["AI-støtte", "Samlede materialet, skabte overblik og pegede på mulige mønstre"],
               ["Min vurdering", "Tjekkede alle mønstre op imod kildematerialet og researchkonteksten, før de blev brugt"]
+            ]
+          },
+          {
+            label: "Fund", title: "Diskretion handler ikke kun om, hvor synligt et apparat er",
+            paras: [
+              "Den tydeligste indsigt, jeg kan dele, er, at diskretion ikke er en rent visuel egenskab. Hvor udstillet en deltager følte sig, blev formet af den sociale situation, de var i, af hvad produktet forbindes med, og af hvordan de forventede, at andre ville tolke det, de havde på.",
+              "Det har betydning for design, fordi diskretion så ikke kan løses ved at gøre apparatet mindre alene. Det skal også tage højde for, hvad det signalerer om personen at have det på."
             ]
           },
         ],

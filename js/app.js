@@ -202,6 +202,8 @@ function renderBanner(d) {
 // (Udfordringen, summary[0], står allerede i indledningen og vises derfor ikke.)
 function renderGlance(c) {
   if (!c.summary) return "";
+  // Har casen en ansvarshistorie (type "story"), fortæller den allerede rolle og resultat
+  if ((c.detail[currentLang].sections || []).some(s => s.type === "story")) return "";
   const t = UI[currentLang];
   const items = c.summary[currentLang].map((txt, i) => i === 0 ? "" :
     `<div class="glance-item"><dt>${t.glanceLabels[i]}</dt><dd>${txt}</dd></div>`).join("");
@@ -212,7 +214,7 @@ function renderCase(c) {
   const d = c.detail[currentLang];
   // Resultatet står i "Kort fortalt" og i resultatboksen – ikke også i metadata
   const meta = d.meta.filter(m => !/^(Result|Resultat)$/i.test(m[0]))
-    .map(m => `<div class="meta-item"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
+    .map(m => `<div class="meta-item${m[1].length > 38 ? " meta-wide" : ""}"><span class="meta-label">${m[0]}</span><span class="meta-value">${m[1]}</span></div>`).join("");
   // Læsetid vises kun, når casen er længere end et par minutter
   const time = readingTime(c) >= 2 ? `<span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span>` : "";
 
