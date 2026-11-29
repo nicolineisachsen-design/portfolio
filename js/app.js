@@ -19,6 +19,7 @@ const UI = {
     glance: "In short",
     readTime: n => `${n} min read`,
     readCase: "Read the case",
+    moreProjects: "More projects:",
     glanceLabels: ["Challenge", "My role", "Outcome"],
     copied: "Copied!",
     copy: "Copy email"
@@ -36,6 +37,7 @@ const UI = {
     glance: "Kort fortalt",
     readTime: n => `${n} min. læsning`,
     readCase: "Læs casen",
+    moreProjects: "Flere projekter:",
     glanceLabels: ["Udfordring", "Min rolle", "Resultat"],
     copied: "Kopieret!",
     copy: "Kopiér e-mail"
@@ -117,36 +119,25 @@ function readingLabel(c) {
 // og giver browserens tilbage-knap noget meningsfuldt at gå tilbage til.
 function caseCard(c) {
   const lang = currentLang;
-  const skills = lang === "da" ? c.skillsDa : c.skills;
   return `<a class="case-card" href="#/case/${c.id}">
     <div class="case-img">${c.img}</div>
     <div class="case-body">
       <div class="case-top"><span class="case-tag ${c.tagClass}">${c.tag[lang]}</span><span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span></div>
       <h3 class="case-title">${c.title[lang]}</h3>
       <p class="case-desc">${c.desc[lang]}</p>
-      <div class="case-skills">${skills.map(s => `<span class="skill-pill">${s}</span>`).join("")}</div>
       <span class="case-more">${UI[lang].readCase} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
     </div>
   </a>`;
 }
 
-function moreCard(c) {
-  const lang = currentLang;
-  return `<a class="more-card" href="#/case/${c.id}">
-    <div class="more-img">${c.img}</div>
-    <div class="more-body">
-      <span class="case-tag ${c.tagClass}">${c.tag[lang]}</span>
-      <h4 class="more-title">${c.title[lang]}</h4>
-      <p class="more-desc">${c.desc[lang]}</p>
-    </div>
-    <i class="ti ti-arrow-right more-arrow" aria-hidden="true"></i>
-  </a>`;
-}
-
 function renderCaseCards() {
   document.getElementById("home-cases").innerHTML = mainCases().map(caseCard).join("");
-  const more = document.getElementById("more-cases");
-  if (more) more.innerHTML = moreCases().map(moreCard).join("");
+  // Kortere kursusprojekter som én diskret linje under casene
+  const more = document.getElementById("more-links");
+  if (more) {
+    more.innerHTML = `<span>${UI[currentLang].moreProjects}</span>` +
+      moreCases().map(c => `<a href="#/case/${c.id}">${c.short || c.title[currentLang]} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>`).join("");
+  }
 }
 
 // ─── CASE-SIDE: FLEKSIBLE SEKTIONER ─────────────────────────────────────────
@@ -315,8 +306,8 @@ function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "case" && parts[1]) return { type: "case", id: parts[1] };
   if (parts[0] === "cases") return { type: "cases", filter: parts[1] };
-  // AI-afsnittet ligger på forsiden – links til #/ai hopper direkte dertil
-  if (parts[0] === "ai") return { type: "page", name: "home", anchor: "ai" };
+  // AI-afsnittet ligger på Om mig – links til #/ai hopper direkte dertil
+  if (parts[0] === "ai") return { type: "page", name: "about", anchor: "ai" };
   if (PAGES.includes(parts[0])) return { type: "page", name: parts[0] };
   return { type: "page", name: "home" };
 }

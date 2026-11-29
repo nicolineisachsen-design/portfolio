@@ -4,7 +4,7 @@
 // "summary" (kort fortalt: udfordring, rolle, resultat) og en
 // "detail" med en engelsk (en) og dansk (da) version af case-siden.
 // Rækkefølgen på forsiden styres af CASE_ORDER nederst i filen.
-// Sæt "secondary: true" på en case for at vise den som et lille kort under "Flere projekter".
+// Sæt "secondary: true" på en case for at vise den som et link i linjen "Flere projekter".
 const cases = [
   {
     id: "demant",
@@ -472,6 +472,7 @@ const cases = [
   {
     id: "napz",
     secondary: true, // vises under "Flere projekter" på forsiden
+    short: "NapZ", // kort navn i linjen "Flere projekter"
     areas: ["innovation"],
     tagClass: "tag-dtu",
     tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
@@ -550,6 +551,7 @@ const cases = [
   {
     id: "oceansplate",
     secondary: true, // vises under "Flere projekter" på forsiden
+    short: "Oceanplate", // kort navn i linjen "Flere projekter"
     areas: ["innovation"],
     tagClass: "tag-dtu",
     tag: { en: "DTU · Product innovation", da: "DTU · Produktinnovation" },
