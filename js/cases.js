@@ -391,7 +391,7 @@ const cases = [
     areas: ["ux"],
     tagClass: "tag-dtu",
     tag: { en: "DTU · Interaction Design", da: "DTU · Interaktionsdesign" },
-    title: { en: "Human-centred design of digital transit card solution", da: "Brugercentreret design af digital rejsekortsløsning" },
+    title: { en: "A digital Rejsekort, tested in four rounds", da: "Et digitalt Rejsekort, testet i fire runder" },
     desc: {
       en: "From field observations to a Figma prototype of a digital Rejsekort – improved across four rounds of usability testing.",
       da: "Fra feltobservationer til en Figma-prototype af et digitalt Rejsekort – forbedret gennem fire runder brugertest."
@@ -632,7 +632,7 @@ const cases = [
     id: "iok",
     areas: ["ux", "innovation"],
     tagClass: "tag-dtu",
-    tag: { en: "DTU · Innovation", da: "DTU · Innovation" },
+    tag: { en: "DTU · Nordsjællands Hospital", da: "DTU · Nordsjællands Hospital" },
     title: { en: "Redesigning a hospital patient instruction from scratch", da: "Redesign af en patientvejledning fra bunden" },
     desc: {
       en: "Unprepared patients caused delays and cancellations. Five ward visits, a co-creation workshop and four iterations led to a new colonoscopy instruction – adopted by the ward.",

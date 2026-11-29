@@ -122,7 +122,7 @@ function caseCard(c) {
   return `<a class="case-card" href="#/case/${c.id}">
     <div class="case-img">${c.img}</div>
     <div class="case-body">
-      <div class="case-top"><span class="case-tag ${c.tagClass}">${c.tag[lang]}</span><span class="case-time"><i class="ti ti-clock" aria-hidden="true"></i> ${readingLabel(c)}</span></div>
+      <div class="case-top"><span class="case-tag ${c.tagClass}">${c.tag[lang]}</span></div>
       <h3 class="case-title">${c.title[lang]}</h3>
       <p class="case-desc">${c.desc[lang]}</p>
       <span class="case-more">${UI[lang].readCase} <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
@@ -338,6 +338,10 @@ function updateTitle() {
   if (!currentRoute) return;
   const base = "Nicoline Lodahl Isachsen";
   let title;
+  if (currentRoute.type !== "case" && pageFor(currentRoute) === "home") {
+    document.title = `${base} · UX & Innovation Engineer`;
+    return;
+  }
   if (currentRoute.type === "case") {
     const c = cases.find(x => x.id === currentRoute.id);
     title = c ? c.title[currentLang] : UI[currentLang].titles.home;
